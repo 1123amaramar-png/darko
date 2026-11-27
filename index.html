@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DarKo Python Studio</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --success: #238636;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; color: #58a6ff; }
+    .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button, a.btn {
+      background: #21262d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    button.primary { background: var(--success); border-color: #2ea043; color: #fff; }
+    button.accent { background: var(--accent); border-color: #388bfd; color: #fff; }
+    main {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .status {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 360px;
+      background: #010409;
+      color: #f0f6fc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      resize: vertical;
+      direction: ltr;
+      text-align: left;
+    }
+    .output {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      white-space: pre-wrap;
+      direction: ltr;
+      text-align: left;
+      font-family: monospace;
+      color: #7ee787;
+      min-height: 80px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">DarKo Python Studio</div>
+    <div class="actions">
+      <span id="userInfo" style="font-size:0.85rem;color:#8b949e;">غير مسجل</span>
+      <button id="loginBtn" class="accent">دخول عبر Google</button>
+      <button id="logoutBtn" style="display:none;">خروج</button>
+      <a id="adminLink" href="./admin.html" class="btn" style="display:none;">لوحة الإدارة</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="statusBox" class="status">جاهز — الصق كود Python أو احفظ مشروعك في Firestore.</div>
+
+    <div class="actions">
+      <input id="projectName" type="text" placeholder="اسم المشروع (مثال: snake_game.py)"
+        style="flex:1;min-width:180px;padding:8px 12px;border-radius:6px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;" />
+      <button id="saveBtn" class="primary">حفظ في السحابة</button>
+      <button id="loadBtn">تحميل آخر مشروع</button>
+    </div>
+
+    <textarea id="codeEditor" spellcheck="false">print("Welcome to DarKo Python Studio!")
+for i in range(1, 4):
+    print("Step:", i)
+</textarea>
+
+    <div id="outputBox" class="output">Output preview ready...</div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, getDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const ADMIN_EMAIL = "hmdbdallhmar@gmail.com";
+
+    // ضع بيانات مشروعك darko-studio من Firebase Console هنا
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "darko-studio.firebaseapp.com",
+      projectId: "darko-studio",
+      storageBucket: "darko-studio.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const userInfo = document.getElementById("userInfo");
+    const adminLink = document.getElementById("adminLink");
+    const statusBox = document.getElementById("statusBox");
+    const projectName = document.getElementById("projectName");
+    const codeEditor = document.getElementById("codeEditor");
+    const saveBtn = document.getElementById("saveBtn");
+    const loadBtn = document.getElementById("loadBtn");
+
+    loginBtn.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        statusBox.textContent = "خطأ في تسجيل الدخول: " + err.message;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        userInfo.textContent = user.email;
+        loginBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+        adminLink.style.display = (user.email === ADMIN_EMAIL) ? "inline-block" : "none";
+        statusBox.textContent = "تم تسجيل الدخول بحساب: " + user.email;
+      } else {
+        userInfo.textContent = "غير مسجل";
+        loginBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+        adminLink.style.display = "none";
+        statusBox.textContent = "سجّل الدخول بحساب Google لحفظ وتحميل مشاريعك.";
+      }
+    });
+
+    saveBtn.addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user) {
+        statusBox.textContent = "يجب تسجيل الدخول أولاً لحفظ المشروع.";
+        return;
+      }
+      const name = (projectName.value || "main.py").trim();
+      try {
+        await setDoc(doc(db, "users", user.uid, "projects", "latest"), {
+          fileName: name,
+          code: codeEditor.value,
+          ownerEmail: user.email,
+          updatedAt: serverTimestamp()
+        });
+        statusBox.textContent = "تم حفظ المشروع (" + name + ") في Firestore بنجاح.";
+      } catch (err) {
+        statusBox.textContent = "تعذر الحفظ: " + err.message;
+      }
+    });
+
+    loadBtn.addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user) {
+        statusBox.textContent = "يجب تسجيل الدخول أولاً لتحميل المشروع.";
+        return;
+      }
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid, "projects", "latest"));
+        if (snap.exists()) {
+          const data = snap.data();
+          projectName.value = data.fileName || "main.py";
+          codeEditor.value = data.code || "";
+          statusBox.textContent = "تم تحميل المشروع (" + (data.fileName || "main.py") + ").";
+        } else {
+          statusBox.textContent = "لا يوجد مشروع محفوظ بعد.";
+        }
+      } catch (err) {
+        statusBox.textContent = "تعذر التحميل: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
