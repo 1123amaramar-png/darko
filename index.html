@@ -961,6 +961,21 @@
     </div>
   </div>
 
+  <script>
+    window.addEventListener("error", function (event) {
+      const msg = document.getElementById("authStatusMsg");
+      if (msg && !msg.textContent) {
+        msg.textContent = "خطأ في الصفحة: " + (event.message || "تعذر تشغيل السكربت");
+      }
+    });
+    window.addEventListener("unhandledrejection", function (event) {
+      const msg = document.getElementById("authStatusMsg");
+      if (msg) {
+        const reason = event.reason && event.reason.message ? event.reason.message : String(event.reason || "خطأ غير متوقع");
+        msg.textContent = reason;
+      }
+    });
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -968,7 +983,8 @@
       onAuthStateChanged,
       GoogleAuthProvider,
       OAuthProvider,
-      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       signOut
@@ -2316,6 +2332,10 @@
 
     $('runBtn').addEventListener('click', runProgram);
 
+    getRedirectResult(auth).catch((e) => {
+      if ($('authStatusMsg')) $('authStatusMsg').textContent = e.message;
+    });
+
     $('authOpenBtn').addEventListener('click', () => {
       if (user) {
         signOut(auth);
@@ -2330,39 +2350,35 @@
     });
 
     $('googleAuthBtn').addEventListener('click', async () => {
-      $('authStatusMsg').textContent = t('signingIn');
+      $('authStatusMsg').textContent = 'جاري التحويل إلى Google...';
       try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
-        $('authStatusMsg').textContent = '';
-        $('authModal').classList.remove('open');
+        await signInWithRedirect(auth, new GoogleAuthProvider());
       } catch (e) {
         $('authStatusMsg').textContent = e.message;
       }
     });
 
     $('appleAuthBtn').addEventListener('click', async () => {
-      $('authStatusMsg').textContent = t('signingIn');
+      $('authStatusMsg').textContent = 'جاري التحويل إلى Apple...';
       try {
         const appleProvider = new OAuthProvider('apple.com');
         appleProvider.addScope('email');
         appleProvider.addScope('name');
-        await signInWithPopup(auth, appleProvider);
-        $('authStatusMsg').textContent = '';
-        $('authModal').classList.remove('open');
+        await signInWithRedirect(auth, appleProvider);
       } catch (e) {
         $('authStatusMsg').textContent = e.message;
       }
     });
 
     $('phoneAuthBtn').addEventListener('click', () => {
-      $('authStatusMsg').textContent = 'Phone Provider in Firebase Console required.';
+      $('authStatusMsg').textContent = 'ميزة الهاتف تحتاج تفعيل مزود Phone في Firebase.';
     });
 
     $('emailContinueBtn').addEventListener('click', async () => {
       const email = $('emailInput').value.trim();
       const pass = $('passwordInput').value;
       if (!email || !pass) {
-        $('authStatusMsg').textContent = 'Email & password required.';
+        $('authStatusMsg').textContent = 'أدخل البريد الإلكتروني وكلمة المرور.';
         return;
       }
       $('authStatusMsg').textContent = t('signingIn');
