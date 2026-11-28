@@ -248,35 +248,32 @@
       position: fixed;
       top: 48px;
       bottom: 0;
-      width: 280px;
-      max-width: 85vw;
+      width: 275px;
+      max-width: 82vw;
       background: var(--panel);
       padding: 14px;
-      display: flex;
+      display: none;
       flex-direction: column;
       gap: 14px;
-      transition: transform 0.22s ease;
       z-index: 65;
       overflow-y: auto;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.8);
     }
 
     html[dir="ltr"] .drawer-sidebar {
       left: 0;
       right: auto;
       border-right: 1px solid var(--border);
-      transform: translateX(-105%);
     }
 
     html[dir="rtl"] .drawer-sidebar {
       right: 0;
       left: auto;
       border-left: 1px solid var(--border);
-      transform: translateX(105%);
     }
 
     .drawer-sidebar.open {
-      transform: translateX(0);
+      display: flex;
     }
 
     .section-label {
@@ -387,21 +384,18 @@
       color: var(--text);
     }
 
-    .project-action-popover {
-      position: fixed;
-      min-width: 155px;
+    .project-inline-menu {
+      margin-top: 6px;
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 5px;
+      border-radius: 8px;
+      padding: 4px;
       display: none;
       flex-direction: column;
       gap: 2px;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.72);
-      z-index: 90;
     }
 
-    .project-action-popover.open {
+    .project-inline-menu.open {
       display: flex;
     }
 
@@ -409,10 +403,10 @@
       width: 100%;
       background: transparent;
       border: 0;
-      border-radius: 7px;
-      padding: 8px 10px;
+      border-radius: 6px;
+      padding: 7px 10px;
       text-align: start;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
     }
 
@@ -447,9 +441,12 @@
 
     .project-name-input {
       background: var(--bg);
-      width: 140px;
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 135px;
       padding: 4px 8px;
       font-size: 0.8rem;
+      border-radius: 6px;
     }
 
     .code-stage {
@@ -892,13 +889,6 @@
     </div>
   </div>
 
-  <!-- قائمة الخيارات المنبثقة عند الضغط على النقاط الثلاث -->
-  <div id="projectActionPopover" class="project-action-popover">
-    <button id="popoverPinBtn" class="project-action-item" type="button">تثبيت</button>
-    <button id="popoverRenameBtn" class="project-action-item" type="button">إعادة التسمية</button>
-    <button id="popoverDeleteBtn" class="project-action-item danger" type="button">حذف</button>
-  </div>
-
   <!-- نافذة تسجيل الدخول عند فتح الموقع -->
   <div id="authModal" class="modal-overlay open">
     <div class="auth-box">
@@ -1231,7 +1221,7 @@
       pinned: Boolean(p.pinned)
     }));
     let activeProjectId = localStorage.getItem('darko_studio_active_id_v1') || null;
-    let popoverTargetProjectId = null;
+    let expandedProjectMenuId = null;
 
     function saveProjectsLocal() {
       localStorage.setItem('darko_studio_projects_v1', JSON.stringify(projects));
@@ -1298,6 +1288,7 @@
       const title = nextDefaultProjectTitle();
       projects.unshift({ id, title, lang: activeLang, code: '', pinned: false });
       activeProjectId = id;
+      expandedProjectMenuId = null;
       $('currentProjectTitle').value = title;
       $('codeEditor').value = '';
       lastValue = '';
@@ -1312,6 +1303,7 @@
       const found = projects.find((p) => p.id === id);
       if (!found) return;
       activeProjectId = found.id;
+      expandedProjectMenuId = null;
       setLanguage(found.lang || 'python');
       $('currentProjectTitle').value = found.title;
       $('codeEditor').value = found.code || '';
@@ -1322,41 +1314,9 @@
       $('projectsSidebar').classList.remove('open');
     }
 
-    function closeProjectPopover() {
-      popoverTargetProjectId = null;
-      $('projectActionPopover').classList.remove('open');
-    }
-
-    function openProjectPopover(projectId, anchorBtn) {
-      popoverTargetProjectId = projectId;
-      const proj = projects.find((p) => p.id === projectId);
-      if (!proj) return;
-
-      $('popoverPinBtn').textContent = proj.pinned ? t('unpin') : t('pin');
-      $('popoverRenameBtn').textContent = t('rename');
-      $('popoverDeleteBtn').textContent = t('delete');
-
-      const popover = $('projectActionPopover');
-      popover.classList.add('open');
-
-      const rect = anchorBtn.getBoundingClientRect();
-      const popRect = popover.getBoundingClientRect();
-      let left = rect.left - popRect.width + rect.width;
-      if (left < 8) left = 8;
-      if (left + popRect.width > window.innerWidth - 8) {
-        left = window.innerWidth - popRect.width - 8;
-      }
-      let top = rect.bottom + 4;
-      if (top + popRect.height > window.innerHeight - 8) {
-        top = rect.top - popRect.height - 4;
-      }
-
-      popover.style.left = left + 'px';
-      popover.style.top = Math.max(8, top) + 'px';
-    }
-
     async function deleteProjectById(id) {
       projects = projects.filter((item) => item.id !== id);
+      if (expandedProjectMenuId === id) expandedProjectMenuId = null;
       if (activeProjectId === id) {
         activeProjectId = projects[0]?.id || null;
         if (activeProjectId) {
@@ -1375,7 +1335,11 @@
       }
     }
 
-    function buildProjectCard(p) {
+    function buildProjectItem(p) {
+      const wrapper = document.createElement('div');
+      wrapper.style.display = 'flex';
+      wrapper.style.flexDirection = 'column';
+
       const row = document.createElement('div');
       row.className = 'project-card' + (p.id === activeProjectId ? ' active' : '');
 
@@ -1390,15 +1354,63 @@
       dotsBtn.textContent = '⋮';
       dotsBtn.onclick = (e) => {
         e.stopPropagation();
-        if (popoverTargetProjectId === p.id && $('projectActionPopover').classList.contains('open')) {
-          closeProjectPopover();
-        } else {
-          openProjectPopover(p.id, dotsBtn);
-        }
+        expandedProjectMenuId = expandedProjectMenuId === p.id ? null : p.id;
+        renderProjectsSidebar();
       };
 
       row.append(nameEl, dotsBtn);
-      return row;
+      wrapper.appendChild(row);
+
+      if (expandedProjectMenuId === p.id) {
+        const menu = document.createElement('div');
+        menu.className = 'project-inline-menu open';
+
+        const pinBtn = document.createElement('button');
+        pinBtn.type = 'button';
+        pinBtn.className = 'project-action-item';
+        pinBtn.textContent = p.pinned ? t('unpin') : t('pin');
+        pinBtn.onclick = (e) => {
+          e.stopPropagation();
+          p.pinned = !p.pinned;
+          expandedProjectMenuId = null;
+          saveProjectsLocal();
+          renderProjectsSidebar();
+          syncProjectCloud(p);
+        };
+
+        const renameBtn = document.createElement('button');
+        renameBtn.type = 'button';
+        renameBtn.className = 'project-action-item';
+        renameBtn.textContent = t('rename');
+        renameBtn.onclick = (e) => {
+          e.stopPropagation();
+          const nextName = window.prompt(t('renamePrompt'), p.title);
+          if (nextName && nextName.trim()) {
+            p.title = nextName.trim();
+            if (activeProjectId === p.id) {
+              $('currentProjectTitle').value = p.title;
+            }
+            expandedProjectMenuId = null;
+            saveProjectsLocal();
+            renderProjectsSidebar();
+            syncProjectCloud(p);
+          }
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'project-action-item danger';
+        delBtn.textContent = t('delete');
+        delBtn.onclick = async (e) => {
+          e.stopPropagation();
+          await deleteProjectById(p.id);
+        };
+
+        menu.append(pinBtn, renameBtn, delBtn);
+        wrapper.appendChild(menu);
+      }
+
+      return wrapper;
     }
 
     function renderProjectsSidebar() {
@@ -1412,56 +1424,16 @@
         pinnedContainer.innerHTML = `<div class="muted-note">${t('noPinned')}</div>`;
       } else {
         pinnedContainer.innerHTML = '';
-        pinnedList.forEach((p) => pinnedContainer.appendChild(buildProjectCard(p)));
+        pinnedList.forEach((p) => pinnedContainer.appendChild(buildProjectItem(p)));
       }
 
       if (!recentList.length) {
         recentContainer.innerHTML = `<div class="muted-note">${t('noRecent')}</div>`;
       } else {
         recentContainer.innerHTML = '';
-        recentList.forEach((p) => recentContainer.appendChild(buildProjectCard(p)));
+        recentList.forEach((p) => recentContainer.appendChild(buildProjectItem(p)));
       }
     }
-
-    $('popoverPinBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      const id = popoverTargetProjectId;
-      closeProjectPopover();
-      if (!id) return;
-      const idx = projects.findIndex((p) => p.id === id);
-      if (idx === -1) return;
-      projects[idx].pinned = !projects[idx].pinned;
-      saveProjectsLocal();
-      renderProjectsSidebar();
-      syncProjectCloud(projects[idx]);
-    });
-
-    $('popoverRenameBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      const id = popoverTargetProjectId;
-      closeProjectPopover();
-      if (!id) return;
-      const idx = projects.findIndex((p) => p.id === id);
-      if (idx === -1) return;
-      const nextName = window.prompt(t('renamePrompt'), projects[idx].title);
-      if (nextName && nextName.trim()) {
-        projects[idx].title = nextName.trim();
-        if (activeProjectId === id) {
-          $('currentProjectTitle').value = projects[idx].title;
-        }
-        saveProjectsLocal();
-        renderProjectsSidebar();
-        syncProjectCloud(projects[idx]);
-      }
-    });
-
-    $('popoverDeleteBtn').addEventListener('click', async (e) => {
-      e.stopPropagation();
-      const id = popoverTargetProjectId;
-      closeProjectPopover();
-      if (!id) return;
-      await deleteProjectById(id);
-    });
 
     function setLanguage(lang) {
       activeLang = lang;
@@ -1863,7 +1835,10 @@
       $('langDropdown').classList.remove('open');
       $('langArrowBtn').classList.remove('open');
       $('quickOptionsMenu').classList.remove('open');
-      closeProjectPopover();
+      if (expandedProjectMenuId !== null) {
+        expandedProjectMenuId = null;
+        renderProjectsSidebar();
+      }
     });
 
     $('sidebarToggleBtn').addEventListener('click', (e) => {
@@ -1873,8 +1848,9 @@
         $('codeEditor').blur();
       }
       $('projectsSidebar').classList.toggle('open', willOpen);
-      if (!willOpen) {
-        closeProjectPopover();
+      if (!willOpen && expandedProjectMenuId !== null) {
+        expandedProjectMenuId = null;
+        renderProjectsSidebar();
       }
     });
 
@@ -2010,4 +1986,3 @@
   </script>
 </body>
 </html>
- 
