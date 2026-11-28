@@ -1,162 +1,1160 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b10">
-<title>Darko Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#090b10;--bar:#11141b;--panel:#171b23;--panel2:#202630;--line:#343b46;--muted:#929aa7;--text:#f4f6f8;--green:#236b52;--green2:#2f8a69;--orange:#ff8a35;--mono:'IBM Plex Mono',monospace}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.55;cursor:wait}.hidden{display:none!important}.app{height:100dvh;display:flex;flex-direction:column;overflow:hidden}.repo{height:55px;display:flex;align-items:center;gap:14px;padding:0 18px;background:#0e1117;border-bottom:1px solid #222832;flex-shrink:0}.repo-mark{width:27px;height:27px;border:1px solid #68717d;border-radius:5px;display:grid;place-items:center;font-size:12px}.branch{color:#c4cbd4;font-size:13px}.branch b{color:#8eb9ff}.repo-spacer{flex:1}.top-actions{display:flex;align-items:center;gap:8px}.icon{width:42px;height:40px;border:1px solid #555e69;border-radius:10px;background:#171c24;font-size:20px;display:grid;place-items:center}.toolbar{height:76px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#10141b;border-bottom:1px solid #252b35;flex-shrink:0}.mode-group{display:flex;border:2px solid #89919a;border-radius:11px;overflow:hidden}.mode-group button{border:0;border-radius:0;background:#242a33;padding:10px 15px;font-size:16px}.mode-group button.active{background:#080b10;color:white}.run-btn{background:var(--green);border:0;border-radius:10px;padding:11px 22px;font-size:16px;min-width:90px}.run-btn:active{background:var(--green2)}.language-current{margin-inline-start:12px;display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:10px;font-size:32px;font-weight:700}.toolbar-spacer{flex:1}.split-actions{display:flex;border:2px solid #858d97;border-radius:12px;overflow:hidden}.split-actions button{width:66px;height:66px;border:0;border-left:1px solid #737b85;background:#202630;font-size:25px}.split-actions button:last-child{border-left:0}.language-wrap{position:relative}.language-toggle{height:58px;width:68px;border:2px solid #8b929c;border-radius:12px;background:#202630;font-size:23px}.language-menu{position:absolute;top:66px;inset-inline-end:0;width:230px;background:#191d24;border:1px solid #424a55;box-shadow:0 18px 40px #000b;z-index:20;padding:6px;border-radius:8px}.language-option{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:0;border-bottom:1px solid #303640;background:transparent;text-align:start;font-size:19px}.language-option:last-child{border:0}.language-option:hover,.language-option.selected{background:#292f39}.language-option span:last-child{font-size:26px}.menu-btn{height:58px;width:58px;border:0;border-radius:50%;background:#282d35;font-size:26px}.workspace{position:relative;flex:1;min-height:0;display:flex}.editor-area{flex:1;min-width:0;display:flex;flex-direction:column;background:#0c0f15}.fileline{height:36px;display:flex;align-items:center;padding:0 18px;color:#aab3bf;font-size:13px;border-bottom:1px solid #1d232c;gap:8px}.fileline strong{color:#8bbcff;font-weight:600}.editor{display:flex;flex:1;min-height:0;direction:ltr;overflow:hidden;font:14px/25px var(--mono);position:relative}.gutter{width:55px;flex-shrink:0;text-align:right;padding:14px 12px 30px 0;color:#657080;background:#0b0e14;white-space:pre;overflow:hidden;user-select:none}.code-wrap{position:relative;flex:1;min-width:0;overflow:hidden}.code-paint,.code-input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:14px 18px 35px;border:0;white-space:pre;tab-size:4;font:inherit;letter-spacing:0;line-height:25px;overflow:auto}.code-paint{pointer-events:none;color:#e0e6ef;overflow:hidden}.code-input{resize:none;outline:0;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:#fff;z-index:2}.code-input::selection{background:#47698a99}.kw{color:#d59be9}.str{color:#a8d78a}.num{color:#f3a36b}.comment{color:#718095;font-style:italic}.builtin{color:#8ab9ff}.op{color:#86d7dc}.output-drawer{position:absolute;z-index:8;left:0;right:0;bottom:0;height:42px;min-height:42px;max-height:100%;background:#11151d;border-top:1px solid #444c57;display:flex;flex-direction:column;transition:height .15s ease}.output-drawer.open{height:36vh}.output-drawer.full{height:calc(100% - 2px)}.drawer-handle{height:28px;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none}.handle-pill{width:54px;height:4px;border-radius:9px;background:#d6d9de;opacity:.85}.drawer-head{height:40px;display:flex;align-items:center;gap:10px;padding:0 15px;border-bottom:1px solid #2a303a;flex-shrink:0}.drawer-head b{font-size:12px;letter-spacing:.08em}.drawer-head .spacer{flex:1}.small-btn{border:1px solid #3c4551;background:#202630;border-radius:7px;padding:5px 10px;font-size:12px}.console{flex:1;overflow:auto;white-space:pre-wrap;word-break:break-word;padding:14px 18px;direction:ltr;text-align:left;font:13px/1.65 var(--mono);color:#d8e5d6}.console.error{color:#ff8d96}.drawer-collapsed-label{height:40px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#aab2be}.sidebar{position:absolute;z-index:15;top:0;bottom:0;inset-inline-end:0;width:min(330px,88vw);background:#0b0d12;border-inline-start:1px solid #343b45;box-shadow:0 0 35px #0009;transform:translateX(105%);transition:transform .2s ease;padding:16px;display:flex;flex-direction:column;gap:13px}.sidebar.open{transform:translateX(0)}html[dir=ltr] .sidebar{transform:translateX(105%)}html[dir=ltr] .sidebar.open{transform:translateX(0)}.side-top{display:flex;align-items:center;justify-content:space-between}.side-title{font-size:20px;font-weight:700}.side-close{background:transparent;border:0;font-size:25px}.new-project{height:52px;border:0;border-radius:12px;background:#20242b;text-align:start;padding:0 16px;font-size:17px}.side-label{color:#9ba3af;font-size:14px;margin-top:9px}.project-list{overflow:auto;display:flex;flex-direction:column;gap:3px}.project-row{display:flex;align-items:center;gap:7px;padding:10px 7px;border-radius:9px}.project-row.active,.project-row:hover{background:#202630}.project-open{flex:1;min-width:0;text-align:start;background:transparent;border:0;padding:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-more{background:transparent;border:0;color:#aab2be;font-size:20px;padding:4px 7px}.pin{color:#f2c46b}.side-foot{margin-top:auto;border-top:1px solid #2c323c;padding-top:13px;color:#a8b0bc;font-size:12px}.overlay{position:absolute;inset:0;background:#0008;z-index:14}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#272e39;border:1px solid #49515d;padding:11px 16px;border-radius:10px;z-index:60;max-width:90vw;font-size:13px}.auth-screen{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:flex-end;justify-content:center;padding:0}.auth-card{position:relative;width:min(100%,600px);max-height:94dvh;overflow:auto;background:#303030;border-radius:48px 48px 0 0;padding:12px 28px 34px;text-align:center;box-shadow:0 -15px 55px #0008}.auth-handle{width:90px;height:11px;border-radius:99px;background:#626262;margin:0 auto 20px}.auth-close{position:absolute;top:40px;inset-inline-start:28px;border:0;background:transparent;font-size:27px;color:white}.auth-card h1{font-size:clamp(25px,6vw,38px);line-height:1.4;margin:8px 0 12px}.auth-card p{font-size:clamp(16px,4vw,22px);line-height:1.7;color:#c8c8c8;margin:0 auto 26px;max-width:460px}.auth-providers{display:grid;gap:12px}.auth-provider{height:62px;border:2px solid #555;border-radius:50px;background:#222;color:#fff;font-size:clamp(16px,4vw,22px);display:flex;align-items:center;justify-content:center;gap:12px}.auth-provider .provider-icon{font-size:24px}.auth-divider{display:flex;align-items:center;gap:12px;color:#ccc;margin:22px 0}.auth-divider:before,.auth-divider:after{content:'';height:1px;background:#595959;flex:1}.auth-fields{display:grid;gap:12px}.auth-fields input{height:62px;border:0;border-radius:50px;background:#050505;color:white;padding:0 25px;text-align:right;font-size:18px;outline:0}.auth-fields input:focus{box-shadow:0 0 0 2px #777}.auth-submit{height:64px;border:0;border-radius:50px;background:#fff;color:#111;font-size:22px;font-weight:600}.auth-switch{border:0;background:transparent;color:#ddd;text-decoration:underline;margin-top:14px}.auth-note{font-size:11px;color:#aaa;line-height:1.6;margin-top:14px}.recaptcha-slot{min-height:1px}
-@media(min-width:900px){.auth-screen{align-items:center;padding:20px}.auth-card{border-radius:30px;max-height:90vh}.sidebar{width:340px}}
-@media(max-width:600px){.repo{height:43px;padding:0 9px;gap:8px}.toolbar{height:66px;padding:0 8px;gap:6px}.mode-group button{padding:9px 10px;font-size:13px}.run-btn{padding:10px 13px;min-width:65px;font-size:14px}.language-current{width:38px;height:42px;font-size:27px;margin-inline-start:1px}.split-actions button{width:45px;height:48px;font-size:21px}.language-toggle{height:48px;width:48px}.menu-btn{height:48px;width:48px}.fileline{height:31px;padding:0 10px}.editor{font-size:12px;line-height:23px}.code-paint,.code-input{font-size:12px;line-height:23px;padding:12px}.gutter{font-size:12px;line-height:23px;width:40px;padding:12px 8px 20px 0}.output-drawer.open{height:42vh}.auth-card{padding:10px 20px 26px;border-radius:40px 40px 0 0}.auth-close{top:33px;inset-inline-start:22px}}
-</style></head>
-<body>
-<div class="app" id="app">
- <header class="repo"><div class="repo-mark">DK</div><div class="branch">⌁ &nbsp; main &nbsp;⌄</div><div class="branch"><b id="repoName">Darko-Project</b> / <span id="repoFile">main.py</span></div><div class="repo-spacer"></div><button class="icon" id="accountBtn" title="الحساب">◉</button></header>
- <header class="toolbar">
-  <div class="mode-group"><button class="active" id="codeMode">Code</button><button id="blameMode">Blame</button></div>
-  <button class="run-btn" id="runBtn">RUN</button><div class="language-current" id="languageIcon" title="اللغة">🐍</div>
-  <div class="toolbar-spacer"></div>
-  <div class="split-actions"><button id="copyBtn" title="نسخ الكود">▢</button><button id="downloadBtn" title="تحميل المشروع">↓</button></div>
-  <div class="language-wrap"><button class="language-toggle" id="languageToggle" aria-label="اختيار اللغة">⌄</button><div class="language-menu hidden" id="languageMenu">
-   <button class="language-option selected" data-lang="python"><b>Python</b><span>🐍</span></button><button class="language-option" data-lang="java"><b>Java</b><span>☕</span></button><button class="language-option" data-lang="cpp"><b>C++</b><span> C++ </span></button>
-  </div></div>
-  <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
- </header>
- <main class="workspace">
-  <section class="editor-area"><div class="fileline"><strong id="crumbProject">Darko-Project</strong><span>/</span><span id="crumbFile">main.py</span><span class="repo-spacer"></span><small id="saveState" style="color:#8d99a8">جاهز</small></div>
-   <div class="editor"><pre class="gutter" id="gutter">1</pre><div class="code-wrap"><pre class="code-paint" id="paint" aria-hidden="true"></pre><textarea class="code-input" id="code" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" aria-label="محرر الكود"></textarea></div></div>
-  </section>
-  <div class="overlay hidden" id="sideOverlay"></div>
-  <aside class="sidebar" id="sidebar"><div class="side-top"><div class="side-title">المشاريع</div><button class="side-close" id="sideClose">×</button></div><button class="new-project" id="newProjectBtn">✎ &nbsp; مشروع جديد</button><div class="side-label">مثبتة</div><div class="project-list" id="pinnedList"></div><div class="side-label">المشاريع الأخيرة</div><div class="project-list" id="projectList"></div><div class="side-foot" id="profileName">حساب Darko</div></aside>
-  <section class="output-drawer" id="outputDrawer"><div class="drawer-handle" id="drawerHandle" title="اسحب لتغيير ارتفاع نافذة التشغيل"><div class="handle-pill"></div></div><div class="drawer-collapsed-label" id="collapsedLabel">اسحب للأعلى لعرض نافذة التشغيل</div><div class="drawer-head hidden" id="drawerHead"><b>TERMINAL / OUTPUT</b><span class="spacer"></span><button class="small-btn" id="clearOutput">مسح</button><button class="small-btn" id="minOutput">تصغير</button><button class="small-btn" id="maxOutput">تكبير</button></div><pre class="console hidden" id="console">جاهز للتشغيل.</pre></section>
- </main>
-</div>
-<div class="auth-screen" id="authScreen"><section class="auth-card"><div class="auth-handle"></div><h1>سجّل الدخول أو أنشئ حساباً</h1><p>احفظ مشاريعك البرمجية وواصل العمل عليها من أي جهاز.</p><div class="auth-providers"><button class="auth-provider" id="googleBtn"><span class="provider-icon">🌐</span> المتابعة باستخدام حساب Google</button><button class="auth-provider" id="phoneBtn"><span class="provider-icon">♧</span> المتابعة باستخدام رقم الهاتف</button></div><div class="auth-divider">أو</div><form class="auth-fields" id="emailForm"><input id="emailInput" type="email" placeholder="عنوان البريد الإلكتروني" autocomplete="email" required><input id="passwordInput" type="password" placeholder="كلمة المرور" minlength="6" autocomplete="current-password" required><button class="auth-submit" type="submit" id="emailSubmit">المتابعة</button></form><button class="auth-switch" id="authSwitch">إنشاء حساب جديد</button><div class="auth-note">بالمتابعة، أنت توافق على شروط الاستخدام وسياسة الخصوصية.</div><div id="recaptcha-container" class="recaptcha-slot"></div></section></div>
-<div class="toast hidden" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script><script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script><script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,GoogleAuthProvider,RecaptchaVerifier,signInWithRedirect,getRedirectResult,onAuthStateChanged,signInWithPhoneNumber,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,doc,setDoc,getDocs,collection,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DarKo Studio</title>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+  <style>
+    :root {
+      --bg: #0b0e13;
+      --panel: #131820;
+      --panel-2: #1a212c;
+      --border: #2a3342;
+      --text: #eef2f7;
+      --muted: #8b96a8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --run: #1f883d;
+      --run-hover: #269f49;
+      --kw: #ff7b72;
+      --builtin: #79c0ff;
+      --str: #a5d6ff;
+      --num: #ffa657;
+      --comment: #8b949e;
+      --op: #d2a8ff;
+    }
 
-// استبدل القيم التالية بإعدادات Firebase الحقيقية الخاصة بمشروعك.
-const firebaseConfig={apiKey:'YOUR_API_KEY',authDomain:'YOUR_PROJECT.firebaseapp.com',projectId:'YOUR_PROJECT_ID',appId:'YOUR_APP_ID'};
-// ضع رابط خدمة تشغيل آمنة لـ Java و C++ هنا بعد إعدادها. اتركه فارغاً إلى ذلك الحين.
-const SECURE_RUNNER_URL='';
-const $=id=>document.getElementById(id);let app,auth,db,user=null,projects=[],activeId=null,activeLang='python',isSignup=false,phoneVerifier=null,phoneConfirmation=null,saveTimer=null,drawerStartY=0,drawerStartHeight=0;
-const languages={python:{label:'Python',icon:'🐍',file:'main.py',starter:'print("Hello from Darko Studio!")\nfor i in range(1, 4):\n    print("Step:", i)'},java:{label:'Java',icon:'☕',file:'Main.java',starter:'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello from Darko Studio!");\n    }\n} '},cpp:{label:'C++',icon:'C++',file:'main.cpp',starter:'#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello from Darko Studio!" << endl;\n    return 0;\n}'}};
-const starter=()=>languages[activeLang].starter;
-function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),2800)}
-function safeId(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2)}
-function activeProject(){return projects.find(p=>p.id===activeId)}
-function fileFor(p){return p?.files?.[p.language||'python']?.name||languages[p?.language||'python'].file}
-function codeFor(p){return p?.files?.[p.language||'python']?.code??languages[p?.language||'python'].starter}
-function persistLocal(){if(user)localStorage.setItem('darko_cache_'+user.uid,JSON.stringify(projects))}
-async function loadProjects(){if(!user||!db)return;try{const snap=await getDocs(collection(db,'users',user.uid,'projects'));projects=snap.docs.map(d=>({id:d.id,...d.data()}));persistLocal();}catch(e){console.error(e);try{projects=JSON.parse(localStorage.getItem('darko_cache_'+user.uid)||'[]')}catch{projects=[]}toast('تعذر تحميل المشاريع من السحابة؛ نعرض النسخة المحلية.')}renderProjects();if(!activeId&&projects.length)openProject(projects.sort((a,b)=>(b.updatedAt?.seconds||b.updatedAt||0)-(a.updatedAt?.seconds||a.updatedAt||0))[0].id);}
-async function storeProject(p){if(!p||!user||!db)return;p.updatedAt=Date.now();persistLocal();$('saveState').textContent='جارٍ الحفظ…';const {id,...data}=p;try{await setDoc(doc(db,'users',user.uid,'projects',id),{...data,updatedAt:serverTimestamp()},{merge:true});$('saveState').textContent='تم الحفظ';}catch(e){console.error(e);$('saveState').textContent='محفوظ محلياً';toast('تعذر الحفظ السحابي. تحقق من اتصالك وقواعد Firestore.')}}
-function scheduleSave(){const p=activeProject();if(!p)return;p.name=$('repoName').textContent.trim()||p.name;p.language=activeLang;p.files=p.files||{};p.files[activeLang]={name:languages[activeLang].file,code:$('code').value};p.updatedAt=Date.now();persistLocal();$('saveState').textContent='جارٍ الحفظ…';clearTimeout(saveTimer);saveTimer=setTimeout(()=>storeProject(p),650);renderProjects();}
-async function createProject(){const p={id:safeId(),name:'مشروع '+(projects.length+1),language:activeLang,pinned:false,files:{[activeLang]:{name:languages[activeLang].file,code:''}},createdAt:Date.now(),updatedAt:Date.now()};projects.unshift(p);persistLocal();await storeProject(p);openProject(p.id);closeSidebar();}
-function openProject(id){const p=projects.find(x=>x.id===id);if(!p)return;activeId=id;activeLang=p.language||'python';if(!p.files)p.files={[activeLang]:{name:languages[activeLang].file,code:p.code||languages[activeLang].starter}};if(!p.files[activeLang])p.files[activeLang]={name:languages[activeLang].file,code:languages[activeLang].starter};$('repoName').textContent=p.name;$('crumbProject').textContent=p.name;$('repoFile').textContent=fileFor(p);$('crumbFile').textContent=fileFor(p);$('code').value=codeFor(p);syncLanguageUI();renderEditor();$('console').textContent='جاهز للتشغيل.';renderProjects();}
-function switchLanguage(lang){if(!languages[lang])return;const p=activeProject();if(p){p.files=p.files||{};p.files[activeLang]={name:languages[activeLang].file,code:$('code').value};p.language=lang;if(!p.files[lang])p.files[lang]={name:languages[lang].file,code:languages[lang].starter};activeLang=lang;$('code').value=p.files[lang].code;persistLocal();scheduleSave();}else activeLang=lang;syncLanguageUI();renderEditor();}
-function syncLanguageUI(){$('languageIcon').textContent=languages[activeLang].icon;$('languageIcon').title=languages[activeLang].label;$('repoFile').textContent=languages[activeLang].file;$('crumbFile').textContent=languages[activeLang].file;document.querySelectorAll('.language-option').forEach(b=>b.classList.toggle('selected',b.dataset.lang===activeLang));}
-function renderProjects(){const pinned=$('pinnedList'),list=$('projectList');pinned.innerHTML='';list.innerHTML='';const sorted=[...projects].sort((a,b)=>(b.updatedAt?.seconds||b.updatedAt||0)-(a.updatedAt?.seconds||a.updatedAt||0));const pins=sorted.filter(p=>p.pinned);for(const p of pins)pinned.append(projectRow(p));for(const p of sorted)list.append(projectRow(p));if(!pins.length)pinned.innerHTML='<div style="color:#6f7885;padding:8px">لا توجد مشاريع مثبتة</div>';if(!sorted.length)list.innerHTML='<div style="color:#6f7885;padding:8px">لا توجد مشاريع بعد</div>';}
-function projectRow(p){const row=document.createElement('div');row.className='project-row'+(p.id===activeId?' active':'');const pin=document.createElement('span');pin.className='pin';pin.textContent=p.pinned?'📌':'';const open=document.createElement('button');open.className='project-open';open.textContent=p.name;open.onclick=()=>{openProject(p.id);closeSidebar()};const more=document.createElement('button');more.className='project-more';more.textContent='…';more.onclick=()=>{const action=prompt('اكتب: pin للتثبيت، rename لإعادة التسمية، delete للحذف');if(action==='pin'){p.pinned=!p.pinned;storeProject(p).then(renderProjects)}else if(action==='rename'){const n=prompt('اسم المشروع',p.name);if(n?.trim()){p.name=n.trim();if(p.id===activeId)$('repoName').textContent=p.name;storeProject(p).then(renderProjects)}}else if(action==='delete'&&confirm('هل تريد حذف المشروع؟')){projects=projects.filter(x=>x.id!==p.id);persistLocal();deleteDoc(doc(db,'users',user.uid,'projects',p.id)).catch(console.error);if(activeId===p.id){activeId=null;$('code').value='';}renderProjects();}};row.append(pin,open,more);return row;}
-function openSidebar(){$('sidebar').classList.add('open');$('sideOverlay').classList.remove('hidden')}function closeSidebar(){$('sidebar').classList.remove('open');$('sideOverlay').classList.add('hidden')}
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-const syntaxKeywords = {
-  python: new Set('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' ')),
-  java: new Set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null var record sealed permits yield'.split(' ')),
-  cpp: new Set('alignas alignof and and_eq asm auto bitand bitor bool break case catch char class compl concept const constexpr const_cast continue co_await co_return co_yield decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires return short signed sizeof static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while'.split(' '))
-};
-const syntaxBuiltins = {
-  python: new Set('print input len range int str float list dict set tuple sum min max abs open enumerate zip map filter sorted type super self'.split(' ')),
-  java: new Set('System String Integer Boolean Double Float Math Object Scanner ArrayList HashMap List Map'.split(' ')),
-  cpp: new Set('cout cin cerr endl string vector map set pair printf scanf size_t std'.split(' '))
-};
-function highlightLine(line) {
-  let out = '', i = 0;
-  const keywords = syntaxKeywords[activeLang] || syntaxKeywords.python;
-  const builtins = syntaxBuiltins[activeLang] || new Set();
-  while (i < line.length) {
-    const rest = line.slice(i); let m;
-    if ((activeLang === 'python' && rest.startsWith('#')) || (activeLang !== 'python' && rest.startsWith('//'))) {
-      out += '<span class="comment">' + esc(rest) + '</span>'; break;
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    if (activeLang !== 'python' && rest.startsWith('/*')) {
-      out += '<span class="comment">' + esc(rest) + '</span>'; break;
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
     }
-    if ((m = rest.match(/^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)/))) {
-      out += '<span class="str">' + esc(m[0]) + '</span>'; i += m[0].length; continue;
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: relative;
     }
-    if ((m = rest.match(/^(?:0[xX][\da-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/))) {
-      out += '<span class="num">' + m[0] + '</span>'; i += m[0].length; continue;
+
+    .top-bar {
+      height: 54px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      gap: 8px;
+      z-index: 35;
+      flex-shrink: 0;
     }
-    if ((m = rest.match(/^[A-Za-z_$][\w$]*/))) {
-      const word = m[0];
-      if (keywords.has(word)) out += '<span class="kw">' + esc(word) + '</span>';
-      else if (builtins.has(word)) out += '<span class="builtin">' + esc(word) + '</span>';
-      else out += esc(word);
-      i += word.length; continue;
+
+    .top-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    if ((m = rest.match(/^(?:===|!==|==|!=|<=|>=|=>|->|\+\+|--|&&|\|\||\+=|-=|\*=|\/=|<<|>>|[+\-*\/%=<>!&|^~:.,;()[\]{}?#])/))) {
-      out += '<span class="op">' + esc(m[0]) + '</span>'; i += m[0].length; continue;
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      margin-inline-start: 4px;
     }
-    out += esc(line[i]); i++;
-  }
-  return out || ' ';
-}
-function renderEditor(){const lines=$('code').value.split('\n');$('paint').innerHTML=lines.map(highlightLine).join('\n')+'\n';$('gutter').textContent=lines.map((_,i)=>i+1).join('\n');syncScroll()}
-function syncScroll(){$('paint').style.transform=`translate(${- $('code').scrollLeft}px,${- $('code').scrollTop}px)`;$('gutter').style.transform=`translateY(${- $('code').scrollTop}px)`}
-function openOutput(text=''){const d=$('outputDrawer');d.classList.add('open');d.classList.remove('full');$('collapsedLabel').classList.add('hidden');$('drawerHead').classList.remove('hidden');$('console').classList.remove('hidden');$('console').textContent=text;}
-function collapseOutput(){const d=$('outputDrawer');d.classList.remove('open','full');$('collapsedLabel').classList.remove('hidden');$('drawerHead').classList.add('hidden');$('console').classList.add('hidden')}
-async function downloadProject(){const p=activeProject();if(!p)return toast('اكتب كوداً أو أنشئ مشروعاً أولاً.');p.files=p.files||{};p.files[activeLang]={name:languages[activeLang].file,code:$('code').value};const entries=Object.values(p.files);let blob,name;if(entries.length>1&&window.JSZip){const zip=new JSZip();for(const f of entries)zip.file(f.name,f.code);blob=await zip.generateAsync({type:'blob'});name=(p.name.replace(/[^\w\-ء-ي]+/g,'_')||'darko-project')+'.zip';}else{blob=new Blob([$('code').value],{type:'text/plain;charset=utf-8'});name=languages[activeLang].file;}try{if(window.showSaveFilePicker){const handle=await showSaveFilePicker({suggestedName:name});const writable=await handle.createWritable();await writable.write(blob);await writable.close();toast('تم حفظ الملف في المكان الذي اخترته.');return;}}catch(e){if(e.name==='AbortError')return;}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('بدأ تحميل الملف.')}
-function downloadAll(){const p=activeProject();if(!p)return;const files=p.files||{};const lines=Object.entries(files).map(([lang,f])=>'===== '+f.name+' =====\n'+f.code).join('\n\n');const blob=new Blob([lines],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(p.name.replace(/[^\w\-ء-ي]+/g,'_')||'darko-project')+'.txt';a.click();URL.revokeObjectURL(a.href)}
-async function runCode(){const code=$('code').value;openOutput('جارٍ تشغيل '+languages[activeLang].label+'…');$('runBtn').disabled=true;try{if(activeLang==='python'){if(!window.Sk)throw new Error('محرك Python لم يتم تحميله. تحقق من الإنترنت.');let output='';Sk.configure({output:s=>output+=s,read:x=>Sk.builtinFiles.files[x],inputfun:prompt,inputfunTakesPrompt:true});await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,code,true));$('console').textContent=output||'اكتمل التنفيذ دون مخرجات.';$('console').classList.remove('error');}else if(SECURE_RUNNER_URL){const response=await fetch(SECURE_RUNNER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:activeLang,code})});if(!response.ok)throw new Error('خدمة التشغيل أعادت الخطأ '+response.status);const data=await response.json();$('console').textContent=data.output||data.stdout||data.stderr||'انتهى التنفيذ.';$('console').classList.toggle('error',!!data.error||!!data.stderr);}else{$('console').textContent='المحرر جاهز لكتابة '+languages[activeLang].label+'. لتشغيل هذه اللغة، يلزم ربط خدمة Compile/Run آمنة ومعزولة على الخادم. لا يتم تشغيل كود Java أو C++ على صفحة GitHub Pages نفسها.';$('console').classList.add('error');}}catch(e){$('console').textContent=String(e);$('console').classList.add('error')}finally{$('runBtn').disabled=false;if(activeProject())scheduleSave()}}
-$('code').addEventListener('input',async()=>{renderEditor();if(!activeProject()){const firstText=$('code').value;await createProject();$('code').value=firstText;const p=activeProject();if(p)p.files[activeLang].code=firstText;}scheduleSave()});$('code').addEventListener('scroll',syncScroll);$('code').addEventListener('keydown',e=>{
- const t=e.target,s=t.selectionStart,end=t.selectionEnd,v=t.value;
- if(e.key==='Tab'){
-  e.preventDefault();
-  if(s!==end && v.slice(s,end).includes('\n')){
-   const lineStart=v.lastIndexOf('\n',s-1)+1, lineEnd=v.indexOf('\n',end);
-   const stop=lineEnd<0?v.length:lineEnd, block=v.slice(lineStart,stop).split('\n').map(x=>'    '+x).join('\n');
-   t.setRangeText(block,lineStart,stop,'select');
-  } else t.setRangeText('    ',s,end,'end');
-  renderEditor();scheduleSave();return;
- }
- if(e.key==='Enter'){
-  e.preventDefault();
-  const lineStart=v.lastIndexOf('\n',s-1)+1,line=v.slice(lineStart,s),indent=(line.match(/^\s*/)||[''])[0];
-  let extra='';
-  if(activeLang==='python' && /:\s*(#.*)?$/.test(line.trimEnd())) extra='    ';
-  if(activeLang!=='python' && /\{\s*$/.test(line.trimEnd())) extra='    ';
-  const between=activeLang!=='python' && extra && /^\s*\}/.test(v.slice(end)) ? '\n'+indent+'    '+'\n'+indent : '';
-  if(between){t.setRangeText('\n'+indent+extra+between,s,end,'end');t.setSelectionRange(s+1+indent.length+extra.length,s+1+indent.length+extra.length);}
-  else t.setRangeText('\n'+indent+extra,s,end,'end');
-  renderEditor();scheduleSave();return;
- }
- if(e.key==='Backspace' && s===end && s>0){
-  const pairs={'(':')','[':']','{':'}','"':'"',"'":"'",'`':'`'};
-  if(pairs[v[s-1]]===v[s]){e.preventDefault();t.setRangeText('',s-1,s+1,'end');renderEditor();scheduleSave();return;}
- }
- const pairs={'(':')','[':']','{':'}','"':'"',"'":"'",'`':'`'};
- if(pairs[e.key] && s===end){
-  if(e.key!==pairs[e.key] && v[s]===pairs[e.key]){e.preventDefault();t.setSelectionRange(s+1,s+1);return;}
-  e.preventDefault();t.setRangeText(e.key+pairs[e.key],s,end,'end');t.setSelectionRange(s+1,s+1);renderEditor();scheduleSave();return;
- }
- if(e.key==='}' && s===end){
-  const lineStart=v.lastIndexOf('\n',s-1)+1,prefix=v.slice(lineStart,s);
-  if(/^\s{4,}$/.test(prefix)){e.preventDefault();const trimmed=prefix.slice(4);t.setRangeText('} ',lineStart,s,'end');t.setSelectionRange(lineStart+trimmed.length+1,lineStart+trimmed.length+1);renderEditor();scheduleSave();}
- }
-});
-$('codeMode').onclick=()=>{$('codeMode').classList.add('active');$('blameMode').classList.remove('active');$('code').focus()};$('blameMode').onclick=()=>{toast('عرض Blame يحتاج ربط سجل Git للمشروع.');$('blameMode').classList.add('active');$('codeMode').classList.remove('active')};$('runBtn').onclick=runCode;$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);toast('تم نسخ الكود بالكامل.')}catch{ $('code').select();document.execCommand('copy');toast('تم نسخ الكود.')}};$('downloadBtn').onclick=downloadProject;$('languageToggle').onclick=()=>{$('languageMenu').classList.toggle('hidden');$('languageToggle').textContent=$('languageMenu').classList.contains('hidden')?'⌄':'⌃'};document.querySelectorAll('.language-option').forEach(b=>b.onclick=()=>{$('languageMenu').classList.add('hidden');$('languageToggle').textContent='⌄';switchLanguage(b.dataset.lang)});document.addEventListener('click',e=>{if(!e.target.closest('.language-wrap')){$('languageMenu').classList.add('hidden');$('languageToggle').textContent='⌄'}});
-$('menuBtn').onclick=openSidebar;$('sideClose').onclick=closeSidebar;$('sideOverlay').onclick=closeSidebar;$('newProjectBtn').onclick=createProject;$('clearOutput').onclick=()=>$('console').textContent='';$('minOutput').onclick=collapseOutput;$('maxOutput').onclick=()=>{$('outputDrawer').classList.add('full');$('outputDrawer').classList.remove('open')};$('drawerHandle').addEventListener('click',()=>{if($('outputDrawer').classList.contains('open'))collapseOutput();else openOutput('جاهز للتشغيل.')});$('drawerHandle').addEventListener('pointerdown',e=>{drawerStartY=e.clientY;drawerStartHeight=$('outputDrawer').getBoundingClientRect().height;$('drawerHandle').setPointerCapture(e.pointerId)});$('drawerHandle').addEventListener('pointermove',e=>{if(!drawerStartY)return;const delta=drawerStartY-e.clientY,height=Math.max(42,Math.min(innerHeight-120,drawerStartHeight+delta));const d=$('outputDrawer');d.style.height=height+'px';if(height<=50)collapseOutput();else{d.classList.add('open');$('collapsedLabel').classList.add('hidden');$('drawerHead').classList.remove('hidden');$('console').classList.remove('hidden')}});$('drawerHandle').addEventListener('pointerup',()=>{drawerStartY=0});
-$('accountBtn').onclick=async()=>{if(user&&confirm('تسجيل الخروج من Darko Studio؟'))await signOut(auth)};
-$('authSwitch').onclick=()=>{isSignup=!isSignup;$('authSwitch').textContent=isSignup?'لديك حساب؟ تسجيل الدخول':'إنشاء حساب جديد';$('emailSubmit').textContent=isSignup?'إنشاء الحساب':'المتابعة'};
-$('emailForm').onsubmit=async e=>{e.preventDefault();const email=$('emailInput').value.trim(),password=$('passwordInput').value;try{if(isSignup)await createUserWithEmailAndPassword(auth,email,password);else await signInWithEmailAndPassword(auth,email,password)}catch(err){toast(authMessage(err.code,err.message))}};
-function authMessage(code,fallback){const m={'auth/invalid-email':'عنوان البريد الإلكتروني غير صحيح.','auth/user-not-found':'لا يوجد حساب بهذا البريد.','auth/wrong-password':'كلمة المرور غير صحيحة.','auth/email-already-in-use':'هذا البريد مسجل بالفعل.','auth/weak-password':'استخدم كلمة مرور من 6 أحرف على الأقل.','auth/invalid-credential':'بيانات الدخول غير صحيحة.'};return m[code]||fallback}
-$('googleBtn').onclick=async()=>{try{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await signInWithRedirect(auth,provider)}catch(e){toast(e.message)}};
-$('phoneBtn').onclick=async()=>{try{const phone=prompt('أدخل رقم هاتفك مع مفتاح الدولة، مثال +249…');if(!phone)return;if(!phoneVerifier)phoneVerifier=new RecaptchaVerifier(auth,'recaptcha-container',{size:'invisible'});phoneConfirmation=await signInWithPhoneNumber(auth,phone,phoneVerifier);const code=prompt('أدخل رمز التحقق المرسل برسالة SMS');if(code)await phoneConfirmation.confirm(code)}catch(e){toast(e.message);phoneVerifier?.clear();phoneVerifier=null}};
-async function init(){try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);await getRedirectResult(auth).catch(e=>toast(e.message));onAuthStateChanged(auth,async u=>{user=u;if(u){$('authScreen').classList.add('hidden');$('profileName').textContent=u.displayName||u.email||u.phoneNumber||'حساب Darko';await loadProjects();if(!projects.length){activeId=null;$('code').value='';$('repoName').textContent='مشروع جديد';$('crumbProject').textContent='مشروع جديد';renderEditor();}}else{$('authScreen').classList.remove('hidden');projects=[];activeId=null;renderProjects();}})}catch(e){console.error(e);toast('إعدادات Firebase غير مكتملة أو غير صحيحة. أضف بيانات مشروعك داخل index.html.')}}
-init();syncLanguageUI();renderEditor();
-</script>
-</body></html>
+
+    button, input {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-run {
+      background: var(--run);
+      border-color: var(--run-hover);
+      color: #fff;
+      font-weight: 700;
+      padding: 6px 13px;
+    }
+
+    .btn-login {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .lang-switcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 6px;
+      gap: 4px;
+    }
+
+    .lang-icon-btn {
+      background: transparent;
+      border: 0;
+      padding: 2px 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+    }
+
+    .lang-arrow-btn {
+      background: transparent;
+      border: 0;
+      padding: 2px 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-arrow-btn.open {
+      transform: rotate(180deg);
+      color: var(--text);
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 155px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+    }
+
+    .lang-menu.open {
+      display: flex;
+    }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+
+    .lang-option:hover, .lang-option.active {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .menu-wrapper {
+      position: relative;
+    }
+
+    .quick-options-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 185px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+    }
+
+    .quick-options-menu.open {
+      display: flex;
+    }
+
+    .quick-option-item {
+      text-align: right;
+      background: transparent;
+      border: 0;
+      padding: 8px 10px;
+      border-radius: 7px;
+      width: 100%;
+    }
+
+    .quick-option-item:hover {
+      background: var(--panel-2);
+    }
+
+    .main-body {
+      flex: 1;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drawer-sidebar {
+      position: fixed;
+      top: 54px;
+      right: 0;
+      bottom: 0;
+      width: 270px;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      z-index: 45;
+      overflow-y: auto;
+    }
+
+    .drawer-sidebar.open {
+      transform: translateX(0);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .project-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .project-card-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .editor-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-width: 0;
+    }
+
+    .sub-toolbar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .project-name-input {
+      background: var(--bg);
+      width: 170px;
+      padding: 5px 9px;
+    }
+
+    .code-stage {
+      position: relative;
+      flex: 1;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .code-highlight,
+    .code-input {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 14px;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre;
+      overflow: auto;
+      border: 0;
+      outline: none;
+      width: 100%;
+      height: 100%;
+      tab-size: 2;
+    }
+
+    .code-highlight {
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .code-input {
+      background: transparent;
+      color: transparent;
+      caret-color: var(--text);
+      resize: none;
+      z-index: 2;
+    }
+
+    .kw { color: var(--kw); font-weight: 600; }
+    .builtin { color: var(--builtin); }
+    .str { color: var(--str); }
+    .num { color: var(--num); }
+    .comment { color: var(--comment); font-style: italic; }
+    .op { color: var(--op); }
+
+    /* Draggable / Collapsible Bottom Output Sheet */
+    .bottom-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 40px;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      z-index: 30;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+      transition: height 0.16s ease;
+    }
+
+    .bottom-sheet.visible {
+      display: flex;
+    }
+
+    .bottom-sheet.dragging {
+      transition: none;
+    }
+
+    .drag-handle-zone {
+      height: 38px;
+      background: var(--panel-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      cursor: ns-resize;
+      touch-action: none;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .white-grip-bar {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      margin: 0 auto;
+    }
+
+    .sheet-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .sheet-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sheet-actions button {
+      padding: 3px 8px;
+      font-size: 0.75rem;
+    }
+
+    .console-output {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      font-family: Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      background: #080b0f;
+    }
+
+    /* Auth Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .close-modal-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: transparent;
+      border: 0;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    .auth-provider-btn {
+      width: 100%;
+      padding: 10px 12px;
+      font-weight: 600;
+      text-align: center;
+      background: var(--panel-2);
+    }
+
+    .auth-divider {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 2px 0;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      padding: 10px 12px;
+      background: #ffffff;
+      color: #0b0e13;
+      font-weight: 700;
+      border-color: #ffffff;
+    }
+
+    .muted-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-group">
+        <button id="sidebarToggleBtn" type="button" title="القائمة الجانبية">☰</button>
+        <span class="brand-title">DarKo Studio</span>
+
+        <div class="lang-switcher">
+          <button id="activeLangIconBtn" class="lang-icon-btn" type="button" title="اللغة الحالية"></button>
+          <button id="langArrowBtn" class="lang-arrow-btn" type="button" aria-label="تبديل اللغة">▾</button>
+
+          <div id="langDropdown" class="lang-menu">
+            <button class="lang-option active" data-lang="python" type="button">
+              <span>Python</span>
+              <span id="optIconPython"></span>
+            </button>
+            <button class="lang-option" data-lang="java" type="button">
+              <span>Java</span>
+              <span id="optIconJava"></span>
+            </button>
+            <button class="lang-option" data-lang="cpp" type="button">
+              <span>C++</span>
+              <span id="optIconCpp"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-group">
+        <button id="runBtn" class="btn-run" type="button">▶ RUN</button>
+        <button id="copyAllBtn" type="button" title="نسخ الكود بالكامل">📋</button>
+        <button id="authOpenBtn" class="btn-login" type="button">تسجيل الدخول</button>
+
+        <div class="menu-wrapper">
+          <button id="quickMenuBtn" type="button" title="خيارات سريعة">=</button>
+          <div id="quickOptionsMenu" class="quick-options-menu">
+            <button id="optNewProject" class="quick-option-item" type="button">+ مشروع جديد</button>
+            <button id="optCopyCode" class="quick-option-item" type="button">نسخ كل الكود</button>
+            <button id="optClearCode" class="quick-option-item" type="button">تفريغ المحرر</button>
+            <button id="optOpenProjects" class="quick-option-item" type="button">المشاريع الأخيرة</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-body">
+      <aside id="projectsSidebar" class="drawer-sidebar">
+        <div>
+          <div class="section-label">الحساب</div>
+          <div class="project-card" style="flex-direction: column; align-items: flex-start;">
+            <strong id="userDisplayLabel">زائر (DarKo)</strong>
+            <span id="userStatusLabel" class="muted-note">الحفظ التلقائي مفعل</span>
+          </div>
+        </div>
+
+        <button id="sidebarNewProjectBtn" type="button">+ مشروع جديد</button>
+
+        <div>
+          <div class="section-label">المشاريع الأخيرة</div>
+          <div id="recentProjectsList" style="display: flex; flex-direction: column; gap: 6px;"></div>
+        </div>
+      </aside>
+
+      <main class="editor-column">
+        <div class="sub-toolbar">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <input id="currentProjectTitle" class="project-name-input" type="text" value="مشروع 1" />
+            <span id="saveStateText" class="muted-note">جاهز</span>
+          </div>
+          <span id="copyFeedback" class="muted-note"></span>
+        </div>
+
+        <div class="code-stage">
+          <pre id="codeHighlight" class="code-highlight" aria-hidden="true"></pre>
+          <textarea id="codeEditor" class="code-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="اكتب أول حرف ليبدأ مشروع 1 تلقائياً..."></textarea>
+        </div>
+
+        <section id="outputSheet" class="bottom-sheet">
+          <div id="sheetDragHandle" class="drag-handle-zone">
+            <div class="sheet-title-row">
+              <span>المخرجات</span>
+            </div>
+            <div class="white-grip-bar"></div>
+            <div class="sheet-actions">
+              <button id="sheetMinBtn" type="button" title="تصغير للشريط">▁</button>
+              <button id="sheetMaxBtn" type="button" title="توسيع كامل">⤢</button>
+              <button id="sheetCloseBtn" type="button" title="إخفاء">✕</button>
+            </div>
+          </div>
+          <div id="consoleOutput" class="console-output"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- نافذة تسجيل الدخول عند فتح الموقع -->
+  <div id="authModal" class="modal-overlay open">
+    <div class="auth-box">
+      <button id="closeAuthBtn" class="close-modal-btn" type="button" aria-label="إغلاق">✕</button>
+      <h2 style="margin: 0; font-size: 1.25rem; text-align: center;">سجّل الدخول أو أنشئ حساباً</h2>
+      <p class="muted-note" style="margin: 0; text-align: center;">
+        أنشئ حسابك وابدأ البرمجة واحفظ مشاريعك بأمان.
+      </p>
+
+      <button id="googleAuthBtn" class="auth-provider-btn" type="button">
+        المتابعة باستخدام حساب Google
+      </button>
+      <button id="phoneAuthBtn" class="auth-provider-btn" type="button">
+        المتابعة باستخدام رقم الهاتف
+      </button>
+
+      <div class="auth-divider">أو باستخدام البريد الإلكتروني</div>
+
+      <input id="emailInput" type="email" placeholder="عنوان البريد الإلكتروني" />
+      <input id="passwordInput" type="password" placeholder="كلمة المرور" />
+      <button id="emailContinueBtn" class="auth-submit-btn" type="button">متابعة</button>
+      <div id="authStatusMsg" class="muted-note" style="text-align: center;"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      setDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const firebaseConfigured = !firebaseConfig.apiKey.startsWith("YOUR_");
+    let auth = null;
+    let db = null;
+    let user = null;
+
+    if (firebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    }
+
+    const $ = (id) => document.getElementById(id);
+
+    const LANG_ICONS = {
+      python: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.5 2 7.8 4 7.8 4V6.1H12.1V6.7H6.1C6.1 6.7 3 6.3 3 11.2C3 16.1 5.7 15.9 5.7 15.9H7.5V13.6C7.5 13.6 7.4 10.6 10.4 10.6H14.7C14.7 10.6 17.5 10.6 17.5 7.9V4.8C17.5 4.8 17.9 2 12 2ZM9.6 3.7C10.1 3.7 10.5 4.1 10.5 4.6C10.5 5.1 10.1 5.5 9.6 5.5C9.1 5.5 8.7 5.1 8.7 4.6C8.7 4.1 9.1 3.7 9.6 3.7Z" fill="#3776AB"/><path d="M12 22C16.5 22 16.2 20 16.2 20V17.9H11.9V17.3H17.9C17.9 17.3 21 17.7 21 12.8C21 7.9 18.3 8.1 18.3 8.1H16.5V10.4C16.5 10.4 16.6 13.4 13.6 13.4H9.3C9.3 13.4 6.5 13.4 6.5 16.1V19.2C6.5 19.2 6.1 22 12 22ZM14.4 20.3C13.9 20.3 13.5 19.9 13.5 19.4C13.5 18.9 13.9 18.5 14.4 18.5C14.9 18.5 15.3 18.9 15.3 19.4C15.3 19.9 14.9 20.3 14.4 20.3Z" fill="#FFD43B"/></svg>`,
+      java: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8.5 16.5C8.5 16.5 7.2 17.3 9.4 17.6C12 17.9 13.3 17.8 16.1 17.3C16.1 17.3 16.8 17.7 17.8 18.1C14.2 19.6 9.6 18.9 8.5 16.5Z" fill="#E76F00"/><path d="M15.2 13.2C16.8 14.1 17.6 15.2 16.1 16.3C16.1 16.3 18.4 15.8 17.6 14.2C17.1 13.2 15.2 13.2 15.2 13.2Z" fill="#5382A1"/><path d="M12.3 3C12.3 3 14.6 5.3 12.5 8C10.8 10.1 11.7 11.3 12.5 12.4C10.4 10.5 8.9 9.1 10.4 6.7C11.5 5 12.3 3 12.3 3Z" fill="#E76F00"/></svg>`,
+      cpp: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00599C"/><text x="12" y="15.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">C++</text></svg>`
+    };
+
+    const syntaxKeywords = {
+      python: new Set('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' ')),
+      java: new Set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null var'.split(' ')),
+      cpp: new Set('alignas alignof and and_eq asm auto bitand bitor bool break case catch char class compl concept const constexpr const_cast continue decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while'.split(' '))
+    };
+
+    const syntaxBuiltins = {
+      python: new Set('print input len range int str float list dict set tuple sum min max abs open enumerate zip map filter sorted type super self'.split(' ')),
+      java: new Set('System String Integer Boolean Double Float Math Object Scanner ArrayList HashMap List Map'.split(' ')),
+      cpp: new Set('cout cin cerr endl string vector map set pair printf scanf size_t std'.split(' '))
+    };
+
+    let activeLang = 'python';
+    let projects = JSON.parse(localStorage.getItem('darko_studio_projects_v1') || '[]');
+    let activeProjectId = localStorage.getItem('darko_studio_active_id_v1') || null;
+    let firstTypedInSession = false;
+
+    function saveProjectsLocal() {
+      localStorage.setItem('darko_studio_projects_v1', JSON.stringify(projects));
+      if (activeProjectId) {
+        localStorage.setItem('darko_studio_active_id_v1', activeProjectId);
+      }
+    }
+
+    async function syncActiveProjectCloud() {
+      if (!db || !user || !activeProjectId) return;
+      const current = projects.find((p) => p.id === activeProjectId);
+      if (!current) return;
+      try {
+        await setDoc(doc(db, 'users', user.uid, 'projects', current.id), {
+          title: current.title,
+          lang: current.lang,
+          code: current.code,
+          updatedAt: serverTimestamp()
+        });
+      } catch (_) {}
+    }
+
+    function nextDefaultProjectTitle() {
+      const existingNums = projects
+        .map((p) => {
+          const match = String(p.title || '').match(/^مشروع\s*(\d+)$/);
+          return match ? Number(match[1]) : 0;
+        });
+      const maxNum = existingNums.length ? Math.max(...existingNums) : 0;
+      return `مشروع ${maxNum + 1}`;
+    }
+
+    function ensureProjectOnFirstType() {
+      const text = $('codeEditor').value;
+      if (!text.trim()) return;
+      if (!activeProjectId) {
+        const id = 'proj_' + Date.now();
+        const title = $('currentProjectTitle').value.trim() || 'مشروع 1';
+        const newProj = {
+          id,
+          title,
+          lang: activeLang,
+          code: text
+        };
+        projects.unshift(newProj);
+        activeProjectId = id;
+        $('currentProjectTitle').value = title;
+        saveProjectsLocal();
+        renderProjectsSidebar();
+      } else {
+        const idx = projects.findIndex((p) => p.id === activeProjectId);
+        if (idx !== -1) {
+          projects[idx].code = text;
+          projects[idx].lang = activeLang;
+          projects[idx].title = $('currentProjectTitle').value.trim() || projects[idx].title;
+          saveProjectsLocal();
+          renderProjectsSidebar();
+        }
+      }
+      firstTypedInSession = true;
+      $('saveStateText').textContent = 'تم الحفظ تلقائياً';
+      syncActiveProjectCloud();
+    }
+
+    function createNewProject() {
+      const id = 'proj_' + Date.now();
+      const title = nextDefaultProjectTitle();
+      const proj = {
+        id,
+        title,
+        lang: activeLang,
+        code: ''
+      };
+      projects.unshift(proj);
+      activeProjectId = id;
+      $('currentProjectTitle').value = title;
+      $('codeEditor').value = '';
+      renderHighlight();
+      saveProjectsLocal();
+      renderProjectsSidebar();
+      syncActiveProjectCloud();
+      $('saveStateText').textContent = `${title} جاهز`;
+    }
+
+    function openProjectById(id) {
+      const found = projects.find((p) => p.id === id);
+      if (!found) return;
+      activeProjectId = found.id;
+      activeLang = found.lang || 'python';
+      setLanguage(activeLang, false);
+      $('currentProjectTitle').value = found.title;
+      $('codeEditor').value = found.code || '';
+      renderHighlight();
+      saveProjectsLocal();
+      renderProjectsSidebar();
+      $('projectsSidebar').classList.remove('open');
+    }
+
+    function renderProjectsSidebar() {
+      const container = $('recentProjectsList');
+      if (!projects.length) {
+        container.innerHTML = '<div class="muted-note">لا توجد مشاريع بعد. اكتب أول حرف لإنشاء مشروع 1 تلقائياً.</div>';
+        return;
+      }
+      container.innerHTML = '';
+      projects.forEach((p) => {
+        const row = document.createElement('div');
+        row.className = 'project-card' + (p.id === activeProjectId ? ' active' : '');
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'project-card-name';
+        nameEl.textContent = p.title;
+        nameEl.onclick = () => openProjectById(p.id);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = '✕';
+        delBtn.onclick = async (e) => {
+          e.stopPropagation();
+          projects = projects.filter((item) => item.id !== p.id);
+          if (activeProjectId === p.id) {
+            activeProjectId = projects[0]?.id || null;
+            if (activeProjectId) {
+              openProjectById(activeProjectId);
+            } else {
+              $('currentProjectTitle').value = 'مشروع 1';
+              $('codeEditor').value = '';
+              renderHighlight();
+            }
+          }
+          saveProjectsLocal();
+          renderProjectsSidebar();
+          if (db && user) {
+            try { await deleteDoc(doc(db, 'users', user.uid, 'projects', p.id)); } catch (_) {}
+          }
+        };
+
+        row.append(nameEl, delBtn);
+        container.appendChild(row);
+      });
+    }
+
+    function setLanguage(lang, updateTitleExt = true) {
+      activeLang = lang;
+      $('activeLangIconBtn').innerHTML = LANG_ICONS[lang] || LANG_ICONS.python;
+      document.querySelectorAll('.lang-option').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      renderHighlight();
+      if (activeProjectId) {
+        const current = projects.find((p) => p.id === activeProjectId);
+        if (current) {
+          current.lang = lang;
+          saveProjectsLocal();
+        }
+      }
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightLine(line) {
+      let out = '';
+      let i = 0;
+      const keywords = syntaxKeywords[activeLang] || syntaxKeywords.python;
+      const builtins = syntaxBuiltins[activeLang] || new Set();
+
+      while (i < line.length) {
+        const rest = line.slice(i);
+        let m;
+
+        if (activeLang === 'python' && rest.startsWith('#')) {
+          out += '<span class="comment">' + esc(rest) + '</span>';
+          break;
+        }
+        if (activeLang !== 'python' && (rest.startsWith('//') || rest.startsWith('/*'))) {
+          out += '<span class="comment">' + esc(rest) + '</span>';
+          break;
+        }
+        if ((m = rest.match(/^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)/))) {
+          out += '<span class="str">' + esc(m[0]) + '</span>';
+          i += m[0].length;
+          continue;
+        }
+        if ((m = rest.match(/^(?:0[xX][\da-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/))) {
+          out += '<span class="num">' + m[0] + '</span>';
+          i += m[0].length;
+          continue;
+        }
+        if ((m = rest.match(/^[A-Za-z_$][\w$]*/))) {
+          const word = m[0];
+          if (keywords.has(word)) {
+            out += '<span class="kw">' + esc(word) + '</span>';
+          } else if (builtins.has(word)) {
+            out += '<span class="builtin">' + esc(word) + '</span>';
+          } else {
+            out += esc(word);
+          }
+          i += word.length;
+          continue;
+        }
+        if ((m = rest.match(/^(?:===|!==|==|!=|<=|>=|=>|->|\+\+|--|&&|\|\||\+=|-=|\*=|\/=|<<|>>|[+\-*\/%=<>!&|^~:.,;()[\]{}?#])/))) {
+          out += '<span class="op">' + esc(m[0]) + '</span>';
+          i += m[0].length;
+          continue;
+        }
+        out += esc(line[i]);
+        i++;
+      }
+      return out || ' ';
+    }
+
+    function renderHighlight() {
+      const lines = $('codeEditor').value.split('\n');
+      $('codeHighlight').innerHTML = lines.map((l) => `<span class="line">${highlightLine(l)}</span>`).join('\n');
+    }
+
+    function syncEditorScroll() {
+      $('codeHighlight').scrollTop = $('codeEditor').scrollTop;
+      $('codeHighlight').scrollLeft = $('codeEditor').scrollLeft;
+    }
+
+    async function copyEntireCode() {
+      const text = $('codeEditor').value;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      $('copyFeedback').textContent = 'تم نسخ الكود';
+      setTimeout(() => { $('copyFeedback').textContent = ''; }, 1800);
+    }
+
+    /* Bottom Sheet Drag & Snap */
+    const sheet = $('outputSheet');
+    const handle = $('sheetDragHandle');
+    let isDraggingSheet = false;
+    let startY = 0;
+    let startHeight = 0;
+
+    function setSheetHeight(px) {
+      const maxH = Math.max(120, $('editorColumn') ? $('editorColumn').clientHeight : window.innerHeight - 96);
+      const minH = 38;
+      const clamped = Math.max(minH, Math.min(maxH, px));
+      sheet.style.height = clamped + 'px';
+    }
+
+    function openOutputSheet(defaultHeight = 230) {
+      sheet.classList.add('visible');
+      setSheetHeight(defaultHeight);
+    }
+
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      isDraggingSheet = true;
+      startY = e.clientY;
+      startHeight = sheet.getBoundingClientRect().height;
+      sheet.classList.add('dragging');
+      handle.setPointerCapture(e.pointerId);
+    });
+
+    handle.addEventListener('pointermove', (e) => {
+      if (!isDraggingSheet) return;
+      const deltaY = startY - e.clientY;
+      setSheetHeight(startHeight + deltaY);
+    });
+
+    handle.addEventListener('pointerup', (e) => {
+      if (!isDraggingSheet) return;
+      isDraggingSheet = false;
+      sheet.classList.remove('dragging');
+      if (handle.hasPointerCapture(e.pointerId)) {
+        handle.releasePointerCapture(e.pointerId);
+      }
+    });
+
+    $('sheetMinBtn').addEventListener('click', () => setSheetHeight(38));
+    $('sheetMaxBtn').addEventListener('click', () => setSheetHeight(window.innerHeight - 96));
+    $('sheetCloseBtn').addEventListener('click', () => sheet.classList.remove('visible'));
+
+    function runProgram() {
+      openOutputSheet(240);
+      const outBox = $('consoleOutput');
+      outBox.textContent = '';
+
+      if (activeLang !== 'python') {
+        outBox.textContent = `وضع ${activeLang.toUpperCase()} مفعّل للتحرير والتلوين. التنفيذ المباشر مخصص لـ Python.`;
+        return;
+      }
+
+      const code = $('codeEditor').value;
+      Sk.configure({
+        output: (txt) => {
+          outBox.textContent += txt;
+          outBox.scrollTop = outBox.scrollHeight;
+        },
+        read: (x) => {
+          if (!Sk.builtinFiles || !Sk.builtinFiles['files'][x]) {
+            throw new Error("File not found: '" + x + "'");
+          }
+          return Sk.builtinFiles['files'][x];
+        }
+      });
+
+      Sk.misceval
+        .asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, code, true))
+        .catch((err) => {
+          outBox.textContent += '\nخطأ: ' + err.toString();
+        });
+    }
+
+    /* UI Events */
+    $('optIconPython').innerHTML = LANG_ICONS.python;
+    $('optIconJava').innerHTML = LANG_ICONS.java;
+    $('optIconCpp').innerHTML = LANG_ICONS.cpp;
+    setLanguage('python', false);
+
+    $('langArrowBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !$('langDropdown').classList.contains('open');
+      $('langDropdown').classList.toggle('open', open);
+      $('langArrowBtn').classList.toggle('open', open);
+    });
+
+    document.querySelectorAll('.lang-option').forEach((opt) => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setLanguage(opt.dataset.lang);
+        $('langDropdown').classList.remove('open');
+        $('langArrowBtn').classList.remove('open');
+      });
+    });
+
+    $('quickMenuBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('quickOptionsMenu').classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      $('langDropdown').classList.remove('open');
+      $('langArrowBtn').classList.remove('open');
+      $('quickOptionsMenu').classList.remove('open');
+    });
+
+    $('sidebarToggleBtn').addEventListener('click', () => {
+      $('projectsSidebar').classList.toggle('open');
+    });
+
+    $('optOpenProjects').addEventListener('click', () => {
+      $('projectsSidebar').classList.add('open');
+    });
+
+    $('optNewProject').addEventListener('click', createNewProject);
+    $('sidebarNewProjectBtn').addEventListener('click', createNewProject);
+    $('optCopyCode').addEventListener('click', copyEntireCode);
+    $('copyAllBtn').addEventListener('click', copyEntireCode);
+
+    $('optClearCode').addEventListener('click', () => {
+      $('codeEditor').value = '';
+      renderHighlight();
+      ensureProjectOnFirstType();
+    });
+
+    $('codeEditor').addEventListener('input', () => {
+      renderHighlight();
+      ensureProjectOnFirstType();
+    });
+
+    $('codeEditor').addEventListener('scroll', syncEditorScroll);
+
+    $('currentProjectTitle').addEventListener('input', () => {
+      if (!activeProjectId) return;
+      const cur = projects.find((p) => p.id === activeProjectId);
+      if (cur) {
+        cur.title = $('currentProjectTitle').value.trim() || cur.title;
+        saveProjectsLocal();
+        renderProjectsSidebar();
+        syncActiveProjectCloud();
+      }
+    });
+
+    $('runBtn').addEventListener('click', runProgram);
+
+    /* Auth Modal */
+    $('authOpenBtn').addEventListener('click', () => {
+      if (auth && user) {
+        signOut(auth);
+        return;
+      }
+      $('authModal').classList.add('open');
+    });
+
+    $('closeAuthBtn').addEventListener('click', () => {
+      $('authModal').classList.remove('open');
+    });
+
+    $('googleAuthBtn').addEventListener('click', async () => {
+      if (!auth) {
+        $('authStatusMsg').textContent = 'أضف بيانات firebaseConfig لتفعيل تسجيل الدخول عبر Google.';
+        return;
+      }
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+        $('authModal').classList.remove('open');
+      } catch (e) {
+        $('authStatusMsg').textContent = e.message;
+      }
+    });
+
+    $('phoneAuthBtn').addEventListener('click', () => {
+      $('authStatusMsg').textContent = 'لتفعيل الدخول برقم الهاتف، فعّل Phone Provider في Firebase Console.';
+    });
+
+    $('emailContinueBtn').addEventListener('click', async () => {
+      const email = $('emailInput').value.trim();
+      const pass = $('passwordInput').value;
+      if (!email || !pass) {
+        $('authStatusMsg').textContent = 'أدخل البريد الإلكتروني وكلمة المرور.';
+        return;
+      }
+      if (!auth) {
+        $('authStatusMsg').textContent = 'أضف بيانات firebaseConfig لتفعيل الحساب السحابي.';
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        $('authModal').classList.remove('open');
+      } catch (_) {
+        try {
+          await createUserWithEmailAndPassword(auth, email, pass);
+          $('authModal').classList.remove('open');
+        } catch (err) {
+          $('authStatusMsg').textContent = err.message;
+        }
+      }
+    });
+
+    if (auth) {
+      onAuthStateChanged(auth, async (u) => {
+        user = u;
+        if (u) {
+          $('userDisplayLabel').textContent = u.displayName || u.email || 'مستخدم';
+          $('userStatusLabel').textContent = 'متصل بالسحابة';
+          $('authOpenBtn').textContent = 'خروج';
+          try {
+            const snap = await getDocs(collection(db, 'users', u.uid, 'projects'));
+            const cloudList = [];
+            snap.forEach((d) => cloudList.push({ id: d.id, ...d.data() }));
+            if (cloudList.length) {
+              projects = cloudList;
+              saveProjectsLocal();
+              renderProjectsSidebar();
+            }
+          } catch (_) {}
+        } else {
+          $('userDisplayLabel').textContent = 'زائر (DarKo)';
+          $('userStatusLabel').textContent = 'الحفظ التلقائي مفعل';
+          $('authOpenBtn').textContent = 'تسجيل الدخول';
+        }
+      });
+    }
+
+    /* Initial Load */
+    renderProjectsSidebar();
+    if (activeProjectId) {
+      const existing = projects.find((p) => p.id === activeProjectId);
+      if (existing) {
+        $('currentProjectTitle').value = existing.title;
+        $('codeEditor').value = existing.code || '';
+        setLanguage(existing.lang || 'python', false);
+      }
+    }
+    renderHighlight();
+  </script>
+</body>
+</html>
