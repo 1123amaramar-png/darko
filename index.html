@@ -62,7 +62,7 @@
       justify-content: space-between;
       padding: 0 6px;
       gap: 4px;
-      z-index: 50;
+      z-index: 60;
       flex-shrink: 0;
       width: 100%;
     }
@@ -76,11 +76,11 @@
 
     .brand-title {
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 78px;
+      max-width: 72px;
     }
 
     button, input {
@@ -89,7 +89,7 @@
       border: 1px solid var(--border);
       border-radius: 7px;
       padding: 5px 7px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -99,10 +99,12 @@
     }
 
     .icon-btn {
-      padding: 5px 7px;
-      font-size: 0.9rem;
+      padding: 5px 8px;
+      font-size: 0.92rem;
       line-height: 1;
       flex-shrink: 0;
+      background: var(--panel-2);
+      color: var(--text);
     }
 
     .btn-run {
@@ -111,7 +113,7 @@
       color: #fff;
       font-weight: 700;
       padding: 5px 8px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
     }
 
     .btn-login {
@@ -173,7 +175,7 @@
       flex-direction: column;
       gap: 4px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-      z-index: 70;
+      z-index: 80;
     }
 
     .lang-menu.open {
@@ -215,7 +217,7 @@
       flex-direction: column;
       gap: 4px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-      z-index: 70;
+      z-index: 80;
     }
 
     .quick-options-menu.open {
@@ -244,20 +246,32 @@
       width: 100%;
     }
 
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      z-index: 110;
+    }
+
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
     .drawer-sidebar {
       position: fixed;
-      top: 48px;
+      top: 0;
       bottom: 0;
-      width: 275px;
-      max-width: 82vw;
+      width: 280px;
+      max-width: 84vw;
       background: var(--panel);
       padding: 14px;
       display: none;
       flex-direction: column;
       gap: 14px;
-      z-index: 65;
+      z-index: 120;
       overflow-y: auto;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
     }
 
     html[dir="ltr"] .drawer-sidebar {
@@ -274,6 +288,14 @@
 
     .drawer-sidebar.open {
       display: flex;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
     }
 
     .section-label {
@@ -354,7 +376,6 @@
       justify-content: space-between;
       gap: 8px;
       font-size: 0.85rem;
-      position: relative;
     }
 
     .project-card.active {
@@ -390,13 +411,9 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 4px;
-      display: none;
+      display: flex;
       flex-direction: column;
       gap: 2px;
-    }
-
-    .project-inline-menu.open {
-      display: flex;
     }
 
     .project-action-item {
@@ -672,7 +689,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 80;
+      z-index: 150;
     }
 
     .modal-overlay.open {
@@ -778,7 +795,14 @@
     </header>
 
     <div class="main-body">
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
       <aside id="projectsSidebar" class="drawer-sidebar">
+        <div class="drawer-header">
+          <strong>DarKo Studio</strong>
+          <button id="closeSidebarBtn" class="icon-btn" type="button" aria-label="إغلاق القائمة">✕</button>
+        </div>
+
         <div>
           <div id="accountSectionLabel" class="section-label">الحساب</div>
           <div class="project-card" style="flex-direction: column; align-items: flex-start;">
@@ -1113,6 +1137,17 @@
       return pack[key] !== undefined ? pack[key] : UI_TRANSLATIONS.ar[key];
     }
 
+    function setSidebarOpen(open) {
+      if (open) {
+        $('codeEditor').blur();
+      } else {
+        expandedProjectMenuId = null;
+      }
+      $('projectsSidebar').classList.toggle('open', open);
+      $('sidebarBackdrop').classList.toggle('open', open);
+      renderProjectsSidebar();
+    }
+
     function applyUiLanguage(langCode) {
       activeUiLang = UI_TRANSLATIONS[langCode] ? langCode : 'ar';
       localStorage.setItem('darko_studio_ui_lang_v1', activeUiLang);
@@ -1311,7 +1346,7 @@
       renderHighlight();
       saveProjectsLocal();
       renderProjectsSidebar();
-      $('projectsSidebar').classList.remove('open');
+      setSidebarOpen(false);
     }
 
     async function deleteProjectById(id) {
@@ -1363,7 +1398,7 @@
 
       if (expandedProjectMenuId === p.id) {
         const menu = document.createElement('div');
-        menu.className = 'project-inline-menu open';
+        menu.className = 'project-inline-menu';
 
         const pinBtn = document.createElement('button');
         pinBtn.type = 'button';
@@ -1843,15 +1878,18 @@
 
     $('sidebarToggleBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      const willOpen = !$('projectsSidebar').classList.contains('open');
-      if (willOpen) {
-        $('codeEditor').blur();
-      }
-      $('projectsSidebar').classList.toggle('open', willOpen);
-      if (!willOpen && expandedProjectMenuId !== null) {
-        expandedProjectMenuId = null;
-        renderProjectsSidebar();
-      }
+      const isOpen = $('projectsSidebar').classList.contains('open');
+      setSidebarOpen(!isOpen);
+    });
+
+    $('closeSidebarBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSidebarOpen(false);
+    });
+
+    $('sidebarBackdrop').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSidebarOpen(false);
     });
 
     $('projectsSidebar').addEventListener('click', (e) => {
@@ -1860,8 +1898,8 @@
 
     $('optOpenProjects').addEventListener('click', (e) => {
       e.stopPropagation();
-      $('codeEditor').blur();
-      $('projectsSidebar').classList.add('open');
+      $('quickOptionsMenu').classList.remove('open');
+      setSidebarOpen(true);
     });
 
     $('optNewProject').addEventListener('click', createNewProject);
@@ -1986,3 +2024,4 @@
   </script>
 </body>
 </html>
+ 
