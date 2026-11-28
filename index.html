@@ -20,7 +20,7 @@
       --run-hover: #269f49;
       --kw: #ff7b72;
       --builtin: #79c0ff;
-      --str: #a5d6ff;
+      --str: #7ee787;
       --num: #ffa657;
       --comment: #8b949e;
       --op: #d2a8ff;
@@ -310,15 +310,15 @@
     }
 
     .gutter-col {
-      width: 46px;
+      width: 44px;
       flex-shrink: 0;
       background: var(--bg);
-      border-right: 1px solid #1c2330;
-      padding: 14px 8px 14px 0;
-      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
-      font-size: 14px;
-      line-height: 1.55;
-      color: #5b6578;
+      border-right: 1px solid #263042;
+      padding: 14px 10px 14px 0;
+      font-family: monospace;
+      font-size: 15px;
+      line-height: 24px;
+      color: #6b768a;
       text-align: right;
       user-select: none;
       overflow: hidden;
@@ -326,6 +326,7 @@
 
     .gutter-line {
       display: block;
+      height: 24px;
     }
 
     .code-canvas-wrap {
@@ -338,21 +339,32 @@
     }
 
     .code-highlight,
+    .code-input,
+    .code-highlight span {
+      font-family: monospace !important;
+      font-size: 15px !important;
+      line-height: 24px !important;
+      letter-spacing: 0 !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      font-variant-ligatures: none !important;
+      font-feature-settings: "liga" 0, "calt" 0 !important;
+      tab-size: 4 !important;
+      -moz-tab-size: 4 !important;
+    }
+
+    .code-highlight,
     .code-input {
       position: absolute;
       inset: 0;
       margin: 0;
-      padding: 14px;
-      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
-      font-size: 14px;
-      line-height: 1.55;
+      padding: 14px 12px;
       white-space: pre;
       overflow: auto;
       border: 0;
       outline: none;
       width: 100%;
       height: 100%;
-      tab-size: 4;
       direction: ltr;
       text-align: left;
       unicode-bidi: isolate;
@@ -360,6 +372,7 @@
 
     .code-highlight .line {
       display: block;
+      height: 24px;
       direction: ltr;
       text-align: left;
       unicode-bidi: isolate;
@@ -373,16 +386,16 @@
     .code-input {
       background: transparent;
       color: transparent;
-      caret-color: var(--text);
+      caret-color: #ffffff;
       resize: none;
       z-index: 2;
     }
 
-    .kw { color: var(--kw); font-weight: 600; }
+    .kw { color: var(--kw); }
     .builtin { color: var(--builtin); }
     .str { color: var(--str); }
     .num { color: var(--num); }
-    .comment { color: var(--comment); font-style: italic; }
+    .comment { color: var(--comment); }
     .op { color: var(--op); }
 
     .bottom-sheet {
@@ -452,7 +465,7 @@
       flex: 1;
       overflow-y: auto;
       padding: 12px 14px;
-      font-family: Consolas, monospace;
+      font-family: monospace;
       font-size: 0.86rem;
       white-space: pre-wrap;
       background: #05070a;
@@ -604,7 +617,7 @@
           <div id="lineNumbers" class="gutter-col" aria-hidden="true"></div>
           <div class="code-canvas-wrap">
             <pre id="codeHighlight" class="code-highlight" aria-hidden="true"></pre>
-            <textarea id="codeEditor" class="code-input" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+            <textarea id="codeEditor" class="code-input" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
           </div>
         </div>
 
