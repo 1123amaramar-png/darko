@@ -304,9 +304,37 @@
       flex: 1;
       background: var(--bg);
       overflow: hidden;
-      direction: ltr !important;
-      text-align: left !important;
-      unicode-bidi: isolate;
+      direction: ltr;
+      text-align: left;
+      display: flex;
+    }
+
+    .gutter-col {
+      width: 46px;
+      flex-shrink: 0;
+      background: var(--bg);
+      border-right: 1px solid #1c2330;
+      padding: 14px 8px 14px 0;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #5b6578;
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .gutter-line {
+      display: block;
+    }
+
+    .code-canvas-wrap {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      overflow: hidden;
+      direction: ltr;
+      text-align: left;
     }
 
     .code-highlight,
@@ -325,8 +353,8 @@
       width: 100%;
       height: 100%;
       tab-size: 4;
-      direction: ltr !important;
-      text-align: left !important;
+      direction: ltr;
+      text-align: left;
       unicode-bidi: isolate;
     }
 
@@ -573,8 +601,11 @@
         </div>
 
         <div class="code-stage">
-          <pre id="codeHighlight" class="code-highlight" aria-hidden="true"></pre>
-          <textarea id="codeEditor" class="code-input" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="اكتب أول حرف ليبدأ مشروع 1 تلقائياً..."></textarea>
+          <div id="lineNumbers" class="gutter-col" aria-hidden="true"></div>
+          <div class="code-canvas-wrap">
+            <pre id="codeHighlight" class="code-highlight" aria-hidden="true"></pre>
+            <textarea id="codeEditor" class="code-input" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+          </div>
         </div>
 
         <section id="outputSheet" class="bottom-sheet">
@@ -764,7 +795,7 @@
     function renderProjectsSidebar() {
       const container = $('recentProjectsList');
       if (!projects.length) {
-        container.innerHTML = '<div class="muted-note">لا توجد مشاريع بعد. اكتب أول حرف لإنشاء مشروع 1 تلقائياً.</div>';
+        container.innerHTML = '<div class="muted-note">لا توجد مشاريع بعد.</div>';
         return;
       }
       container.innerHTML = '';
@@ -881,14 +912,24 @@
       return out || ' ';
     }
 
+    function renderLineNumbers(count) {
+      let html = '';
+      for (let n = 1; n <= count; n++) {
+        html += `<span class="gutter-line">${n}</span>`;
+      }
+      $('lineNumbers').innerHTML = html;
+    }
+
     function renderHighlight() {
       const lines = $('codeEditor').value.split('\n');
+      renderLineNumbers(lines.length);
       $('codeHighlight').innerHTML = lines.map((l) => `<span class="line" dir="ltr">${highlightLine(l)}</span>`).join('\n');
     }
 
     function syncEditorScroll() {
       $('codeHighlight').scrollTop = $('codeEditor').scrollTop;
       $('codeHighlight').scrollLeft = $('codeEditor').scrollLeft;
+      $('lineNumbers').scrollTop = $('codeEditor').scrollTop;
     }
 
     const pairMap = {
