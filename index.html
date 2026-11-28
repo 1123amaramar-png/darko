@@ -208,7 +208,7 @@
       position: absolute;
       top: calc(100% + 6px);
       inset-inline-end: 0;
-      min-width: 185px;
+      min-width: 195px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -478,7 +478,7 @@
     }
 
     .gutter-col {
-      width: 48px;
+      width: 56px;
       flex-shrink: 0;
       background: var(--bg);
       border-right: 1px solid #263042;
@@ -804,6 +804,7 @@
           <div id="quickOptionsMenu" class="quick-options-menu">
             <button id="optNewProject" class="quick-option-item" type="button">+ مشروع جديد</button>
             <button id="optLoadGameDemo" class="quick-option-item" type="button">قالب لعبة Canvas</button>
+            <button id="optLoad3DDemo" class="quick-option-item" type="button">قالب عالم 3D (Three.js)</button>
             <button id="optCopyCode" class="quick-option-item" type="button">نسخ كل الكود</button>
             <button id="optClearCode" class="quick-option-item" type="button">تفريغ المحرر</button>
             <button id="optOpenProjects" class="quick-option-item" type="button">المشاريع الأخيرة</button>
@@ -926,7 +927,7 @@
             </div>
           </div>
           <div id="consoleOutput" class="console-output"></div>
-          <iframe id="webSandboxFrame" class="web-sandbox-frame" sandbox="allow-scripts"></iframe>
+          <iframe id="webSandboxFrame" class="web-sandbox-frame" sandbox="allow-scripts allow-same-origin"></iframe>
         </section>
       </main>
     </div>
@@ -1044,6 +1045,236 @@
 </body>
 </html>`;
 
+    const THREE_3D_WORLD_TEMPLATE = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #070b14; touch-action: none; }
+    #hud {
+      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 5;
+      display: flex; justify-content: space-between; align-items: center;
+      color: #e2e8f0; font-family: system-ui, sans-serif; font-size: 12px;
+      background: rgba(15, 23, 42, 0.72); padding: 8px 12px; border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25); pointer-events: none;
+    }
+    #touchPad {
+      position: fixed; bottom: 16px; left: 16px; width: 112px; height: 112px;
+      border-radius: 50%; background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.35); z-index: 6;
+      display: grid; place-items: center; color: #94a3b8; font-size: 11px;
+      font-family: system-ui, sans-serif; user-select: none;
+    }
+    #stick {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.75); transform: translate(0, 0);
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <span>DarKo 3D World • WASD / Arrows or Touch Pad</span>
+    <span id="posLabel">X: 0.0 | Z: 0.0</span>
+  </div>
+  <div id="touchPad"><div id="stick"></div></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x090e1a);
+    scene.fog = new THREE.FogExp2(0x090e1a, 0.022);
+
+    const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.1, 250);
+    camera.position.set(0, 8, 14);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.body.appendChild(renderer.domElement);
+
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.9);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    dirLight.position.set(16, 26, 14);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(2048, 2048);
+    dirLight.shadow.camera.near = 2;
+    dirLight.shadow.camera.far = 80;
+    const d = 24;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    scene.add(dirLight);
+
+    // أرضية وخريطة ثلاثية الأبعاد قابلة للتوسيع
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0x162032, roughness: 0.85, metalness: 0.1 });
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), groundMat);
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const grid = new THREE.GridHelper(90, 45, 0x2563eb, 0x1e293b);
+    grid.position.y = 0.01;
+    scene.add(grid);
+
+    // مجسم اللاعب
+    const playerMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.4 });
+    const player = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.4, 1.4), playerMat);
+    player.position.set(0, 0.7, 0);
+    player.castShadow = true;
+    player.receiveShadow = true;
+    scene.add(player);
+
+    // مجسمات ومعالم في العالم الثلاثي الأبعاد
+    const props = [];
+    const propColors = [0xf59e0b, 0x10b981, 0xa855f7, 0xef4444];
+    for (let i = 0; i < 18; i++) {
+      const angle = (i / 18) * Math.PI * 2;
+      const radius = 8 + (i % 3) * 6.5;
+      const mat = new THREE.MeshStandardMaterial({
+        color: propColors[i % propColors.length],
+        roughness: 0.4,
+        metalness: 0.25
+      });
+      const mesh = i % 2 === 0
+        ? new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2 + (i % 3), 2.2), mat)
+        : new THREE.Mesh(new THREE.ConeGeometry(1.4, 3.2, 6), mat);
+      mesh.position.set(Math.cos(angle) * radius, mesh.geometry.parameters.height ? mesh.geometry.parameters.height / 2 : 1.6, Math.sin(angle) * radius);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      scene.add(mesh);
+      props.push(mesh);
+    }
+
+    const keys = {};
+    addEventListener('keydown', (e) => { keys[e.code] = true; });
+    addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    // تحكم باللمس
+    const pad = document.getElementById('touchPad');
+    const stick = document.getElementById('stick');
+    let touchMove = { x: 0, z: 0 };
+    let activeTouchId = null;
+
+    function updateStick(clientX, clientY) {
+      const rect = pad.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const maxR = 34;
+      let dx = clientX - cx;
+      let dy = clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) {
+        dx = (dx / dist) * maxR;
+        dy = (dy / dist) * maxR;
+      }
+      stick.style.transform = \`translate(\${dx}px, \${dy}px)\`;
+      touchMove.x = dx / maxR;
+      touchMove.z = dy / maxR;
+    }
+
+    pad.addEventListener('pointerdown', (e) => {
+      activeTouchId = e.pointerId;
+      pad.setPointerCapture(e.pointerId);
+      updateStick(e.clientX, e.clientY);
+    });
+    pad.addEventListener('pointermove', (e) => {
+      if (e.pointerId === activeTouchId) updateStick(e.clientX, e.clientY);
+    });
+    function resetStick(e) {
+      if (e.pointerId === activeTouchId) {
+        activeTouchId = null;
+        stick.style.transform = 'translate(0px, 0px)';
+        touchMove.x = 0;
+        touchMove.z = 0;
+      }
+    }
+    pad.addEventListener('pointerup', resetStick);
+    pad.addEventListener('pointercancel', resetStick);
+
+    let yaw = 0;
+    let draggingView = false;
+    let lastX = 0;
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      if (e.target === pad || e.target === stick) return;
+      draggingView = true;
+      lastX = e.clientX;
+    });
+    addEventListener('pointermove', (e) => {
+      if (!draggingView) return;
+      yaw -= (e.clientX - lastX) * 0.006;
+      lastX = e.clientX;
+    });
+    addEventListener('pointerup', () => { draggingView = false; });
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    const posLabel = document.getElementById('posLabel');
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      let moveX = touchMove.x;
+      let moveZ = touchMove.z;
+      if (keys['KeyA'] || keys['ArrowLeft']) moveX -= 1;
+      if (keys['KeyD'] || keys['ArrowRight']) moveX += 1;
+      if (keys['KeyW'] || keys['ArrowUp']) moveZ -= 1;
+      if (keys['KeyS'] || keys['ArrowDown']) moveZ += 1;
+
+      const len = Math.hypot(moveX, moveZ);
+      if (len > 1) { moveX /= len; moveZ /= len; }
+
+      const speed = 10 * dt;
+      const forwardX = Math.sin(yaw);
+      const forwardZ = Math.cos(yaw);
+      const rightX = Math.cos(yaw);
+      const rightZ = -Math.sin(yaw);
+
+      player.position.x += (rightX * moveX + forwardX * moveZ) * speed;
+      player.position.z += (rightZ * moveX + forwardZ * moveZ) * speed;
+      player.position.x = Math.max(-42, Math.min(42, player.position.x));
+      player.position.z = Math.max(-42, Math.min(42, player.position.z));
+
+      if (len > 0.05) {
+        player.rotation.y = Math.atan2(rightX * moveX + forwardX * moveZ, rightZ * moveX + forwardZ * moveZ);
+      }
+
+      props.forEach((m, idx) => {
+        m.rotation.y += dt * (0.4 + (idx % 3) * 0.15);
+      });
+
+      camera.position.x = player.position.x - Math.sin(yaw) * 13;
+      camera.position.z = player.position.z - Math.cos(yaw) * 13;
+      camera.position.y = player.position.y + 7.5;
+      camera.lookAt(player.position.x, player.position.y + 1.2, player.position.z);
+
+      posLabel.textContent = \`X: \${player.position.x.toFixed(1)} | Z: \${player.position.z.toFixed(1)}\`;
+      renderer.render(scene, camera);
+    }
+    animate();
+  <\/script>
+</body>
+</html>`;
+
     const UI_TRANSLATIONS = {
       ar: {
         dir: 'rtl',
@@ -1078,6 +1309,7 @@
         continueBtn: 'متابعة',
         optNewProject: '+ مشروع جديد',
         optLoadGameDemo: 'قالب لعبة Canvas',
+        optLoad3DDemo: 'قالب عالم 3D (Three.js)',
         optCopyCode: 'نسخ كل الكود',
         optClearCode: 'تفريغ المحرر',
         optOpenProjects: 'المشاريع الأخيرة',
@@ -1117,6 +1349,7 @@
         continueBtn: 'Continue',
         optNewProject: '+ New Project',
         optLoadGameDemo: 'Canvas Game Template',
+        optLoad3DDemo: '3D World Template (Three.js)',
         optCopyCode: 'Copy All Code',
         optClearCode: 'Clear Editor',
         optOpenProjects: 'Recent Projects',
@@ -1156,6 +1389,7 @@
         continueBtn: 'Continuar',
         optNewProject: '+ Nuevo proyecto',
         optLoadGameDemo: 'Plantilla de juego Canvas',
+        optLoad3DDemo: 'Plantilla mundo 3D (Three.js)',
         optCopyCode: 'Copiar todo el código',
         optClearCode: 'Limpiar editor',
         optOpenProjects: 'Proyectos recientes',
@@ -1195,6 +1429,7 @@
         continueBtn: '続行',
         optNewProject: '+ 新規プロジェクト',
         optLoadGameDemo: 'Canvasゲームテンプレート',
+        optLoad3DDemo: '3Dワールドテンプレート (Three.js)',
         optCopyCode: 'すべてのコードをコピー',
         optClearCode: 'エディタをクリア',
         optOpenProjects: '最近のプロジェクト',
@@ -1256,6 +1491,7 @@
 
       $('optNewProject').textContent = pack.optNewProject;
       $('optLoadGameDemo').textContent = pack.optLoadGameDemo;
+      $('optLoad3DDemo').textContent = pack.optLoad3DDemo;
       $('optCopyCode').textContent = pack.optCopyCode;
       $('optClearCode').textContent = pack.optClearCode;
       $('optOpenProjects').textContent = pack.optOpenProjects;
@@ -1318,12 +1554,12 @@
       python: new Set('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' ')),
       web: new Set('const let var function return if else for while switch case break continue class extends import export default async await new try catch throw html head body script style canvas'.split(' ')),
       java: new Set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null var'.split(' ')),
-      cpp: new Set('alignas alignof and and_eq asm auto bitand bitor bool break case catch char class compl concept const constexpr const_cast continue decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while'.split(' '))
+      cpp: new Set('alignas alignof and and_eq asm auto bitand bitor bool break case catch char class compl concept const constexpr const_cast continue co_await co_return co_yield decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while'.split(' '))
     };
 
     const syntaxBuiltins = {
       python: new Set('print input len range int str float list dict set tuple sum min max abs open enumerate zip map filter sorted type super self'.split(' ')),
-      web: new Set('document window console requestAnimationFrame getContext clearRect fillRect beginPath arc fill Math Array'.split(' ')),
+      web: new Set('document window console requestAnimationFrame getContext clearRect fillRect beginPath arc fill Math Array THREE WebGLRenderer Scene PerspectiveCamera MeshStandardMaterial'.split(' ')),
       java: new Set('System String Integer Boolean Double Float Math Object Scanner ArrayList HashMap List Map'.split(' ')),
       cpp: new Set('cout cin cerr endl string vector map set pair printf scanf size_t std'.split(' '))
     };
@@ -1896,7 +2132,7 @@
       const frame = $('webSandboxFrame');
 
       if (activeLang === 'web') {
-        openOutputSheet(Math.max(300, window.innerHeight * 0.55));
+        openOutputSheet(Math.max(340, window.innerHeight * 0.62));
         outBox.style.display = 'none';
         frame.classList.add('active');
         frame.srcdoc = code;
@@ -2017,6 +2253,17 @@
       setLanguage('web');
       $('codeEditor').value = GAME_CANVAS_TEMPLATE;
       lastValue = GAME_CANVAS_TEMPLATE;
+      renderHighlight();
+      ensureProjectOnFirstType();
+      runProgram();
+    });
+
+    $('optLoad3DDemo').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('quickOptionsMenu').classList.remove('open');
+      setLanguage('web');
+      $('codeEditor').value = THREE_3D_WORLD_TEMPLATE;
+      lastValue = THREE_3D_WORLD_TEMPLATE;
       renderHighlight();
       ensureProjectOnFirstType();
       runProgram();
