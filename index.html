@@ -304,8 +304,9 @@
       flex: 1;
       background: var(--bg);
       overflow: hidden;
-      direction: ltr;
-      text-align: left;
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate;
     }
 
     .code-highlight,
@@ -324,9 +325,16 @@
       width: 100%;
       height: 100%;
       tab-size: 4;
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate;
+    }
+
+    .code-highlight .line {
+      display: block;
       direction: ltr;
       text-align: left;
-      unicode-bidi: plaintext;
+      unicode-bidi: isolate;
     }
 
     .code-highlight {
@@ -875,7 +883,7 @@
 
     function renderHighlight() {
       const lines = $('codeEditor').value.split('\n');
-      $('codeHighlight').innerHTML = lines.map((l) => `<span class="line">${highlightLine(l)}</span>`).join('\n');
+      $('codeHighlight').innerHTML = lines.map((l) => `<span class="line" dir="ltr">${highlightLine(l)}</span>`).join('\n');
     }
 
     function syncEditorScroll() {
@@ -892,6 +900,75 @@
     };
     const closingSet = new Set([')', ']', '}', "'", '"']);
     let lastValue = $('codeEditor').value;
+
+    function insertAtSelection(editor, insertText, cursorOffsetFromInsertStart) {
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      const val = editor.value;
+      editor.value = val.slice(0, start) + insertText + val.slice(end);
+      const pos = start + cursorOffsetFromInsertStart;
+      editor.setSelectionRange(pos, pos);
+      lastValue = editor.value;
+      renderHighlight();
+      ensureProjectOnFirstType();
+    }
+
+    $('codeEditor').addEventListener('beforeinput', (e) => {
+      const editor = e.currentTarget;
+      const data = e.data;
+
+      if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph' || data === '\n') {
+        const start = editor.selectionStart;
+        const val = editor.value;
+        const beforeCursor = val.slice(0, start);
+        const lineStart = beforeCursor.lastIndexOf('\n') + 1;
+        const prevLine = beforeCursor.slice(lineStart);
+        const baseIndentMatch = prevLine.match(/^[ \t]*/);
+        const baseIndent = baseIndentMatch ? baseIndentMatch[0] : '';
+        const trimmedPrev = prevLine.replace(/[ \t]+$/, '');
+        const extraIndent = trimmedPrev.endsWith(':') ? '    ' : '';
+        const fullIndent = baseIndent + extraIndent;
+
+        if (fullIndent.length > 0) {
+          e.preventDefault();
+          insertAtSelection(editor, '\n' + fullIndent, 1 + fullIndent.length);
+        }
+        return;
+      }
+
+      if (typeof data === 'string' && data.length === 1) {
+        const start = editor.selectionStart;
+        const end = editor.selectionEnd;
+        const val = editor.value;
+
+        if (start === end && closingSet.has(data) && val[start] === data) {
+          e.preventDefault();
+          editor.setSelectionRange(start + 1, start + 1);
+          return;
+        }
+
+        if (pairMap[data]) {
+          const opener = data;
+          const closer = pairMap[opener];
+          if (opener === "'" || opener === '"') {
+            const prevChar = val[start - 1] || '';
+            if (prevChar === '\\') return;
+          }
+          e.preventDefault();
+          const selected = val.slice(start, end);
+          if (selected.length > 0) {
+            const wrapped = opener + selected + closer;
+            editor.value = val.slice(0, start) + wrapped + val.slice(end);
+            editor.setSelectionRange(start + wrapped.length, start + wrapped.length);
+            lastValue = editor.value;
+            renderHighlight();
+            ensureProjectOnFirstType();
+          } else {
+            insertAtSelection(editor, opener + closer, 1);
+          }
+        }
+      }
+    });
 
     function applySmartTyping(editor) {
       const val = editor.value;
@@ -933,9 +1010,6 @@
             editor.value = val.slice(0, selStart) + closer + val.slice(selStart);
             editor.setSelectionRange(selStart, selStart);
           }
-        } else if (addedLen === 1 && closingSet.has(inserted) && val[selStart] === inserted) {
-          editor.value = val.slice(0, selStart - 1) + val.slice(selStart);
-          editor.setSelectionRange(selStart, selStart);
         }
       }
 
@@ -1086,7 +1160,8 @@
     });
 
     $('codeEditor').addEventListener('input', (e) => {
-      applySmartTyping(e.currentTarget);
+      const target = e.currentTarget;
+      applySmartTyping(target);
       renderHighlight();
       ensureProjectOnFirstType();
     });
