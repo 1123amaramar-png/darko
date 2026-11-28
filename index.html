@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <title>DarKo Studio</title>
   <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
@@ -43,12 +43,17 @@
     .app-shell {
       display: flex;
       flex-direction: column;
-      height: 100vh;
-      position: relative;
+      height: 100dvh;
+      max-height: 100dvh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      overflow: hidden;
     }
 
     .top-bar {
-      height: 52px;
+      height: 50px;
       background: var(--panel);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -140,7 +145,7 @@
     .lang-menu {
       position: absolute;
       top: calc(100% + 6px);
-      right: 0;
+      inset-inline-start: 0;
       min-width: 155px;
       background: var(--panel);
       border: 1px solid var(--border);
@@ -181,7 +186,7 @@
     .quick-options-menu {
       position: absolute;
       top: calc(100% + 6px);
-      left: 0;
+      inset-inline-end: 0;
       min-width: 185px;
       background: var(--panel);
       border: 1px solid var(--border);
@@ -199,7 +204,7 @@
     }
 
     .quick-option-item {
-      text-align: right;
+      text-align: start;
       background: transparent;
       border: 0;
       padding: 8px 10px;
@@ -216,24 +221,37 @@
       display: flex;
       position: relative;
       overflow: hidden;
+      min-height: 0;
     }
 
     .drawer-sidebar {
       position: fixed;
-      top: 52px;
-      right: 0;
+      top: 50px;
+      inset-inline-start: 0;
       bottom: 0;
-      width: 270px;
+      width: 280px;
       background: var(--panel);
-      border-left: 1px solid var(--border);
+      border-inline-end: 1px solid var(--border);
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      transform: translateX(100%);
+      transform: translateX(-100%);
       transition: transform 0.22s ease;
       z-index: 45;
       overflow-y: auto;
+    }
+
+    html[dir="ltr"] .drawer-sidebar {
+      transform: translateX(-100%);
+    }
+
+    html[dir="rtl"] .drawer-sidebar {
+      inset-inline-start: auto;
+      inset-inline-end: 0;
+      border-inline-end: 0;
+      border-inline-start: 1px solid var(--border);
+      transform: translateX(100%);
     }
 
     .drawer-sidebar.open {
@@ -247,6 +265,67 @@
       margin-bottom: 6px;
     }
 
+    .lang-selector-trigger {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .lang-selector-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar-lang-table {
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+    }
+
+    .sidebar-lang-table.open {
+      display: flex;
+    }
+
+    .sidebar-lang-row {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      padding: 9px 12px;
+      text-align: start;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-lang-row:last-child {
+      border-bottom: 0;
+    }
+
+    .sidebar-lang-row:hover {
+      background: var(--panel-2);
+    }
+
+    .sidebar-lang-row.active {
+      background: var(--accent-soft);
+      color: var(--builtin);
+    }
+
     .project-card {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -257,6 +336,7 @@
       justify-content: space-between;
       gap: 8px;
       font-size: 0.85rem;
+      position: relative;
     }
 
     .project-card.active {
@@ -273,12 +353,63 @@
       font-weight: 600;
     }
 
+    .project-dots-btn {
+      background: transparent;
+      border: 0;
+      padding: 2px 6px;
+      font-size: 1rem;
+      line-height: 1;
+      color: var(--muted);
+    }
+
+    .project-dots-btn:hover {
+      color: var(--text);
+    }
+
+    .project-action-popover {
+      position: fixed;
+      min-width: 155px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.72);
+      z-index: 90;
+    }
+
+    .project-action-popover.open {
+      display: flex;
+    }
+
+    .project-action-item {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      padding: 8px 10px;
+      text-align: start;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .project-action-item:hover {
+      background: var(--accent-soft);
+    }
+
+    .project-action-item.danger {
+      color: #f87171;
+    }
+
     .editor-column {
       flex: 1;
       display: flex;
       flex-direction: column;
       position: relative;
       min-width: 0;
+      min-height: 0;
     }
 
     .sub-toolbar {
@@ -302,6 +433,7 @@
     .code-stage {
       position: relative;
       flex: 1;
+      min-height: 0;
       background: var(--bg);
       overflow: hidden;
       direction: ltr;
@@ -314,7 +446,7 @@
       flex-shrink: 0;
       background: var(--bg);
       border-right: 1px solid #263042;
-      padding: 14px 10px 14px 0;
+      padding: 12px 10px 36px 0;
       font-family: monospace;
       font-size: 15px;
       line-height: 24px;
@@ -345,6 +477,7 @@
       font-size: 15px !important;
       line-height: 24px !important;
       letter-spacing: 0 !important;
+      word-spacing: 0 !important;
       font-weight: 400 !important;
       font-style: normal !important;
       font-variant-ligatures: none !important;
@@ -358,7 +491,7 @@
       position: absolute;
       inset: 0;
       margin: 0;
-      padding: 14px 12px;
+      padding: 12px 12px 36px 12px;
       white-space: pre;
       overflow: auto;
       border: 0;
@@ -389,6 +522,45 @@
       caret-color: #ffffff;
       resize: none;
       z-index: 2;
+      overscroll-behavior: contain;
+    }
+
+    .symbol-bar {
+      height: 36px;
+      background: #131923;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 4px;
+      flex-shrink: 0;
+      direction: ltr;
+      z-index: 25;
+    }
+
+    .sym-btn {
+      background: transparent;
+      border: 0;
+      border-right: 1px solid #252e3d;
+      border-radius: 0;
+      color: #e2e8f0;
+      font-family: monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      height: 24px;
+      flex: 1;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sym-btn:last-child {
+      border-right: 0;
+    }
+
+    .sym-btn:active {
+      background: var(--accent-soft);
     }
 
     .kw { color: var(--kw); }
@@ -504,7 +676,7 @@
     .close-modal-btn {
       position: absolute;
       top: 12px;
-      left: 12px;
+      inset-inline-end: 12px;
       background: transparent;
       border: 0;
       font-size: 1.1rem;
@@ -542,7 +714,7 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div id="appShell" class="app-shell">
     <header class="top-bar">
       <div class="top-group">
         <button id="sidebarToggleBtn" type="button" title="القائمة الجانبية">☰</button>
@@ -589,17 +761,55 @@
     <div class="main-body">
       <aside id="projectsSidebar" class="drawer-sidebar">
         <div>
-          <div class="section-label">الحساب</div>
+          <div id="accountSectionLabel" class="section-label">الحساب</div>
           <div class="project-card" style="flex-direction: column; align-items: flex-start;">
             <strong id="userDisplayLabel">زائر (DarKo)</strong>
             <span id="userStatusLabel" class="muted-note">الحفظ التلقائي مفعل</span>
           </div>
         </div>
 
+        <div>
+          <button id="sidebarLangToggleBtn" class="lang-selector-trigger" type="button">
+            <span class="lang-selector-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span id="sidebarLangLabel">اللغة</span>
+            </span>
+            <span id="sidebarLangArrow">▾</span>
+          </button>
+
+          <div id="sidebarLangTable" class="sidebar-lang-table" role="table" aria-label="Languages">
+            <button class="sidebar-lang-row active" data-ui-lang="ar" type="button">
+              <span>العربية</span>
+              <span>✓</span>
+            </button>
+            <button class="sidebar-lang-row" data-ui-lang="en" type="button">
+              <span>English</span>
+              <span></span>
+            </button>
+            <button class="sidebar-lang-row" data-ui-lang="es" type="button">
+              <span>Español</span>
+              <span></span>
+            </button>
+            <button class="sidebar-lang-row" data-ui-lang="ja" type="button">
+              <span>日本語</span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+
         <button id="sidebarNewProjectBtn" type="button">+ مشروع جديد</button>
 
         <div>
-          <div class="section-label">المشاريع الأخيرة</div>
+          <div id="pinnedSectionLabel" class="section-label">المشاريع المثبتة</div>
+          <div id="pinnedProjectsList" style="display: flex; flex-direction: column; gap: 6px;"></div>
+        </div>
+
+        <div>
+          <div id="recentSectionLabel" class="section-label">المشاريع الأخيرة</div>
           <div id="recentProjectsList" style="display: flex; flex-direction: column; gap: 6px;"></div>
         </div>
       </aside>
@@ -617,14 +827,35 @@
           <div id="lineNumbers" class="gutter-col" aria-hidden="true"></div>
           <div class="code-canvas-wrap">
             <pre id="codeHighlight" class="code-highlight" aria-hidden="true"></pre>
-            <textarea id="codeEditor" class="code-input" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+            <textarea
+              id="codeEditor"
+              class="code-input"
+              dir="ltr"
+              inputmode="verbatim"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              data-gramm="false"
+            ></textarea>
           </div>
+        </div>
+
+        <div id="symbolBar" class="symbol-bar">
+          <button class="sym-btn" type="button" data-sym="TAB">Tab</button>
+          <button class="sym-btn" type="button" data-sym=":">:</button>
+          <button class="sym-btn" type="button" data-sym=";">;</button>
+          <button class="sym-btn" type="button" data-sym="'">'</button>
+          <button class="sym-btn" type="button" data-sym='"'>"</button>
+          <button class="sym-btn" type="button" data-sym="#">#</button>
+          <button class="sym-btn" type="button" data-sym="(">(</button>
+          <button class="sym-btn" type="button" data-sym=")">)</button>
         </div>
 
         <section id="outputSheet" class="bottom-sheet">
           <div id="sheetDragHandle" class="drag-handle-zone">
             <div class="sheet-title-row">
-              <span>المخرجات</span>
+              <span id="outputSheetTitle">المخرجات</span>
             </div>
             <div class="white-grip-bar"></div>
             <div class="sheet-actions">
@@ -639,12 +870,19 @@
     </div>
   </div>
 
+  <!-- قائمة الخيارات المنبثقة عند الضغط على النقاط الثلاث -->
+  <div id="projectActionPopover" class="project-action-popover">
+    <button id="popoverPinBtn" class="project-action-item" type="button">تثبيت</button>
+    <button id="popoverRenameBtn" class="project-action-item" type="button">إعادة التسمية</button>
+    <button id="popoverDeleteBtn" class="project-action-item danger" type="button">حذف</button>
+  </div>
+
   <!-- نافذة تسجيل الدخول عند فتح الموقع -->
   <div id="authModal" class="modal-overlay open">
     <div class="auth-box">
       <button id="closeAuthBtn" class="close-modal-btn" type="button" aria-label="إغلاق">✕</button>
-      <h2 style="margin: 0; font-size: 1.25rem; text-align: center;">سجّل الدخول أو أنشئ حساباً</h2>
-      <p class="muted-note" style="margin: 0; text-align: center;">
+      <h2 id="authTitle" style="margin: 0; font-size: 1.25rem; text-align: center;">سجّل الدخول أو أنشئ حساباً</h2>
+      <p id="authSubtitle" class="muted-note" style="margin: 0; text-align: center;">
         أنشئ حسابك وابدأ البرمجة واحفظ مشاريعك بأمان.
       </p>
 
@@ -655,7 +893,7 @@
         المتابعة باستخدام رقم الهاتف
       </button>
 
-      <div class="auth-divider">أو باستخدام البريد الإلكتروني</div>
+      <div id="authDividerText" class="auth-divider">أو باستخدام البريد الإلكتروني</div>
 
       <input id="emailInput" type="email" placeholder="عنوان البريد الإلكتروني" />
       <input id="passwordInput" type="password" placeholder="كلمة المرور" />
@@ -701,6 +939,252 @@
 
     const $ = (id) => document.getElementById(id);
 
+    const UI_TRANSLATIONS = {
+      ar: {
+        dir: 'rtl',
+        langAttr: 'ar',
+        account: 'الحساب',
+        guest: 'زائر (DarKo)',
+        autoSave: 'الحفظ التلقائي مفعل',
+        cloudConnected: 'متصل بالسحابة',
+        language: 'اللغة',
+        newProject: '+ مشروع جديد',
+        pinnedProjects: 'المشاريع المثبتة',
+        recentProjects: 'المشاريع الأخيرة',
+        noPinned: 'لا توجد مشاريع مثبتة.',
+        noRecent: 'لا توجد مشاريع بعد.',
+        defaultProjectPrefix: 'مشروع',
+        ready: 'جاهز',
+        savedAuto: 'تم الحفظ تلقائياً',
+        copied: 'تم نسخ الكود',
+        pin: 'تثبيت',
+        unpin: 'إلغاء التثبيت',
+        rename: 'إعادة التسمية',
+        delete: 'حذف',
+        renamePrompt: 'أدخل الاسم الجديد للمشروع:',
+        loginBtn: 'تسجيل الدخول',
+        logoutBtn: 'خروج',
+        authTitle: 'سجّل الدخول أو أنشئ حساباً',
+        authSubtitle: 'أنشئ حسابك وابدأ البرمجة واحفظ مشاريعك بأمان.',
+        googleBtn: 'المتابعة باستخدام حساب Google',
+        phoneBtn: 'المتابعة باستخدام رقم الهاتف',
+        orEmail: 'أو باستخدام البريد الإلكتروني',
+        emailPlaceholder: 'عنوان البريد الإلكتروني',
+        passwordPlaceholder: 'كلمة المرور',
+        continueBtn: 'متابعة',
+        optNewProject: '+ مشروع جديد',
+        optCopyCode: 'نسخ كل الكود',
+        optClearCode: 'تفريغ المحرر',
+        optOpenProjects: 'المشاريع الأخيرة',
+        outputTitle: 'المخرجات'
+      },
+      en: {
+        dir: 'ltr',
+        langAttr: 'en',
+        account: 'Account',
+        guest: 'Guest (DarKo)',
+        autoSave: 'Auto-save enabled',
+        cloudConnected: 'Connected to cloud',
+        language: 'Language',
+        newProject: '+ New Project',
+        pinnedProjects: 'Pinned Projects',
+        recentProjects: 'Recent Projects',
+        noPinned: 'No pinned projects.',
+        noRecent: 'No recent projects yet.',
+        defaultProjectPrefix: 'Project',
+        ready: 'Ready',
+        savedAuto: 'Auto-saved',
+        copied: 'Code copied',
+        pin: 'Pin',
+        unpin: 'Unpin',
+        rename: 'Rename',
+        delete: 'Delete',
+        renamePrompt: 'Enter new project name:',
+        loginBtn: 'Sign In',
+        logoutBtn: 'Sign Out',
+        authTitle: 'Sign in or create an account',
+        authSubtitle: 'Create your account to code and save your projects securely.',
+        googleBtn: 'Continue with Google',
+        phoneBtn: 'Continue with Phone Number',
+        orEmail: 'Or continue with Email',
+        emailPlaceholder: 'Email address',
+        passwordPlaceholder: 'Password',
+        continueBtn: 'Continue',
+        optNewProject: '+ New Project',
+        optCopyCode: 'Copy All Code',
+        optClearCode: 'Clear Editor',
+        optOpenProjects: 'Recent Projects',
+        outputTitle: 'Output'
+      },
+      es: {
+        dir: 'ltr',
+        langAttr: 'es',
+        account: 'Cuenta',
+        guest: 'Invitado (DarKo)',
+        autoSave: 'Autoguardado activado',
+        cloudConnected: 'Conectado a la nube',
+        language: 'Idioma',
+        newProject: '+ Nuevo proyecto',
+        pinnedProjects: 'Proyectos fijados',
+        recentProjects: 'Proyectos recientes',
+        noPinned: 'No hay proyectos fijados.',
+        noRecent: 'Aún no hay proyectos recientes.',
+        defaultProjectPrefix: 'Proyecto',
+        ready: 'Listo',
+        savedAuto: 'Guardado automáticamente',
+        copied: 'Código copiado',
+        pin: 'Fijar',
+        unpin: 'Desfijar',
+        rename: 'Renombrar',
+        delete: 'Eliminar',
+        renamePrompt: 'Introduce el nuevo nombre del proyecto:',
+        loginBtn: 'Iniciar sesión',
+        logoutBtn: 'Cerrar sesión',
+        authTitle: 'Inicia sesión o crea una cuenta',
+        authSubtitle: 'Crea tu cuenta para programar y guardar tus proyectos con seguridad.',
+        googleBtn: 'Continuar con Google',
+        phoneBtn: 'Continuar con número de teléfono',
+        orEmail: 'O continuar con correo electrónico',
+        emailPlaceholder: 'Correo electrónico',
+        passwordPlaceholder: 'Contraseña',
+        continueBtn: 'Continuar',
+        optNewProject: '+ Nuevo proyecto',
+        optCopyCode: 'Copiar todo el código',
+        optClearCode: 'Limpiar editor',
+        optOpenProjects: 'Proyectos recientes',
+        outputTitle: 'Salida'
+      },
+      ja: {
+        dir: 'ltr',
+        langAttr: 'ja',
+        account: 'アカウント',
+        guest: 'ゲスト (DarKo)',
+        autoSave: '自動保存が有効です',
+        cloudConnected: 'クラウドに接続済み',
+        language: '言語',
+        newProject: '+ 新規プロジェクト',
+        pinnedProjects: 'ピン留めされたプロジェクト',
+        recentProjects: '最近のプロジェクト',
+        noPinned: 'ピン留めされたプロジェクトはありません。',
+        noRecent: '最近のプロジェクトはまだありません。',
+        defaultProjectPrefix: 'プロジェクト',
+        ready: '準備完了',
+        savedAuto: '自動保存されました',
+        copied: 'コードをコピーしました',
+        pin: 'ピン留め',
+        unpin: 'ピン留め解除',
+        rename: '名前を変更',
+        delete: '削除',
+        renamePrompt: '新しいプロジェクト名を入力してください:',
+        loginBtn: 'ログイン',
+        logoutBtn: 'ログアウト',
+        authTitle: 'ログインまたはアカウント作成',
+        authSubtitle: 'アカウントを作成してプログラミングし、プロジェクトを安全に保存しましょう。',
+        googleBtn: 'Googleアカウントで続行',
+        phoneBtn: '電話番号で続行',
+        orEmail: 'またはメールアドレスで続行',
+        emailPlaceholder: 'メールアドレス',
+        passwordPlaceholder: 'パスワード',
+        continueBtn: '続行',
+        optNewProject: '+ 新規プロジェクト',
+        optCopyCode: 'すべてのコードをコピー',
+        optClearCode: 'エディタをクリア',
+        optOpenProjects: '最近のプロジェクト',
+        outputTitle: '出力'
+      }
+    };
+
+    let activeUiLang = localStorage.getItem('darko_studio_ui_lang_v1') || 'ar';
+
+    function t(key) {
+      const pack = UI_TRANSLATIONS[activeUiLang] || UI_TRANSLATIONS.ar;
+      return pack[key] !== undefined ? pack[key] : UI_TRANSLATIONS.ar[key];
+    }
+
+    function applyUiLanguage(langCode) {
+      activeUiLang = UI_TRANSLATIONS[langCode] ? langCode : 'ar';
+      localStorage.setItem('darko_studio_ui_lang_v1', activeUiLang);
+      const pack = UI_TRANSLATIONS[activeUiLang];
+
+      document.documentElement.lang = pack.langAttr;
+      document.documentElement.dir = pack.dir;
+
+      $('accountSectionLabel').textContent = pack.account;
+      $('userStatusLabel').textContent = user ? pack.cloudConnected : pack.autoSave;
+      if (!user) {
+        $('userDisplayLabel').textContent = pack.guest;
+        $('authOpenBtn').textContent = pack.loginBtn;
+      } else {
+        $('authOpenBtn').textContent = pack.logoutBtn;
+      }
+
+      $('sidebarLangLabel').textContent = pack.language;
+      $('sidebarNewProjectBtn').textContent = pack.newProject;
+      $('pinnedSectionLabel').textContent = pack.pinnedProjects;
+      $('recentSectionLabel').textContent = pack.recentProjects;
+      $('saveStateText').textContent = pack.ready;
+      $('outputSheetTitle').textContent = pack.outputTitle;
+
+      $('authTitle').textContent = pack.authTitle;
+      $('authSubtitle').textContent = pack.authSubtitle;
+      $('googleAuthBtn').textContent = pack.googleBtn;
+      $('phoneAuthBtn').textContent = pack.phoneBtn;
+      $('authDividerText').textContent = pack.orEmail;
+      $('emailInput').placeholder = pack.emailPlaceholder;
+      $('passwordInput').placeholder = pack.passwordPlaceholder;
+      $('emailContinueBtn').textContent = pack.continueBtn;
+
+      $('optNewProject').textContent = pack.optNewProject;
+      $('optCopyCode').textContent = pack.optCopyCode;
+      $('optClearCode').textContent = pack.optClearCode;
+      $('optOpenProjects').textContent = pack.optOpenProjects;
+
+      document.querySelectorAll('.sidebar-lang-row').forEach((row) => {
+        const isSel = row.dataset.uiLang === activeUiLang;
+        row.classList.toggle('active', isSel);
+        const checkSpan = row.querySelector('span:last-child');
+        if (checkSpan) checkSpan.textContent = isSel ? '✓' : '';
+      });
+
+      renderProjectsSidebar();
+    }
+
+    function updateViewportHeight() {
+      const shell = $('appShell');
+      if (!shell) return;
+      if (window.visualViewport) {
+        shell.style.height = window.visualViewport.height + 'px';
+        shell.style.top = window.visualViewport.offsetTop + 'px';
+      } else {
+        shell.style.height = window.innerHeight + 'px';
+      }
+      keepCaretAboveKeyboard();
+    }
+
+    function keepCaretAboveKeyboard() {
+      const editor = $('codeEditor');
+      if (!editor) return;
+      const pos = editor.selectionStart || 0;
+      const lineIndex = editor.value.slice(0, pos).split('\n').length - 1;
+      const lineHeight = 24;
+      const caretY = 12 + lineIndex * lineHeight;
+      const visibleH = editor.clientHeight;
+      const bottomMargin = 48;
+
+      if (caretY + lineHeight > editor.scrollTop + visibleH - bottomMargin) {
+        editor.scrollTop = caretY + lineHeight - visibleH + bottomMargin;
+      } else if (caretY < editor.scrollTop + 12) {
+        editor.scrollTop = Math.max(0, caretY - 12);
+      }
+      syncEditorScroll();
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', updateViewportHeight);
+      window.visualViewport.addEventListener('scroll', updateViewportHeight);
+    }
+    window.addEventListener('resize', updateViewportHeight);
+
     const LANG_ICONS = {
       python: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.5 2 7.8 4 7.8 4V6.1H12.1V6.7H6.1C6.1 6.7 3 6.3 3 11.2C3 16.1 5.7 15.9 5.7 15.9H7.5V13.6C7.5 13.6 7.4 10.6 10.4 10.6H14.7C14.7 10.6 17.5 10.6 17.5 7.9V4.8C17.5 4.8 17.9 2 12 2ZM9.6 3.7C10.1 3.7 10.5 4.1 10.5 4.6C10.5 5.1 10.1 5.5 9.6 5.5C9.1 5.5 8.7 5.1 8.7 4.6C8.7 4.1 9.1 3.7 9.6 3.7Z" fill="#3776AB"/><path d="M12 22C16.5 22 16.2 20 16.2 20V17.9H11.9V17.3H17.9C17.9 17.3 21 17.7 21 12.8C21 7.9 18.3 8.1 18.3 8.1H16.5V10.4C16.5 10.4 16.6 13.4 13.6 13.4H9.3C9.3 13.4 6.5 13.4 6.5 16.1V19.2C6.5 19.2 6.1 22 12 22ZM14.4 20.3C13.9 20.3 13.5 19.9 13.5 19.4C13.5 18.9 13.9 18.5 14.4 18.5C14.9 18.5 15.3 18.9 15.3 19.4C15.3 19.9 14.9 20.3 14.4 20.3Z" fill="#FFD43B"/></svg>`,
       java: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8.5 16.5C8.5 16.5 7.2 17.3 9.4 17.6C12 17.9 13.3 17.8 16.1 17.3C16.1 17.3 16.8 17.7 17.8 18.1C14.2 19.6 9.6 18.9 8.5 16.5Z" fill="#E76F00"/><path d="M15.2 13.2C16.8 14.1 17.6 15.2 16.1 16.3C16.1 16.3 18.4 15.8 17.6 14.2C17.1 13.2 15.2 13.2 15.2 13.2Z" fill="#5382A1"/><path d="M12.3 3C12.3 3 14.6 5.3 12.5 8C10.8 10.1 11.7 11.3 12.5 12.4C10.4 10.5 8.9 9.1 10.4 6.7C11.5 5 12.3 3 12.3 3Z" fill="#E76F00"/></svg>`,
@@ -720,8 +1204,12 @@
     };
 
     let activeLang = 'python';
-    let projects = JSON.parse(localStorage.getItem('darko_studio_projects_v1') || '[]');
+    let projects = JSON.parse(localStorage.getItem('darko_studio_projects_v1') || '[]').map((p) => ({
+      ...p,
+      pinned: Boolean(p.pinned)
+    }));
     let activeProjectId = localStorage.getItem('darko_studio_active_id_v1') || null;
+    let popoverTargetProjectId = null;
 
     function saveProjectsLocal() {
       localStorage.setItem('darko_studio_projects_v1', JSON.stringify(projects));
@@ -730,27 +1218,34 @@
       }
     }
 
-    async function syncActiveProjectCloud() {
-      if (!db || !user || !activeProjectId) return;
-      const current = projects.find((p) => p.id === activeProjectId);
-      if (!current) return;
+    async function syncProjectCloud(proj) {
+      if (!db || !user || !proj) return;
       try {
-        await setDoc(doc(db, 'users', user.uid, 'projects', current.id), {
-          title: current.title,
-          lang: current.lang,
-          code: current.code,
+        await setDoc(doc(db, 'users', user.uid, 'projects', proj.id), {
+          title: proj.title,
+          lang: proj.lang,
+          code: proj.code,
+          pinned: Boolean(proj.pinned),
           updatedAt: serverTimestamp()
         });
       } catch (_) {}
     }
 
+    async function syncActiveProjectCloud() {
+      if (!activeProjectId) return;
+      const current = projects.find((p) => p.id === activeProjectId);
+      if (!current) return;
+      await syncProjectCloud(current);
+    }
+
     function nextDefaultProjectTitle() {
+      const prefix = t('defaultProjectPrefix');
       const existingNums = projects.map((p) => {
-        const match = String(p.title || '').match(/^مشروع\s*(\d+)$/);
+        const match = String(p.title || '').match(/^(?:مشروع|Project|Proyecto|プロジェクト)\s*(\d+)$/i);
         return match ? Number(match[1]) : 0;
       });
       const maxNum = existingNums.length ? Math.max(...existingNums) : 0;
-      return `مشروع ${maxNum + 1}`;
+      return `${prefix} ${maxNum + 1}`;
     }
 
     function ensureProjectOnFirstType() {
@@ -758,8 +1253,8 @@
       if (!text.trim()) return;
       if (!activeProjectId) {
         const id = 'proj_' + Date.now();
-        const title = $('currentProjectTitle').value.trim() || 'مشروع 1';
-        projects.unshift({ id, title, lang: activeLang, code: text });
+        const title = $('currentProjectTitle').value.trim() || `${t('defaultProjectPrefix')} 1`;
+        projects.unshift({ id, title, lang: activeLang, code: text, pinned: false });
         activeProjectId = id;
         $('currentProjectTitle').value = title;
       } else {
@@ -772,14 +1267,14 @@
       }
       saveProjectsLocal();
       renderProjectsSidebar();
-      $('saveStateText').textContent = 'تم الحفظ تلقائياً';
+      $('saveStateText').textContent = t('savedAuto');
       syncActiveProjectCloud();
     }
 
     function createNewProject() {
       const id = 'proj_' + Date.now();
       const title = nextDefaultProjectTitle();
-      projects.unshift({ id, title, lang: activeLang, code: '' });
+      projects.unshift({ id, title, lang: activeLang, code: '', pinned: false });
       activeProjectId = id;
       $('currentProjectTitle').value = title;
       $('codeEditor').value = '';
@@ -788,7 +1283,7 @@
       saveProjectsLocal();
       renderProjectsSidebar();
       syncActiveProjectCloud();
-      $('saveStateText').textContent = `${title} جاهز`;
+      $('saveStateText').textContent = `${title} — ${t('ready')}`;
     }
 
     function openProjectById(id) {
@@ -805,50 +1300,146 @@
       $('projectsSidebar').classList.remove('open');
     }
 
-    function renderProjectsSidebar() {
-      const container = $('recentProjectsList');
-      if (!projects.length) {
-        container.innerHTML = '<div class="muted-note">لا توجد مشاريع بعد.</div>';
-        return;
-      }
-      container.innerHTML = '';
-      projects.forEach((p) => {
-        const row = document.createElement('div');
-        row.className = 'project-card' + (p.id === activeProjectId ? ' active' : '');
-
-        const nameEl = document.createElement('div');
-        nameEl.className = 'project-card-name';
-        nameEl.textContent = p.title;
-        nameEl.onclick = () => openProjectById(p.id);
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.textContent = '✕';
-        delBtn.onclick = async (e) => {
-          e.stopPropagation();
-          projects = projects.filter((item) => item.id !== p.id);
-          if (activeProjectId === p.id) {
-            activeProjectId = projects[0]?.id || null;
-            if (activeProjectId) {
-              openProjectById(activeProjectId);
-            } else {
-              $('currentProjectTitle').value = 'مشروع 1';
-              $('codeEditor').value = '';
-              lastValue = '';
-              renderHighlight();
-            }
-          }
-          saveProjectsLocal();
-          renderProjectsSidebar();
-          if (user) {
-            try { await deleteDoc(doc(db, 'users', user.uid, 'projects', p.id)); } catch (_) {}
-          }
-        };
-
-        row.append(nameEl, delBtn);
-        container.appendChild(row);
-      });
+    function closeProjectPopover() {
+      popoverTargetProjectId = null;
+      $('projectActionPopover').classList.remove('open');
     }
+
+    function openProjectPopover(projectId, anchorBtn) {
+      popoverTargetProjectId = projectId;
+      const proj = projects.find((p) => p.id === projectId);
+      if (!proj) return;
+
+      $('popoverPinBtn').textContent = proj.pinned ? t('unpin') : t('pin');
+      $('popoverRenameBtn').textContent = t('rename');
+      $('popoverDeleteBtn').textContent = t('delete');
+
+      const popover = $('projectActionPopover');
+      popover.classList.add('open');
+
+      const rect = anchorBtn.getBoundingClientRect();
+      const popRect = popover.getBoundingClientRect();
+      let left = rect.left - popRect.width + rect.width;
+      if (left < 8) left = 8;
+      if (left + popRect.width > window.innerWidth - 8) {
+        left = window.innerWidth - popRect.width - 8;
+      }
+      let top = rect.bottom + 4;
+      if (top + popRect.height > window.innerHeight - 8) {
+        top = rect.top - popRect.height - 4;
+      }
+
+      popover.style.left = left + 'px';
+      popover.style.top = Math.max(8, top) + 'px';
+    }
+
+    async function deleteProjectById(id) {
+      projects = projects.filter((item) => item.id !== id);
+      if (activeProjectId === id) {
+        activeProjectId = projects[0]?.id || null;
+        if (activeProjectId) {
+          openProjectById(activeProjectId);
+        } else {
+          $('currentProjectTitle').value = `${t('defaultProjectPrefix')} 1`;
+          $('codeEditor').value = '';
+          lastValue = '';
+          renderHighlight();
+        }
+      }
+      saveProjectsLocal();
+      renderProjectsSidebar();
+      if (user) {
+        try { await deleteDoc(doc(db, 'users', user.uid, 'projects', id)); } catch (_) {}
+      }
+    }
+
+    function buildProjectCard(p) {
+      const row = document.createElement('div');
+      row.className = 'project-card' + (p.id === activeProjectId ? ' active' : '');
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'project-card-name';
+      nameEl.textContent = p.title;
+      nameEl.onclick = () => openProjectById(p.id);
+
+      const dotsBtn = document.createElement('button');
+      dotsBtn.type = 'button';
+      dotsBtn.className = 'project-dots-btn';
+      dotsBtn.textContent = '⋮';
+      dotsBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (popoverTargetProjectId === p.id && $('projectActionPopover').classList.contains('open')) {
+          closeProjectPopover();
+        } else {
+          openProjectPopover(p.id, dotsBtn);
+        }
+      };
+
+      row.append(nameEl, dotsBtn);
+      return row;
+    }
+
+    function renderProjectsSidebar() {
+      const pinnedContainer = $('pinnedProjectsList');
+      const recentContainer = $('recentProjectsList');
+
+      const pinnedList = projects.filter((p) => Boolean(p.pinned));
+      const recentList = projects.filter((p) => !Boolean(p.pinned));
+
+      if (!pinnedList.length) {
+        pinnedContainer.innerHTML = `<div class="muted-note">${t('noPinned')}</div>`;
+      } else {
+        pinnedContainer.innerHTML = '';
+        pinnedList.forEach((p) => pinnedContainer.appendChild(buildProjectCard(p)));
+      }
+
+      if (!recentList.length) {
+        recentContainer.innerHTML = `<div class="muted-note">${t('noRecent')}</div>`;
+      } else {
+        recentContainer.innerHTML = '';
+        recentList.forEach((p) => recentContainer.appendChild(buildProjectCard(p)));
+      }
+    }
+
+    $('popoverPinBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = popoverTargetProjectId;
+      closeProjectPopover();
+      if (!id) return;
+      const idx = projects.findIndex((p) => p.id === id);
+      if (idx === -1) return;
+      projects[idx].pinned = !projects[idx].pinned;
+      saveProjectsLocal();
+      renderProjectsSidebar();
+      syncProjectCloud(projects[idx]);
+    });
+
+    $('popoverRenameBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = popoverTargetProjectId;
+      closeProjectPopover();
+      if (!id) return;
+      const idx = projects.findIndex((p) => p.id === id);
+      if (idx === -1) return;
+      const nextName = window.prompt(t('renamePrompt'), projects[idx].title);
+      if (nextName && nextName.trim()) {
+        projects[idx].title = nextName.trim();
+        if (activeProjectId === id) {
+          $('currentProjectTitle').value = projects[idx].title;
+        }
+        saveProjectsLocal();
+        renderProjectsSidebar();
+        syncProjectCloud(projects[idx]);
+      }
+    });
+
+    $('popoverDeleteBtn').addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const id = popoverTargetProjectId;
+      closeProjectPopover();
+      if (!id) return;
+      await deleteProjectById(id);
+    });
 
     function setLanguage(lang) {
       activeLang = lang;
@@ -965,7 +1556,51 @@
       lastValue = editor.value;
       renderHighlight();
       ensureProjectOnFirstType();
+      keepCaretAboveKeyboard();
     }
+
+    function handleSmartChar(editor, ch) {
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      const val = editor.value;
+
+      if (start === end && closingSet.has(ch) && val[start] === ch) {
+        editor.setSelectionRange(start + 1, start + 1);
+        keepCaretAboveKeyboard();
+        return;
+      }
+
+      if (pairMap[ch]) {
+        const closer = pairMap[ch];
+        const selected = val.slice(start, end);
+        if (selected.length > 0) {
+          const wrapped = ch + selected + closer;
+          editor.value = val.slice(0, start) + wrapped + val.slice(end);
+          editor.setSelectionRange(start + wrapped.length, start + wrapped.length);
+          lastValue = editor.value;
+          renderHighlight();
+          ensureProjectOnFirstType();
+        } else {
+          insertAtSelection(editor, ch + closer, 1);
+        }
+      } else {
+        insertAtSelection(editor, ch, ch.length);
+      }
+    }
+
+    $('symbolBar').addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest('.sym-btn');
+      if (!btn) return;
+      e.preventDefault();
+      const editor = $('codeEditor');
+      editor.focus();
+      const sym = btn.dataset.sym;
+      if (sym === 'TAB') {
+        insertAtSelection(editor, '    ', 4);
+      } else {
+        handleSmartChar(editor, sym);
+      }
+    });
 
     $('codeEditor').addEventListener('beforeinput', (e) => {
       const editor = e.currentTarget;
@@ -998,6 +1633,7 @@
         if (start === end && closingSet.has(data) && val[start] === data) {
           e.preventDefault();
           editor.setSelectionRange(start + 1, start + 1);
+          keepCaretAboveKeyboard();
           return;
         }
 
@@ -1082,7 +1718,7 @@
         document.execCommand('copy');
         document.body.removeChild(temp);
       }
-      $('copyFeedback').textContent = 'تم نسخ الكود';
+      $('copyFeedback').textContent = t('copied');
       setTimeout(() => { $('copyFeedback').textContent = ''; }, 1800);
     }
 
@@ -1136,7 +1772,7 @@
       outBox.textContent = '';
 
       if (activeLang !== 'python') {
-        outBox.textContent = `وضع ${activeLang.toUpperCase()} مفعّل للتحرير والتلوين. التنفيذ المباشر مخصص لـ Python.`;
+        outBox.textContent = `${activeLang.toUpperCase()} mode active.`;
         return;
       }
 
@@ -1157,7 +1793,7 @@
       Sk.misceval
         .asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, code, true))
         .catch((err) => {
-          outBox.textContent += '\nخطأ: ' + err.toString();
+          outBox.textContent += '\nError: ' + err.toString();
         });
     }
 
@@ -1165,6 +1801,20 @@
     $('optIconJava').innerHTML = LANG_ICONS.java;
     $('optIconCpp').innerHTML = LANG_ICONS.cpp;
     setLanguage('python');
+
+    $('sidebarLangToggleBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !$('sidebarLangTable').classList.contains('open');
+      $('sidebarLangTable').classList.toggle('open', open);
+      $('sidebarLangArrow').textContent = open ? '▴' : '▾';
+    });
+
+    document.querySelectorAll('.sidebar-lang-row').forEach((row) => {
+      row.addEventListener('click', (e) => {
+        e.stopPropagation();
+        applyUiLanguage(row.dataset.uiLang);
+      });
+    });
 
     $('langArrowBtn').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1191,10 +1841,14 @@
       $('langDropdown').classList.remove('open');
       $('langArrowBtn').classList.remove('open');
       $('quickOptionsMenu').classList.remove('open');
+      closeProjectPopover();
     });
 
     $('sidebarToggleBtn').addEventListener('click', () => {
       $('projectsSidebar').classList.toggle('open');
+      if (!$('projectsSidebar').classList.contains('open')) {
+        closeProjectPopover();
+      }
     });
 
     $('optOpenProjects').addEventListener('click', () => {
@@ -1218,8 +1872,12 @@
       applySmartTyping(target);
       renderHighlight();
       ensureProjectOnFirstType();
+      keepCaretAboveKeyboard();
     });
 
+    $('codeEditor').addEventListener('click', keepCaretAboveKeyboard);
+    $('codeEditor').addEventListener('keyup', keepCaretAboveKeyboard);
+    $('codeEditor').addEventListener('focus', updateViewportHeight);
     $('codeEditor').addEventListener('scroll', syncEditorScroll);
 
     $('currentProjectTitle').addEventListener('input', () => {
@@ -1257,14 +1915,14 @@
     });
 
     $('phoneAuthBtn').addEventListener('click', () => {
-      $('authStatusMsg').textContent = 'لتفعيل الدخول برقم الهاتف، فعّل Phone Provider في Firebase Console.';
+      $('authStatusMsg').textContent = 'Phone Provider in Firebase Console required.';
     });
 
     $('emailContinueBtn').addEventListener('click', async () => {
       const email = $('emailInput').value.trim();
       const pass = $('passwordInput').value;
       if (!email || !pass) {
-        $('authStatusMsg').textContent = 'أدخل البريد الإلكتروني وكلمة المرور.';
+        $('authStatusMsg').textContent = 'Email & password required.';
         return;
       }
       try {
@@ -1284,13 +1942,13 @@
       user = u;
       if (u) {
         $('authModal').classList.remove('open');
-        $('userDisplayLabel').textContent = u.displayName || u.email || 'مستخدم';
-        $('userStatusLabel').textContent = 'متصل بالسحابة';
-        $('authOpenBtn').textContent = 'خروج';
+        $('userDisplayLabel').textContent = u.displayName || u.email || 'User';
+        $('userStatusLabel').textContent = t('cloudConnected');
+        $('authOpenBtn').textContent = t('logoutBtn');
         try {
           const snap = await getDocs(collection(db, 'users', u.uid, 'projects'));
           const cloudList = [];
-          snap.forEach((d) => cloudList.push({ id: d.id, ...d.data() }));
+          snap.forEach((d) => cloudList.push({ id: d.id, pinned: false, ...d.data() }));
           if (cloudList.length) {
             projects = cloudList;
             saveProjectsLocal();
@@ -1298,13 +1956,13 @@
           }
         } catch (_) {}
       } else {
-        $('userDisplayLabel').textContent = 'زائر (DarKo)';
-        $('userStatusLabel').textContent = 'الحفظ التلقائي مفعل';
-        $('authOpenBtn').textContent = 'تسجيل الدخول';
+        $('userDisplayLabel').textContent = t('guest');
+        $('userStatusLabel').textContent = t('autoSave');
+        $('authOpenBtn').textContent = t('loginBtn');
       }
     });
 
-    renderProjectsSidebar();
+    applyUiLanguage(activeUiLang);
     if (activeProjectId) {
       const existing = projects.find((p) => p.id === activeProjectId);
       if (existing) {
@@ -1315,6 +1973,7 @@
       }
     }
     renderHighlight();
+    updateViewportHeight();
   </script>
 </body>
 </html>
