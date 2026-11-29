@@ -18,6 +18,7 @@
       --accent-soft: rgba(59, 130, 246, 0.16);
       --run: #1f883d;
       --run-hover: #269f49;
+      --danger: #ef4444;
       --kw: #ff7b72;
       --builtin: #79c0ff;
       --str: #7ee787;
@@ -99,12 +100,15 @@
     }
 
     .icon-btn {
-      padding: 5px 8px;
+      padding: 5px 7px;
       font-size: 0.92rem;
       line-height: 1;
       flex-shrink: 0;
       background: var(--panel-2);
       color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-run {
@@ -262,8 +266,8 @@
       position: fixed;
       top: 0;
       bottom: 0;
-      width: 280px;
-      max-width: 84vw;
+      width: 286px;
+      max-width: 86vw;
       background: var(--panel);
       padding: 14px;
       display: none;
@@ -303,6 +307,108 @@
       color: var(--muted);
       font-weight: 700;
       margin-bottom: 6px;
+    }
+
+    .account-summary-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      width: 100%;
+      text-align: start;
+    }
+
+    .account-summary-card:hover {
+      border-color: var(--accent);
+    }
+
+    .account-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .avatar-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-weight: 700;
+      color: var(--builtin);
+      font-size: 0.95rem;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .account-panel-dropdown {
+      margin-top: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .account-panel-dropdown.open {
+      display: flex;
+    }
+
+    .account-field-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .account-input {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 0.82rem;
+    }
+
+    .account-actions-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-save-profile {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .btn-logout-account {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-weight: 700;
+      width: 100%;
     }
 
     .lang-selector-trigger {
@@ -759,6 +865,9 @@
     .muted-note {
       font-size: 0.74rem;
       color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -796,7 +905,19 @@
 
       <div class="top-group">
         <button id="runBtn" class="btn-run" type="button">▶ RUN</button>
-        <button id="copyAllBtn" class="icon-btn" type="button" title="نسخ الكود بالكامل">📋</button>
+        <button id="copyAllBtn" class="icon-btn" type="button" title="نسخ الكود بالكامل">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2.5"></rect>
+            <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"></path>
+          </svg>
+        </button>
+        <button id="downloadFileBtn" class="icon-btn" type="button" title="تنزيل الكود كملف">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v11"></path>
+            <path d="m7.5 11.5 4.5 4.5 4.5-4.5"></path>
+            <path d="M4 16.5v1A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-1"></path>
+          </svg>
+        </button>
         <button id="authOpenBtn" class="btn-login" type="button">تسجيل الدخول</button>
 
         <div class="menu-wrapper">
@@ -824,9 +945,30 @@
 
         <div>
           <div id="accountSectionLabel" class="section-label">الحساب</div>
-          <div class="project-card" style="flex-direction: column; align-items: flex-start;">
-            <strong id="userDisplayLabel">زائر (DarKo)</strong>
-            <span id="userStatusLabel" class="muted-note">الحفظ التلقائي مفعل</span>
+          <button id="accountCardToggle" class="account-summary-card" type="button" aria-expanded="false">
+            <span class="account-left">
+              <span id="accountAvatarCircle" class="avatar-circle">D</span>
+              <span style="display: flex; flex-direction: column; min-width: 0; gap: 2px;">
+                <strong id="userDisplayLabel" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem;">زائر (DarKo)</strong>
+                <span id="userStatusLabel" class="muted-note">الحفظ التلقائي مفعل</span>
+              </span>
+            </span>
+            <span id="accountCardArrow" class="muted-note">▾</span>
+          </button>
+
+          <div id="accountSettingsPanel" class="account-panel-dropdown">
+            <label for="profileNameInput" class="account-field-label">الاسم</label>
+            <input id="profileNameInput" class="account-input" type="text" placeholder="اكتب اسمك..." />
+
+            <label for="profilePhotoInput" class="account-field-label">صورة البروفايل (من الهاتف)</label>
+            <input id="profilePhotoInput" class="account-input" type="file" accept="image/*" />
+
+            <div class="account-actions-row">
+              <button id="saveProfileBtn" class="btn-save-profile" type="button">حفظ البيانات</button>
+              <button id="removePhotoBtn" type="button">إزالة الصورة</button>
+            </div>
+
+            <button id="sidebarLogoutBtn" class="btn-logout-account" type="button" style="display: none;">خروج</button>
           </div>
         </div>
 
@@ -934,7 +1076,7 @@
   </div>
 
   <!-- نافذة تسجيل الدخول -->
-  <div id="authModal" class="modal-overlay open">
+  <div id="authModal" class="modal-overlay">
     <div class="auth-box">
       <button id="closeAuthBtn" class="close-modal-btn" type="button" aria-label="إغلاق">✕</button>
       <h2 id="authTitle" style="margin: 0; font-size: 1.25rem; text-align: center;">سجّل الدخول أو أنشئ حساباً</h2>
@@ -976,6 +1118,7 @@
       }
     });
   </script>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -987,7 +1130,8 @@
       getRedirectResult,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
-      signOut
+      signOut,
+      updateProfile
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       getFirestore,
@@ -1332,7 +1476,13 @@
         optClearCode: 'تفريغ المحرر',
         optOpenProjects: 'المشاريع الأخيرة',
         outputTitle: 'المخرجات',
-        linesSuffix: 'سطر'
+        linesSuffix: 'سطر',
+        nameLabel: 'الاسم',
+        namePlaceholder: 'اكتب اسمك...',
+        photoLabel: 'صورة البروفايل (من الهاتف)',
+        saveProfileBtn: 'حفظ البيانات',
+        removePhotoBtn: 'إزالة الصورة',
+        profileSaved: 'تم حفظ بيانات الحساب'
       },
       en: {
         dir: 'ltr',
@@ -1374,7 +1524,13 @@
         optClearCode: 'Clear Editor',
         optOpenProjects: 'Recent Projects',
         outputTitle: 'Output',
-        linesSuffix: 'lines'
+        linesSuffix: 'lines',
+        nameLabel: 'Name',
+        namePlaceholder: 'Enter your name...',
+        photoLabel: 'Profile Photo (from phone)',
+        saveProfileBtn: 'Save Profile',
+        removePhotoBtn: 'Remove Photo',
+        profileSaved: 'Profile saved'
       },
       es: {
         dir: 'ltr',
@@ -1416,7 +1572,13 @@
         optClearCode: 'Limpiar editor',
         optOpenProjects: 'Proyectos recientes',
         outputTitle: 'Salida',
-        linesSuffix: 'líneas'
+        linesSuffix: 'líneas',
+        nameLabel: 'Nombre',
+        namePlaceholder: 'Escribe tu nombre...',
+        photoLabel: 'Foto de perfil (desde el teléfono)',
+        saveProfileBtn: 'Guardar datos',
+        removePhotoBtn: 'Quitar foto',
+        profileSaved: 'Perfil guardado'
       },
       ja: {
         dir: 'ltr',
@@ -1458,15 +1620,70 @@
         optClearCode: 'エディタをクリア',
         optOpenProjects: '最近のプロジェクト',
         outputTitle: '出力',
-        linesSuffix: '行'
+        linesSuffix: '行',
+        nameLabel: '名前',
+        namePlaceholder: '名前を入力...',
+        photoLabel: 'プロフィール写真（端末から選択）',
+        saveProfileBtn: '保存する',
+        removePhotoBtn: '写真を削除',
+        profileSaved: '保存しました'
       }
     };
 
     let activeUiLang = localStorage.getItem('darko_studio_ui_lang_v1') || 'ar';
+    let profileData = JSON.parse(localStorage.getItem('darko_studio_profile_v1') || '{"name":"","photo":""}');
+    let draftPhotoData = profileData.photo || '';
+    let accountPanelOpen = false;
 
     function t(key) {
       const pack = UI_TRANSLATIONS[activeUiLang] || UI_TRANSLATIONS.ar;
       return pack[key] !== undefined ? pack[key] : UI_TRANSLATIONS.ar[key];
+    }
+
+    function getActiveDisplayName() {
+      if (profileData.name && profileData.name.trim()) return profileData.name.trim();
+      if (user) return user.displayName || user.email || 'User';
+      return t('guest');
+    }
+
+    function renderAccountUI() {
+      const displayName = getActiveDisplayName();
+      $('userDisplayLabel').textContent = displayName;
+      $('userStatusLabel').textContent = user ? (user.email || t('cloudConnected')) : t('autoSave');
+
+      const photoToShow = draftPhotoData || profileData.photo || (user && user.photoURL) || '';
+      const circle = $('accountAvatarCircle');
+      if (photoToShow) {
+        circle.innerHTML = `<img src="${photoToShow}" alt="Avatar" />`;
+      } else {
+        const initial = (displayName.trim()[0] || 'D').toUpperCase();
+        circle.textContent = initial;
+      }
+
+      if ($('profileNameInput') && document.activeElement !== $('profileNameInput')) {
+        $('profileNameInput').value = profileData.name || (user && user.displayName) || '';
+      }
+
+      const logoutBtn = $('sidebarLogoutBtn');
+      if (logoutBtn) {
+        logoutBtn.textContent = t('logoutBtn');
+        logoutBtn.style.display = user ? 'block' : 'none';
+      }
+
+      if ($('authOpenBtn')) {
+        $('authOpenBtn').textContent = user ? (user.email ? user.email.split('@')[0] : t('logoutBtn')) : t('loginBtn');
+      }
+    }
+
+    function setAccountPanelOpen(open) {
+      accountPanelOpen = Boolean(open);
+      $('accountSettingsPanel').classList.toggle('open', accountPanelOpen);
+      $('accountCardToggle').setAttribute('aria-expanded', String(accountPanelOpen));
+      $('accountCardArrow').textContent = accountPanelOpen ? '▴' : '▾';
+      if (accountPanelOpen) {
+        draftPhotoData = profileData.photo || (user && user.photoURL) || '';
+        renderAccountUI();
+      }
     }
 
     function setSidebarOpen(open) {
@@ -1478,6 +1695,7 @@
       $('projectsSidebar').classList.toggle('open', open);
       $('sidebarBackdrop').classList.toggle('open', open);
       renderProjectsSidebar();
+      renderAccountUI();
     }
 
     function applyUiLanguage(langCode) {
@@ -1489,20 +1707,18 @@
       document.documentElement.dir = pack.dir;
 
       $('accountSectionLabel').textContent = pack.account;
-      $('userStatusLabel').textContent = user ? pack.cloudConnected : pack.autoSave;
-      if (!user) {
-        $('userDisplayLabel').textContent = pack.guest;
-        $('authOpenBtn').textContent = pack.loginBtn;
-      } else {
-        $('authOpenBtn').textContent = pack.logoutBtn;
-      }
-
       $('sidebarLangLabel').textContent = pack.language;
       $('sidebarNewProjectBtn').textContent = pack.newProject;
       $('pinnedSectionLabel').textContent = pack.pinnedProjects;
       $('recentSectionLabel').textContent = pack.recentProjects;
       $('saveStateText').textContent = pack.ready;
       $('outputSheetTitle').textContent = pack.outputTitle;
+
+      document.querySelector('label[for="profileNameInput"]').textContent = pack.nameLabel;
+      $('profileNameInput').placeholder = pack.namePlaceholder;
+      document.querySelector('label[for="profilePhotoInput"]').textContent = pack.photoLabel;
+      $('saveProfileBtn').textContent = pack.saveProfileBtn;
+      $('removePhotoBtn').textContent = pack.removePhotoBtn;
 
       $('authTitle').textContent = pack.authTitle;
       $('authSubtitle').textContent = pack.authSubtitle;
@@ -1528,6 +1744,7 @@
         if (checkSpan) checkSpan.textContent = isSel ? '✓' : '';
       });
 
+      renderAccountUI();
       updateLineCountBadge();
       renderProjectsSidebar();
     }
@@ -2104,6 +2321,34 @@
       setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1500);
     }
 
+    function downloadCodeAsFile() {
+      const code = $('codeEditor').value || '';
+      const rawTitle = ($('currentProjectTitle').value || 'project').trim();
+      const safeBaseName = rawTitle.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_') || 'darko_project';
+
+      const extMap = {
+        python: 'py',
+        web: 'html',
+        java: 'java',
+        cpp: 'cpp'
+      };
+      const ext = extMap[activeLang] || 'txt';
+      const fileName = safeBaseName.endsWith('.' + ext) ? safeBaseName : `${safeBaseName}.${ext}`;
+
+      const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      $('saveStateText').textContent = `↓ ${fileName}`;
+      setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1800);
+    }
+
     const sheet = $('outputSheet');
     const handle = $('sheetDragHandle');
     let isDraggingSheet = false;
@@ -2200,6 +2445,74 @@
     $('optIconJava').innerHTML = LANG_ICONS.java;
     $('optIconCpp').innerHTML = LANG_ICONS.cpp;
     setLanguage('python');
+
+    $('accountCardToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setAccountPanelOpen(!accountPanelOpen);
+    });
+
+    $('profilePhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        draftPhotoData = String(reader.result || '');
+        renderAccountUI();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $('removePhotoBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      draftPhotoData = '';
+      profileData.photo = '';
+      $('profilePhotoInput').value = '';
+      localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
+      renderAccountUI();
+    });
+
+    $('saveProfileBtn').addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const nextName = ($('profileNameInput').value || '').trim();
+      profileData = {
+        name: nextName,
+        photo: draftPhotoData || ''
+      };
+      localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
+
+      if (user && nextName) {
+        try {
+          await updateProfile(user, { displayName: nextName });
+        } catch (_) {}
+      }
+
+      if (db && user) {
+        try {
+          await setDoc(
+            doc(db, 'users', user.uid),
+            {
+              displayName: nextName || user.displayName || '',
+              photoURL: profileData.photo && profileData.photo.length < 350000 ? profileData.photo : (user.photoURL || ''),
+              updatedAt: serverTimestamp()
+            },
+            { merge: true }
+          );
+        } catch (_) {}
+      }
+
+      renderAccountUI();
+      $('saveStateText').textContent = t('profileSaved');
+      setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1600);
+    });
+
+    $('sidebarLogoutBtn').addEventListener('click', async (e) => {
+      e.stopPropagation();
+      setAccountPanelOpen(false);
+      setSidebarOpen(false);
+      try {
+        await signOut(auth);
+      } catch (_) {}
+    });
 
     $('sidebarLangToggleBtn').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -2298,6 +2611,7 @@
     $('sidebarNewProjectBtn').addEventListener('click', createNewProject);
     $('optCopyCode').addEventListener('click', copyEntireCode);
     $('copyAllBtn').addEventListener('click', copyEntireCode);
+    $('downloadFileBtn').addEventListener('click', downloadCodeAsFile);
 
     $('optClearCode').addEventListener('click', () => {
       $('codeEditor').value = '';
@@ -2338,7 +2652,8 @@
 
     $('authOpenBtn').addEventListener('click', () => {
       if (user) {
-        signOut(auth);
+        setSidebarOpen(true);
+        setAccountPanelOpen(true);
         return;
       }
       $('authStatusMsg').textContent = '';
@@ -2375,7 +2690,7 @@
     });
 
     $('emailContinueBtn').addEventListener('click', async () => {
-      const email = $('emailInput').value.trim();
+      const email = ($('emailInput').value || '').trim();
       const pass = $('passwordInput').value;
       if (!email || !pass) {
         $('authStatusMsg').textContent = 'أدخل البريد الإلكتروني وكلمة المرور.';
@@ -2405,9 +2720,11 @@
       user = u;
       if (u) {
         $('authModal').classList.remove('open');
-        $('userDisplayLabel').textContent = u.displayName || u.email || 'User';
-        $('userStatusLabel').textContent = t('cloudConnected');
-        $('authOpenBtn').textContent = t('logoutBtn');
+        if (!profileData.name && u.displayName) {
+          profileData.name = u.displayName;
+          localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
+        }
+        renderAccountUI();
         try {
           const snap = await getDocs(collection(db, 'users', u.uid, 'projects'));
           const cloudList = [];
@@ -2419,9 +2736,8 @@
           }
         } catch (_) {}
       } else {
-        $('userDisplayLabel').textContent = t('guest');
-        $('userStatusLabel').textContent = t('autoSave');
-        $('authOpenBtn').textContent = t('loginBtn');
+        setAccountPanelOpen(false);
+        renderAccountUI();
       }
     });
 
