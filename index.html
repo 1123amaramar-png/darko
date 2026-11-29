@@ -772,12 +772,13 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
+      background: #07090d;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 150;
+      overflow-y: auto;
     }
 
     .modal-overlay.open {
@@ -793,10 +794,7 @@
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      position: relative;
-      max-height: 92dvh;
-      overflow-y: auto;
+      gap: 11px;
     }
 
     .auth-provider-btn {
@@ -823,30 +821,88 @@
       border-color: #ffffff;
     }
 
-    .sub-auth-panel {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+    .standalone-page {
+      position: fixed;
+      inset: 0;
+      background: #07090d;
       display: none;
       flex-direction: column;
-      gap: 8px;
+      z-index: 170;
+      overflow-y: auto;
+      padding: 18px;
     }
 
-    .sub-auth-panel.open {
+    .standalone-page.open {
       display: flex;
     }
 
-    .account-pick-btn {
+    .standalone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .standalone-container {
       width: 100%;
-      text-align: start;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
+      max-width: 440px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 12px;
+    }
+
+    .google-account-row {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: start;
+    }
+
+    .google-account-row:hover {
+      border-color: var(--accent);
+      background: var(--panel-2);
+    }
+
+    .google-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--builtin);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .apple-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setup-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
     }
 
     .muted-note {
@@ -1057,7 +1113,7 @@
     </div>
   </div>
 
-  <!-- نافذة تسجيل الدخول الإجبارية -->
+  <!-- شاشة تسجيل الدخول الإجبارية الأساسية -->
   <div id="authModal" class="modal-overlay open">
     <div class="auth-box">
       <h2 id="authTitle" style="margin: 0; font-size: 1.2rem; text-align: center;">سجّل الدخول أو أنشئ حساباً</h2>
@@ -1067,31 +1123,59 @@
       <button id="appleAuthBtn" class="auth-provider-btn" type="button">المتابعة باستخدام حساب Apple</button>
       <button id="phoneAuthBtn" class="auth-provider-btn" type="button">المتابعة باستخدام رقم الهاتف</button>
 
-      <!-- نافذة اختيار حساب Google / Apple وإدخال كلمة المرور واسم المستخدم عند الحساب الجديد -->
-      <div id="providerFlowPanel" class="sub-auth-panel">
-        <div id="providerFlowTitle" style="font-size: 0.85rem; font-weight: 700;"></div>
-        <div id="knownAccountsBox" style="display: flex; flex-direction: column; gap: 6px;"></div>
-        <input id="providerIdentifierInput" type="text" placeholder="البريد الإلكتروني أو رقم الهاتف" />
-        <button id="providerCheckBtn" class="auth-provider-btn" type="button">متابعة الحساب</button>
-
-        <div id="providerNewAccountFields" style="display: none; flex-direction: column; gap: 6px;">
-          <input id="providerPasswordInput" type="password" placeholder="أدخل كلمة المرور" />
-          <input id="providerUsernameInput" type="text" placeholder="أدخل اسم المستخدم" />
-          <button id="providerCompleteNewBtn" class="auth-submit-btn" type="button">إنشاء الحساب والدخول</button>
-        </div>
-      </div>
-
       <div id="authDividerText" class="auth-divider">أو باستخدام البريد الإلكتروني</div>
       <input id="emailInput" type="email" placeholder="عنوان البريد الإلكتروني" />
       <input id="passwordInput" type="password" placeholder="كلمة المرور" />
-
-      <div id="emailNewAccountFields" style="display: none; flex-direction: column; gap: 6px;">
-        <input id="emailUsernameInput" type="text" placeholder="أدخل اسم المستخدم" />
-        <input id="emailConfirmPasswordInput" type="password" placeholder="تأكيد كلمة المرور" />
-      </div>
-
       <button id="emailContinueBtn" class="auth-submit-btn" type="button">متابعة</button>
       <div id="authStatusMsg" class="muted-note" style="text-align: center;"></div>
+    </div>
+  </div>
+
+  <!-- صفحة مستقلة لاختيار حساب Google -->
+  <div id="googlePickerScreen" class="standalone-page">
+    <div class="standalone-top">
+      <strong>Google — اختيار حساب</strong>
+      <button id="closeGoogleScreenBtn" type="button">رجوع</button>
+    </div>
+    <div class="standalone-container">
+      <div class="muted-note">اختر حسابك في Google للمتابعة:</div>
+      <div id="googleAccountsList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      <input id="googleCustomEmailInput" type="email" placeholder="أو أدخل بريد Google آخر (example@gmail.com)" />
+      <button id="googleCustomContinueBtn" class="auth-submit-btn" type="button">متابعة بهذا الحساب</button>
+      <div id="googleScreenMsg" class="muted-note" style="text-align: center;"></div>
+    </div>
+  </div>
+
+  <!-- صفحة مستقلة لتسجيل الدخول بحساب Apple -->
+  <div id="appleSignInScreen" class="standalone-page">
+    <div class="standalone-top">
+      <strong>حساب Apple</strong>
+      <button id="closeAppleScreenBtn" type="button">رجوع</button>
+    </div>
+    <div class="standalone-container">
+      <div class="apple-card">
+        <div style="font-size: 1rem; font-weight: 700; text-align: center;">تسجيل الدخول باستخدام Apple</div>
+        <input id="appleAccountInput" type="text" placeholder="البريد الإلكتروني أو رقم الهاتف" />
+        <button id="appleContinueBtn" class="auth-submit-btn" type="button">متابعة</button>
+        <div id="appleScreenMsg" class="muted-note" style="text-align: center;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- صفحة مستقلة تماماً للحسابات غير المسجلة: إضافة كلمة المرور واسم المستخدم فقط ثم موافق -->
+  <div id="newAccountSetupScreen" class="standalone-page">
+    <div class="standalone-top">
+      <strong id="setupAccountTitle">إكمال بيانات الحساب</strong>
+      <button id="closeSetupScreenBtn" type="button">رجوع</button>
+    </div>
+    <div class="standalone-container">
+      <div class="setup-card">
+        <div id="setupAccountHint" class="muted-note" style="text-align: center;"></div>
+        <input id="setupPasswordInput" type="password" placeholder="إضافة كلمة المرور" />
+        <input id="setupUsernameInput" type="text" placeholder="إضافة اسم المستخدم" />
+        <button id="setupConfirmBtn" class="auth-submit-btn" type="button">موافق</button>
+        <div id="setupScreenMsg" class="muted-note" style="text-align: center;"></div>
+      </div>
     </div>
   </div>
 
@@ -1315,9 +1399,10 @@
       let activeLang = 'python';
       let sessionAuth = JSON.parse(localStorage.getItem('darko_studio_auth_session_v1') || 'null');
       let registeredAccounts = JSON.parse(localStorage.getItem('darko_studio_registered_accounts_v1') || '[]');
+      let googleDeviceAccounts = JSON.parse(localStorage.getItem('darko_studio_google_accounts_v1') || '[]');
       let profileData = JSON.parse(localStorage.getItem('darko_studio_profile_v1') || '{"name":"","username":"","photo":"","passwordSet":false}');
       let draftPhotoData = profileData.photo || '';
-      let activeProviderMode = 'google';
+      let pendingNewAccount = null;
       let accountPanelOpen = false;
       let expandedProjectMenuId = null;
 
@@ -1345,16 +1430,30 @@
         return Boolean(sessionAuth && (sessionAuth.email || sessionAuth.phone || sessionAuth.provider));
       }
 
+      function closeAllStandaloneScreens() {
+        $('googlePickerScreen').classList.remove('open');
+        $('appleSignInScreen').classList.remove('open');
+        $('newAccountSetupScreen').classList.remove('open');
+      }
+
       function syncLockState() {
         const loggedIn = isAuthenticated();
         $('appShell').classList.toggle('locked', !loggedIn);
         $('authModal').classList.toggle('open', !loggedIn);
-        if (!loggedIn) {
+        if (loggedIn) {
+          closeAllStandaloneScreens();
+        } else {
           $('projectsSidebar').classList.remove('open');
           $('sidebarBackdrop').classList.remove('open');
           accountPanelOpen = false;
           $('accountSettingsPanel').classList.remove('open');
         }
+      }
+
+      function findRegisteredAccount(identifier) {
+        const target = (identifier || '').toLowerCase().trim();
+        if (!target) return null;
+        return registeredAccounts.find((a) => (a.email || '').toLowerCase().trim() === target || (a.phone || '').toLowerCase().trim() === target) || null;
       }
 
       function saveRegisteredAccount(entry) {
@@ -1374,12 +1473,24 @@
           registeredAccounts.unshift(record);
         }
         localStorage.setItem('darko_studio_registered_accounts_v1', JSON.stringify(registeredAccounts));
+
+        if (record.email && record.email.toLowerCase().endsWith('@gmail.com')) {
+          const gIdx = googleDeviceAccounts.findIndex((g) => g.toLowerCase() === record.email.toLowerCase());
+          if (gIdx === -1) {
+            googleDeviceAccounts.unshift(record.email);
+            localStorage.setItem('darko_studio_google_accounts_v1', JSON.stringify(googleDeviceAccounts));
+          }
+        }
       }
 
-      function findRegisteredAccount(identifier) {
-        const target = (identifier || '').toLowerCase().trim();
-        if (!target) return null;
-        return registeredAccounts.find((a) => (a.email || '').toLowerCase().trim() === target || (a.phone || '').toLowerCase().trim() === target) || null;
+      function openNewAccountSetup(payload) {
+        pendingNewAccount = payload;
+        $('setupPasswordInput').value = payload.password || '';
+        $('setupUsernameInput').value = payload.username || '';
+        $('setupScreenMsg').textContent = '';
+        $('setupAccountHint').textContent = payload.email || payload.phone || '';
+        closeAllStandaloneScreens();
+        $('newAccountSetupScreen').classList.add('open');
       }
 
       function completeSignIn(authPayload) {
@@ -1395,9 +1506,7 @@
           profileData.username = authPayload.username;
           localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
         }
-        $('providerFlowPanel').classList.remove('open');
-        $('providerNewAccountFields').style.display = 'none';
-        $('emailNewAccountFields').style.display = 'none';
+        pendingNewAccount = null;
         $('authStatusMsg').textContent = '';
         syncLockState();
         renderAccountUI();
@@ -1408,62 +1517,46 @@
         localStorage.removeItem('darko_studio_auth_session_v1');
         $('emailInput').value = '';
         $('passwordInput').value = '';
-        $('emailUsernameInput').value = '';
-        $('emailConfirmPasswordInput').value = '';
-        $('providerIdentifierInput').value = '';
-        $('providerPasswordInput').value = '';
-        $('providerUsernameInput').value = '';
-        $('providerNewAccountFields').style.display = 'none';
-        $('emailNewAccountFields').style.display = 'none';
         $('authStatusMsg').textContent = '';
         syncLockState();
       }
 
-      function openProviderFlow(mode) {
-        activeProviderMode = mode;
-        $('providerFlowPanel').classList.add('open');
-        $('providerNewAccountFields').style.display = 'none';
-        $('providerIdentifierInput').value = '';
-        $('providerPasswordInput').value = '';
-        $('providerUsernameInput').value = '';
-        $('authStatusMsg').textContent = '';
+      function openGooglePickerPage() {
+        $('googleCustomEmailInput').value = '';
+        $('googleScreenMsg').textContent = '';
+        const listBox = $('googleAccountsList');
+        listBox.innerHTML = '';
 
-        if (mode === 'google') {
-          $('providerFlowTitle').textContent = 'اختيار حساب Google';
-          $('providerIdentifierInput').placeholder = 'أدخل بريد Google الإلكتروني';
-        } else if (mode === 'apple') {
-          $('providerFlowTitle').textContent = 'تسجيل الدخول بحساب Apple';
-          $('providerIdentifierInput').placeholder = 'البريد الإلكتروني أو رقم الهاتف لحساب Apple';
-        } else {
-          $('providerFlowTitle').textContent = 'تسجيل الدخول برقم الهاتف';
-          $('providerIdentifierInput').placeholder = 'أدخل رقم الهاتف';
-        }
-
-        const knownBox = $('knownAccountsBox');
-        knownBox.innerHTML = '';
-        const matching = registeredAccounts.filter((acc) => {
-          if (mode === 'google') return acc.provider === 'google' || (acc.email && acc.email.endsWith('@gmail.com'));
-          if (mode === 'apple') return acc.provider === 'apple';
-          return acc.provider === 'phone' || Boolean(acc.phone);
-        });
-
-        matching.forEach((acc) => {
+        googleDeviceAccounts.forEach((mail) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'account-pick-btn';
-          const mainTxt = acc.email || acc.phone;
-          const subTxt = acc.username ? acc.username : 'مسجل مسبقاً';
-          btn.innerHTML = '<strong>' + esc(mainTxt) + '</strong><span class="muted-note">' + esc(subTxt) + '</span>';
+          btn.className = 'google-account-row';
+          const initial = (mail.trim()[0] || 'G').toUpperCase();
+          btn.innerHTML = '<span class="google-badge">' + esc(initial) + '</span><span>' + esc(mail) + '</span>';
           btn.onclick = () => {
-            completeSignIn({
-              provider: mode,
-              email: acc.email || '',
-              phone: acc.phone || '',
-              username: acc.username || ''
-            });
+            const existing = findRegisteredAccount(mail);
+            if (existing) {
+              completeSignIn({
+                provider: 'google',
+                email: existing.email || mail,
+                username: existing.username || ''
+              });
+            } else {
+              openNewAccountSetup({ provider: 'google', email: mail });
+            }
           };
-          knownBox.appendChild(btn);
+          listBox.appendChild(btn);
         });
+
+        closeAllStandaloneScreens();
+        $('googlePickerScreen').classList.add('open');
+      }
+
+      function openAppleSignInPage() {
+        $('appleAccountInput').value = '';
+        $('appleScreenMsg').textContent = '';
+        closeAllStandaloneScreens();
+        $('appleSignInScreen').classList.add('open');
       }
 
       function getContactIdentifier() {
@@ -2149,49 +2242,106 @@
         $('webSandboxFrame').srcdoc = '';
       });
 
-      $('googleAuthBtn').addEventListener('click', () => openProviderFlow('google'));
-      $('appleAuthBtn').addEventListener('click', () => openProviderFlow('apple'));
-      $('phoneAuthBtn').addEventListener('click', () => openProviderFlow('phone'));
+      // فتح صفحة اختيار حساب Google المستقلة
+      $('googleAuthBtn').addEventListener('click', () => {
+        if (window.DarKoFirebaseAuth && window.DarKoFirebaseAuth.signInGoogle) {
+          window.DarKoFirebaseAuth.signInGoogle().then((fbUser) => {
+            if (fbUser && fbUser.email) {
+              const existing = findRegisteredAccount(fbUser.email);
+              if (existing) {
+                completeSignIn({ provider: 'google', email: existing.email, username: existing.username || '' });
+              } else {
+                openNewAccountSetup({ provider: 'google', email: fbUser.email });
+              }
+            } else {
+              openGooglePickerPage();
+            }
+          }).catch(() => openGooglePickerPage());
+        } else {
+          openGooglePickerPage();
+        }
+      });
 
-      $('providerCheckBtn').addEventListener('click', () => {
-        const rawId = ($('providerIdentifierInput').value || '').trim();
-        if (!rawId) {
-          $('authStatusMsg').textContent = 'أدخل الحساب أولاً.';
+      $('closeGoogleScreenBtn').addEventListener('click', closeAllStandaloneScreens);
+
+      $('googleCustomContinueBtn').addEventListener('click', () => {
+        const mail = ($('googleCustomEmailInput').value || '').trim();
+        if (!mail) {
+          $('googleScreenMsg').textContent = 'اختر حساباً أو أدخل بريداً إلكترونياً.';
           return;
         }
-        const existing = findRegisteredAccount(rawId);
+        const existing = findRegisteredAccount(mail);
         if (existing) {
           completeSignIn({
-            provider: activeProviderMode,
-            email: existing.email || (rawId.includes('@') ? rawId : ''),
-            phone: existing.phone || (!rawId.includes('@') ? rawId : ''),
+            provider: 'google',
+            email: existing.email || mail,
             username: existing.username || ''
           });
-          return;
+        } else {
+          openNewAccountSetup({ provider: 'google', email: mail });
         }
-        $('providerNewAccountFields').style.display = 'flex';
-        $('authStatusMsg').textContent = 'حساب جديد: أدخل كلمة المرور واسم المستخدم.';
       });
 
-      $('providerCompleteNewBtn').addEventListener('click', () => {
-        const rawId = ($('providerIdentifierInput').value || '').trim();
-        const pass = ($('providerPasswordInput').value || '').trim();
-        const username = ($('providerUsernameInput').value || '').trim();
-        if (!rawId || !pass || !username) {
-          $('authStatusMsg').textContent = 'أدخل الحساب وكلمة المرور واسم المستخدم.';
-          return;
+      // فتح صفحة Apple المستقلة
+      $('appleAuthBtn').addEventListener('click', () => {
+        if (window.DarKoFirebaseAuth && window.DarKoFirebaseAuth.signInApple) {
+          window.DarKoFirebaseAuth.signInApple().then((fbUser) => {
+            if (fbUser && (fbUser.email || fbUser.phoneNumber)) {
+              const idVal = fbUser.email || fbUser.phoneNumber;
+              const existing = findRegisteredAccount(idVal);
+              if (existing) {
+                completeSignIn({ provider: 'apple', email: existing.email || '', phone: existing.phone || '', username: existing.username || '' });
+              } else {
+                openNewAccountSetup({ provider: 'apple', email: fbUser.email || '', phone: fbUser.phoneNumber || '' });
+              }
+            } else {
+              openAppleSignInPage();
+            }
+          }).catch(() => openAppleSignInPage());
+        } else {
+          openAppleSignInPage();
         }
-        const entry = {
-          provider: activeProviderMode,
-          email: rawId.includes('@') ? rawId : '',
-          phone: !rawId.includes('@') ? rawId : '',
-          username: username,
-          password: pass
-        };
-        saveRegisteredAccount(entry);
-        completeSignIn(entry);
       });
 
+      $('closeAppleScreenBtn').addEventListener('click', closeAllStandaloneScreens);
+
+      $('appleContinueBtn').addEventListener('click', () => {
+        const val = ($('appleAccountInput').value || '').trim();
+        if (!val) {
+          $('appleScreenMsg').textContent = 'أدخل البريد الإلكتروني أو رقم الهاتف.';
+          return;
+        }
+        const existing = findRegisteredAccount(val);
+        if (existing) {
+          completeSignIn({
+            provider: 'apple',
+            email: existing.email || (val.includes('@') ? val : ''),
+            phone: existing.phone || (!val.includes('@') ? val : ''),
+            username: existing.username || ''
+          });
+        } else {
+          openNewAccountSetup({
+            provider: 'apple',
+            email: val.includes('@') ? val : '',
+            phone: !val.includes('@') ? val : ''
+          });
+        }
+      });
+
+      // رقم الهاتف
+      $('phoneAuthBtn').addEventListener('click', () => {
+        const val = window.prompt('أدخل رقم الهاتف:');
+        if (!val || !val.trim()) return;
+        const phone = val.trim();
+        const existing = findRegisteredAccount(phone);
+        if (existing) {
+          completeSignIn({ provider: 'phone', phone: phone, username: existing.username || '' });
+        } else {
+          openNewAccountSetup({ provider: 'phone', phone: phone });
+        }
+      });
+
+      // البريد الإلكتروني وكلمة المرور من شاشة تسجيل الدخول الأساسية
       $('emailContinueBtn').addEventListener('click', () => {
         const email = ($('emailInput').value || '').trim();
         const pass = ($('passwordInput').value || '').trim();
@@ -2210,32 +2360,32 @@
             email: existing.email || email,
             username: existing.username || ''
           });
-          return;
+        } else {
+          openNewAccountSetup({
+            provider: 'email',
+            email: email,
+            password: pass
+          });
         }
+      });
 
-        const newPanelVisible = $('emailNewAccountFields').style.display === 'flex';
-        if (!newPanelVisible) {
-          $('emailNewAccountFields').style.display = 'flex';
-          $('authStatusMsg').textContent = 'حساب جديد: أدخل اسم المستخدم وتأكيد كلمة المرور.';
-          return;
-        }
+      // صفحة إكمال الحساب الجديدة (إضافة كلمة المرور + إضافة اسم المستخدم + موافق)
+      $('closeSetupScreenBtn').addEventListener('click', closeAllStandaloneScreens);
 
-        const username = ($('emailUsernameInput').value || '').trim();
-        const confirmPass = ($('emailConfirmPasswordInput').value || '').trim();
-        if (!username || !confirmPass) {
-          $('authStatusMsg').textContent = 'أدخل اسم المستخدم وتأكيد كلمة المرور.';
+      $('setupConfirmBtn').addEventListener('click', () => {
+        const pass = ($('setupPasswordInput').value || '').trim();
+        const username = ($('setupUsernameInput').value || '').trim();
+        if (!pass || !username) {
+          $('setupScreenMsg').textContent = 'يرجى إضافة كلمة المرور وإضافة اسم المستخدم.';
           return;
         }
-        if (pass !== confirmPass) {
-          $('authStatusMsg').textContent = 'كلمة المرور وتأكيدها غير متطابقين.';
-          return;
-        }
-
+        const base = pendingNewAccount || { provider: 'email', email: '' };
         const entry = {
-          provider: 'email',
-          email: email,
-          username: username,
-          password: pass
+          provider: base.provider || 'email',
+          email: base.email || '',
+          phone: base.phone || '',
+          password: pass,
+          username: username
         };
         saveRegisteredAccount(entry);
         completeSignIn(entry);
@@ -2255,6 +2405,109 @@
       }
       renderHighlight();
     })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      OAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      updateProfile,
+      updatePassword
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      setDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA1yPsKhuvFHYT-EBIuXb1U-NOsKwZJiPA",
+      authDomain: "darko-studio.firebaseapp.com",
+      projectId: "darko-studio",
+      storageBucket: "darko-studio.firebasestorage.app",
+      messagingSenderId: "604438477917",
+      appId: "1:604438477917:web:42cc577d3a3a1e29a361b4"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      async function triggerProvider(providerObj) {
+        try {
+          const res = await signInWithPopup(auth, providerObj);
+          return res.user || null;
+        } catch (err) {
+          if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+            await signInWithRedirect(auth, providerObj);
+          }
+          return null;
+        }
+      }
+
+      window.DarKoFirebaseAuth = {
+        signInGoogle: () => triggerProvider(new GoogleAuthProvider()),
+        signInApple: () => triggerProvider(new OAuthProvider("apple.com"))
+      };
+
+      window.DarKoCloud = {
+        async syncProject(proj) {
+          const u = auth.currentUser;
+          if (!u || !proj) return;
+          try {
+            await setDoc(doc(db, "users", u.uid, "projects", proj.id), {
+              title: proj.title,
+              lang: proj.lang,
+              code: proj.code,
+              pinned: Boolean(proj.pinned),
+              updatedAt: serverTimestamp()
+            });
+          } catch (_) {}
+        },
+        async syncActive() {
+          const u = auth.currentUser;
+          if (!u) return;
+          const id = localStorage.getItem("darko_studio_active_id_v1");
+          const list = JSON.parse(localStorage.getItem("darko_studio_projects_v1") || "[]");
+          const cur = list.find((p) => p.id === id);
+          if (cur) await this.syncProject(cur);
+        },
+        async deleteProject(id) {
+          const u = auth.currentUser;
+          if (!u || !id) return;
+          try {
+            await deleteDoc(doc(db, "users", u.uid, "projects", id));
+          } catch (_) {}
+        },
+        async saveProfile(profile, newPassword) {
+          const u = auth.currentUser;
+          if (!u || !profile) return;
+          try {
+            if (profile.name) await updateProfile(u, { displayName: profile.name });
+            if (newPassword) await updatePassword(u, newPassword);
+            await setDoc(
+              doc(db, "users", u.uid),
+              {
+                displayName: profile.name || u.displayName || "",
+                username: profile.username || "",
+                photoURL: profile.photo && profile.photo.length < 350000 ? profile.photo : (u.photoURL || ""),
+                updatedAt: serverTimestamp()
+              },
+              { merge: true }
+            );
+          } catch (_) {}
+        }
+      };
+    } catch (_) {}
   </script>
 </body>
 </html>
