@@ -18,7 +18,6 @@
       --accent-soft: rgba(59, 130, 246, 0.16);
       --run: #1f883d;
       --run-hover: #269f49;
-      --danger: #ef4444;
       --kw: #ff7b72;
       --builtin: #79c0ff;
       --str: #7ee787;
@@ -61,8 +60,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 6px;
-      gap: 4px;
+      padding: 0 8px;
+      gap: 6px;
       z-index: 60;
       flex-shrink: 0;
       width: 100%;
@@ -71,17 +70,14 @@
     .top-group {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       min-width: 0;
     }
 
     .brand-title {
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.85rem;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 72px;
     }
 
     button, input {
@@ -89,8 +85,8 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 5px 7px;
-      font-size: 0.75rem;
+      padding: 6px 8px;
+      font-size: 0.78rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -100,7 +96,7 @@
     }
 
     .icon-btn {
-      padding: 5px 7px;
+      padding: 6px 8px;
       font-size: 0.92rem;
       line-height: 1;
       flex-shrink: 0;
@@ -116,8 +112,8 @@
       border-color: var(--run-hover);
       color: #fff;
       font-weight: 700;
-      padding: 5px 8px;
-      font-size: 0.73rem;
+      padding: 6px 10px;
+      font-size: 0.78rem;
     }
 
     .btn-login {
@@ -125,8 +121,8 @@
       border-color: var(--accent);
       color: #fff;
       font-weight: 600;
-      padding: 5px 7px;
-      font-size: 0.72rem;
+      padding: 6px 9px;
+      font-size: 0.76rem;
     }
 
     .lang-switcher {
@@ -136,7 +132,7 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 1px 4px;
+      padding: 2px 5px;
       gap: 2px;
       flex-shrink: 0;
     }
@@ -155,15 +151,9 @@
     .lang-arrow-btn {
       background: transparent;
       border: 0;
-      padding: 1px 2px;
-      font-size: 0.72rem;
+      padding: 1px 3px;
+      font-size: 0.75rem;
       color: var(--muted);
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .lang-arrow-btn.open {
-      transform: rotate(180deg);
-      color: var(--text);
     }
 
     .lang-menu {
@@ -212,7 +202,7 @@
       position: absolute;
       top: calc(100% + 6px);
       inset-inline-end: 0;
-      min-width: 195px;
+      min-width: 200px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -266,8 +256,8 @@
       position: fixed;
       top: 0;
       bottom: 0;
-      width: 286px;
-      max-width: 86vw;
+      width: 290px;
+      max-width: 88vw;
       background: var(--panel);
       padding: 14px;
       display: none;
@@ -280,13 +270,11 @@
 
     html[dir="ltr"] .drawer-sidebar {
       left: 0;
-      right: auto;
       border-right: 1px solid var(--border);
     }
 
     html[dir="rtl"] .drawer-sidebar {
       right: 0;
-      left: auto;
       border-left: 1px solid var(--border);
     }
 
@@ -507,10 +495,6 @@
       color: var(--muted);
     }
 
-    .project-dots-btn:hover {
-      color: var(--text);
-    }
-
     .project-inline-menu {
       margin-top: 6px;
       background: var(--panel-2);
@@ -554,7 +538,7 @@
     .sub-toolbar {
       background: var(--panel);
       border-bottom: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -566,9 +550,9 @@
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      width: 130px;
-      padding: 4px 8px;
-      font-size: 0.8rem;
+      width: 140px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
       border-radius: 6px;
     }
 
@@ -584,7 +568,7 @@
     }
 
     .gutter-col {
-      width: 56px;
+      width: 54px;
       flex-shrink: 0;
       background: var(--bg);
       border-right: 1px solid #263042;
@@ -633,7 +617,7 @@
       position: absolute;
       inset: 0;
       margin: 0;
-      padding: 12px 12px 36px 12px;
+      padding: 12px;
       white-space: pre;
       overflow: auto;
       border: 0;
@@ -664,7 +648,6 @@
       caret-color: #ffffff;
       resize: none;
       z-index: 2;
-      overscroll-behavior: contain;
     }
 
     .symbol-bar {
@@ -701,10 +684,6 @@
       border-right: 0;
     }
 
-    .sym-btn:active {
-      background: var(--accent-soft);
-    }
-
     .kw { color: var(--kw); }
     .builtin { color: var(--builtin); }
     .str { color: var(--str); }
@@ -717,22 +696,17 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 40px;
+      height: 240px;
       background: var(--panel);
       border-top: 1px solid var(--border);
       display: none;
       flex-direction: column;
       z-index: 30;
       box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
-      transition: height 0.16s ease;
     }
 
     .bottom-sheet.visible {
       display: flex;
-    }
-
-    .bottom-sheet.dragging {
-      transition: none;
     }
 
     .drag-handle-zone {
@@ -742,24 +716,10 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 12px;
-      cursor: ns-resize;
-      touch-action: none;
-      user-select: none;
       flex-shrink: 0;
     }
 
-    .white-grip-bar {
-      width: 46px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
-      margin: 0 auto;
-    }
-
     .sheet-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       font-size: 0.82rem;
       font-weight: 700;
     }
@@ -768,11 +728,6 @@
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .sheet-actions button {
-      padding: 3px 8px;
-      font-size: 0.75rem;
     }
 
     .console-output {
@@ -905,7 +860,7 @@
 
       <div class="top-group">
         <button id="runBtn" class="btn-run" type="button">▶ RUN</button>
-        <button id="copyAllBtn" class="icon-btn" type="button" title="نسخ الكود بالكامل">
+        <button id="copyAllBtn" class="icon-btn" type="button" title="نسخ الكود">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="11" height="11" rx="2.5"></rect>
             <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"></path>
@@ -924,9 +879,8 @@
           <button id="quickMenuBtn" class="icon-btn" type="button" title="خيارات سريعة">=</button>
           <div id="quickOptionsMenu" class="quick-options-menu">
             <button id="optNewProject" class="quick-option-item" type="button">+ مشروع جديد</button>
-            <button id="optLoadGameDemo" class="quick-option-item" type="button">قالب لعبة Canvas</button>
-            <button id="optLoad3DDemo" class="quick-option-item" type="button">قالب عالم 3D (Three.js)</button>
             <button id="optCopyCode" class="quick-option-item" type="button">نسخ كل الكود</button>
+            <button id="optDownloadCode" class="quick-option-item" type="button">تنزيل الكود كملف</button>
             <button id="optClearCode" class="quick-option-item" type="button">تفريغ المحرر</button>
             <button id="optOpenProjects" class="quick-option-item" type="button">المشاريع الأخيرة</button>
           </div>
@@ -975,17 +929,12 @@
         <div>
           <button id="sidebarLangToggleBtn" class="lang-selector-trigger" type="button">
             <span class="lang-selector-left">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
               <span id="sidebarLangLabel">اللغة</span>
             </span>
             <span id="sidebarLangArrow">▾</span>
           </button>
 
-          <div id="sidebarLangTable" class="sidebar-lang-table" role="table" aria-label="Languages">
+          <div id="sidebarLangTable" class="sidebar-lang-table">
             <button class="sidebar-lang-row active" data-ui-lang="ar" type="button">
               <span>العربية</span>
               <span>✓</span>
@@ -1040,7 +989,6 @@
               autocomplete="off"
               autocapitalize="off"
               autocorrect="off"
-              data-gramm="false"
             ></textarea>
           </div>
         </div>
@@ -1057,15 +1005,10 @@
         </div>
 
         <section id="outputSheet" class="bottom-sheet">
-          <div id="sheetDragHandle" class="drag-handle-zone">
-            <div class="sheet-title-row">
-              <span id="outputSheetTitle">المخرجات</span>
-            </div>
-            <div class="white-grip-bar"></div>
+          <div class="drag-handle-zone">
+            <span id="outputSheetTitle" class="sheet-title-row">المخرجات</span>
             <div class="sheet-actions">
-              <button id="sheetMinBtn" type="button" title="تصغير للشريط">▁</button>
-              <button id="sheetMaxBtn" type="button" title="توسيع كامل">⤢</button>
-              <button id="sheetCloseBtn" type="button" title="إخفاء">✕</button>
+              <button id="sheetCloseBtn" type="button">✕</button>
             </div>
           </div>
           <div id="consoleOutput" class="console-output"></div>
@@ -1075,27 +1018,15 @@
     </div>
   </div>
 
-  <!-- نافذة تسجيل الدخول -->
   <div id="authModal" class="modal-overlay">
     <div class="auth-box">
       <button id="closeAuthBtn" class="close-modal-btn" type="button" aria-label="إغلاق">✕</button>
-      <h2 id="authTitle" style="margin: 0; font-size: 1.25rem; text-align: center;">سجّل الدخول أو أنشئ حساباً</h2>
-      <p id="authSubtitle" class="muted-note" style="margin: 0; text-align: center;">
-        أنشئ حسابك وابدأ البرمجة واحفظ مشاريعك بأمان.
-      </p>
-
-      <button id="googleAuthBtn" class="auth-provider-btn" type="button">
-        المتابعة باستخدام حساب Google
-      </button>
-      <button id="appleAuthBtn" class="auth-provider-btn" type="button">
-        المتابعة باستخدام حساب Apple
-      </button>
-      <button id="phoneAuthBtn" class="auth-provider-btn" type="button">
-        المتابعة باستخدام رقم الهاتف
-      </button>
-
+      <h2 id="authTitle" style="margin: 0; font-size: 1.2rem; text-align: center;">سجّل الدخول أو أنشئ حساباً</h2>
+      <p id="authSubtitle" class="muted-note" style="margin: 0; text-align: center;">أنشئ حسابك وابدأ البرمجة واحفظ مشاريعك بأمان.</p>
+      <button id="googleAuthBtn" class="auth-provider-btn" type="button">المتابعة باستخدام حساب Google</button>
+      <button id="appleAuthBtn" class="auth-provider-btn" type="button">المتابعة باستخدام حساب Apple</button>
+      <button id="phoneAuthBtn" class="auth-provider-btn" type="button">المتابعة باستخدام رقم الهاتف</button>
       <div id="authDividerText" class="auth-divider">أو باستخدام البريد الإلكتروني</div>
-
       <input id="emailInput" type="email" placeholder="عنوان البريد الإلكتروني" />
       <input id="passwordInput" type="password" placeholder="كلمة المرور" />
       <button id="emailContinueBtn" class="auth-submit-btn" type="button">متابعة</button>
@@ -1104,19 +1035,936 @@
   </div>
 
   <script>
-    window.addEventListener("error", function (event) {
-      const msg = document.getElementById("authStatusMsg");
-      if (msg && !msg.textContent) {
-        msg.textContent = "خطأ في الصفحة: " + (event.message || "تعذر تشغيل السكربت");
+    (function () {
+      const $ = (id) => document.getElementById(id);
+
+      const LANG_ICONS = {
+        python: '🐍',
+        web: '🌐',
+        java: '☕',
+        cpp: '⚙️'
+      };
+
+      const UI_TRANSLATIONS = {
+        ar: {
+          dir: 'rtl',
+          langAttr: 'ar',
+          account: 'الحساب',
+          guest: 'زائر (DarKo)',
+          autoSave: 'الحفظ التلقائي مفعل',
+          cloudConnected: 'متصل بالسحابة',
+          language: 'اللغة',
+          newProject: '+ مشروع جديد',
+          pinnedProjects: 'المشاريع المثبتة',
+          recentProjects: 'المشاريع الأخيرة',
+          noPinned: 'لا توجد مشاريع مثبتة.',
+          noRecent: 'لا توجد مشاريع بعد.',
+          defaultProjectPrefix: 'مشروع',
+          ready: 'جاهز',
+          savedAuto: 'تم الحفظ تلقائياً',
+          pin: 'تثبيت',
+          unpin: 'إلغاء التثبيت',
+          rename: 'إعادة التسمية',
+          delete: 'حذف',
+          renamePrompt: 'أدخل الاسم الجديد للمشروع:',
+          loginBtn: 'تسجيل الدخول',
+          logoutBtn: 'خروج',
+          authTitle: 'سجّل الدخول أو أنشئ حساباً',
+          authSubtitle: 'أنشئ حسابك وابدأ البرمجة واحفظ مشاريعك بأمان.',
+          googleBtn: 'المتابعة باستخدام حساب Google',
+          appleBtn: 'المتابعة باستخدام حساب Apple',
+          phoneBtn: 'المتابعة باستخدام رقم الهاتف',
+          orEmail: 'أو باستخدام البريد الإلكتروني',
+          emailPlaceholder: 'عنوان البريد الإلكتروني',
+          passwordPlaceholder: 'كلمة المرور',
+          continueBtn: 'متابعة',
+          optNewProject: '+ مشروع جديد',
+          optCopyCode: 'نسخ كل الكود',
+          optDownloadCode: 'تنزيل الكود كملف',
+          optClearCode: 'تفريغ المحرر',
+          optOpenProjects: 'المشاريع الأخيرة',
+          outputTitle: 'المخرجات',
+          linesSuffix: 'سطر',
+          nameLabel: 'الاسم',
+          namePlaceholder: 'اكتب اسمك...',
+          photoLabel: 'صورة البروفايل (من الهاتف)',
+          saveProfileBtn: 'حفظ البيانات',
+          removePhotoBtn: 'إزالة الصورة',
+          profileSaved: 'تم حفظ بيانات الحساب'
+        },
+        en: {
+          dir: 'ltr',
+          langAttr: 'en',
+          account: 'Account',
+          guest: 'Guest (DarKo)',
+          autoSave: 'Auto-save enabled',
+          cloudConnected: 'Connected to cloud',
+          language: 'Language',
+          newProject: '+ New Project',
+          pinnedProjects: 'Pinned Projects',
+          recentProjects: 'Recent Projects',
+          noPinned: 'No pinned projects.',
+          noRecent: 'No recent projects yet.',
+          defaultProjectPrefix: 'Project',
+          ready: 'Ready',
+          savedAuto: 'Auto-saved',
+          pin: 'Pin',
+          unpin: 'Unpin',
+          rename: 'Rename',
+          delete: 'Delete',
+          renamePrompt: 'Enter new project name:',
+          loginBtn: 'Sign In',
+          logoutBtn: 'Sign Out',
+          authTitle: 'Sign in or create an account',
+          authSubtitle: 'Create your account to code and save your projects securely.',
+          googleBtn: 'Continue with Google',
+          appleBtn: 'Continue with Apple',
+          phoneBtn: 'Continue with Phone Number',
+          orEmail: 'Or continue with Email',
+          emailPlaceholder: 'Email address',
+          passwordPlaceholder: 'Password',
+          continueBtn: 'Continue',
+          optNewProject: '+ New Project',
+          optCopyCode: 'Copy All Code',
+          optDownloadCode: 'Download Code File',
+          optClearCode: 'Clear Editor',
+          optOpenProjects: 'Recent Projects',
+          outputTitle: 'Output',
+          linesSuffix: 'lines',
+          nameLabel: 'Name',
+          namePlaceholder: 'Enter your name...',
+          photoLabel: 'Profile Photo (from phone)',
+          saveProfileBtn: 'Save Profile',
+          removePhotoBtn: 'Remove Photo',
+          profileSaved: 'Profile saved'
+        },
+        es: {
+          dir: 'ltr',
+          langAttr: 'es',
+          account: 'Cuenta',
+          guest: 'Invitado (DarKo)',
+          autoSave: 'Autoguardado activado',
+          cloudConnected: 'Conectado a la nube',
+          language: 'Idioma',
+          newProject: '+ Nuevo proyecto',
+          pinnedProjects: 'Proyectos fijados',
+          recentProjects: 'Proyectos recientes',
+          noPinned: 'No hay proyectos fijados.',
+          noRecent: 'Aún no hay proyectos recientes.',
+          defaultProjectPrefix: 'Proyecto',
+          ready: 'Listo',
+          savedAuto: 'Guardado automáticamente',
+          pin: 'Fijar',
+          unpin: 'Desfijar',
+          rename: 'Renombrar',
+          delete: 'Eliminar',
+          renamePrompt: 'Introduce el nuevo nombre del proyecto:',
+          loginBtn: 'Iniciar sesión',
+          logoutBtn: 'Cerrar sesión',
+          authTitle: 'Inicia sesión o crea una cuenta',
+          authSubtitle: 'Crea tu cuenta para programar y guardar tus proyectos con seguridad.',
+          googleBtn: 'Continuar con Google',
+          appleBtn: 'Continuar con Apple',
+          phoneBtn: 'Continuar con número de teléfono',
+          orEmail: 'O continuar con correo electrónico',
+          emailPlaceholder: 'Correo electrónico',
+          passwordPlaceholder: 'Contraseña',
+          continueBtn: 'Continuar',
+          optNewProject: '+ Nuevo proyecto',
+          optCopyCode: 'Copiar todo el código',
+          optDownloadCode: 'Descargar archivo de código',
+          optClearCode: 'Limpiar editor',
+          optOpenProjects: 'Proyectos recientes',
+          outputTitle: 'Salida',
+          linesSuffix: 'líneas',
+          nameLabel: 'Nombre',
+          namePlaceholder: 'Escribe tu nombre...',
+          photoLabel: 'Foto de perfil (desde el teléfono)',
+          saveProfileBtn: 'Guardar datos',
+          removePhotoBtn: 'Quitar foto',
+          profileSaved: 'Perfil guardado'
+        },
+        ja: {
+          dir: 'ltr',
+          langAttr: 'ja',
+          account: 'アカウント',
+          guest: 'ゲスト (DarKo)',
+          autoSave: '自動保存が有効です',
+          cloudConnected: 'クラウドに接続済み',
+          language: '言語',
+          newProject: '+ 新規プロジェクト',
+          pinnedProjects: 'ピン留めされたプロジェクト',
+          recentProjects: '最近のプロジェクト',
+          noPinned: 'ピン留めされたプロジェクトはありません。',
+          noRecent: '最近のプロジェクトはまだありません。',
+          defaultProjectPrefix: 'プロジェクト',
+          ready: '準備完了',
+          savedAuto: '自動保存されました',
+          pin: 'ピン留め',
+          unpin: 'ピン留め解除',
+          rename: '名前を変更',
+          delete: '削除',
+          renamePrompt: '新しいプロジェクト名を入力してください:',
+          loginBtn: 'ログイン',
+          logoutBtn: 'ログアウト',
+          authTitle: 'ログインまたはアカウント作成',
+          authSubtitle: 'アカウントを作成してプログラミングし、プロジェクトを安全に保存しましょう。',
+          googleBtn: 'Googleアカウントで続行',
+          appleBtn: 'Appleで続行',
+          phoneBtn: '電話番号で続行',
+          orEmail: 'またはメールアドレスで続行',
+          emailPlaceholder: 'メールアドレス',
+          passwordPlaceholder: 'パスワード',
+          continueBtn: '続行',
+          optNewProject: '+ 新規プロジェクト',
+          optCopyCode: 'すべてのコードをコピー',
+          optDownloadCode: 'コードファイルをダウンロード',
+          optClearCode: 'エディタをクリア',
+          optOpenProjects: '最近のプロジェクト',
+          outputTitle: '出力',
+          linesSuffix: '行',
+          nameLabel: '名前',
+          namePlaceholder: '名前を入力...',
+          photoLabel: 'プロフィール写真（端末から選択）',
+          saveProfileBtn: '保存する',
+          removePhotoBtn: '写真を削除',
+          profileSaved: '保存しました'
+        }
+      };
+
+      const keywordsByLang = {
+        python: new Set(['False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try', 'while', 'with', 'yield']),
+        web: new Set(['const', 'let', 'var', 'function', 'return', 'if', 'else', 'for', 'while', 'switch', 'case', 'break', 'continue', 'class', 'extends', 'import', 'export', 'default', 'async', 'await', 'new', 'try', 'catch', 'throw']),
+        java: new Set(['abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char', 'class', 'const', 'continue', 'default', 'do', 'double', 'else', 'enum', 'extends', 'final', 'finally', 'float', 'for', 'goto', 'if', 'implements', 'import', 'instanceof', 'int', 'interface', 'long', 'native', 'new', 'package', 'private', 'protected', 'public', 'return', 'short', 'static', 'strictfp', 'super', 'switch', 'synchronized', 'this', 'throw', 'throws', 'transient', 'try', 'void', 'volatile', 'while', 'true', 'false', 'null']),
+        cpp: new Set(['auto', 'bool', 'break', 'case', 'catch', 'char', 'class', 'const', 'continue', 'default', 'delete', 'do', 'double', 'else', 'enum', 'explicit', 'export', 'extern', 'false', 'float', 'for', 'friend', 'goto', 'if', 'inline', 'int', 'long', 'mutable', 'namespace', 'new', 'nullptr', 'operator', 'private', 'protected', 'public', 'return', 'short', 'signed', 'sizeof', 'static', 'struct', 'switch', 'template', 'this', 'throw', 'true', 'typedef', 'typename', 'union', 'unsigned', 'using', 'virtual', 'void', 'volatile', 'while'])
+      };
+
+      const builtinsByLang = {
+        python: new Set(['print', 'input', 'len', 'range', 'int', 'str', 'float', 'list', 'dict', 'set', 'tuple', 'sum', 'min', 'max', 'abs', 'open', 'enumerate', 'zip', 'map', 'filter', 'sorted', 'type', 'super', 'self']),
+        web: new Set(['document', 'window', 'console', 'requestAnimationFrame', 'Math', 'Array']),
+        java: new Set(['System', 'String', 'Integer', 'Boolean', 'Double', 'Float', 'Math', 'Object', 'Scanner']),
+        cpp: new Set(['cout', 'cin', 'cerr', 'endl', 'string', 'vector', 'std'])
+      };
+
+      let activeUiLang = localStorage.getItem('darko_studio_ui_lang_v1') || 'ar';
+      let activeLang = 'python';
+      let currentFirebaseUser = null;
+      let profileData = JSON.parse(localStorage.getItem('darko_studio_profile_v1') || '{"name":"","photo":""}');
+      let draftPhotoData = profileData.photo || '';
+      let accountPanelOpen = false;
+      let expandedProjectMenuId = null;
+
+      let projects = JSON.parse(localStorage.getItem('darko_studio_projects_v1') || '[]').map((p) => ({
+        ...p,
+        pinned: Boolean(p.pinned)
+      }));
+      let activeProjectId = localStorage.getItem('darko_studio_active_id_v1') || null;
+      let lastValue = '';
+
+      function t(key) {
+        const pack = UI_TRANSLATIONS[activeUiLang] || UI_TRANSLATIONS.ar;
+        return pack[key] !== undefined ? pack[key] : UI_TRANSLATIONS.ar[key];
       }
-    });
-    window.addEventListener("unhandledrejection", function (event) {
-      const msg = document.getElementById("authStatusMsg");
-      if (msg) {
-        const reason = event.reason && event.reason.message ? event.reason.message : String(event.reason || "خطأ غير متوقع");
-        msg.textContent = reason;
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
-    });
+
+      function getActiveDisplayName() {
+        if (profileData.name && profileData.name.trim()) return profileData.name.trim();
+        if (currentFirebaseUser) return currentFirebaseUser.displayName || currentFirebaseUser.email || 'User';
+        return t('guest');
+      }
+
+      function renderAccountUI() {
+        const name = getActiveDisplayName();
+        $('userDisplayLabel').textContent = name;
+        $('userStatusLabel').textContent = currentFirebaseUser ? (currentFirebaseUser.email || t('cloudConnected')) : t('autoSave');
+
+        const photoSrc = draftPhotoData || profileData.photo || (currentFirebaseUser && currentFirebaseUser.photoURL) || '';
+        const avatar = $('accountAvatarCircle');
+        if (photoSrc) {
+          avatar.innerHTML = '<img src="' + photoSrc + '" alt="Avatar" />';
+        } else {
+          avatar.textContent = (name.trim()[0] || 'D').toUpperCase();
+        }
+
+        if (document.activeElement !== $('profileNameInput')) {
+          $('profileNameInput').value = profileData.name || (currentFirebaseUser && currentFirebaseUser.displayName) || '';
+        }
+
+        $('sidebarLogoutBtn').textContent = t('logoutBtn');
+        $('sidebarLogoutBtn').style.display = currentFirebaseUser ? 'block' : 'none';
+        $('authOpenBtn').textContent = currentFirebaseUser ? (currentFirebaseUser.email ? currentFirebaseUser.email.split('@')[0] : t('logoutBtn')) : t('loginBtn');
+      }
+
+      function setAccountPanelOpen(open) {
+        accountPanelOpen = Boolean(open);
+        $('accountSettingsPanel').classList.toggle('open', accountPanelOpen);
+        $('accountCardToggle').setAttribute('aria-expanded', String(accountPanelOpen));
+        $('accountCardArrow').textContent = accountPanelOpen ? '▴' : '▾';
+        if (accountPanelOpen) {
+          draftPhotoData = profileData.photo || (currentFirebaseUser && currentFirebaseUser.photoURL) || '';
+          renderAccountUI();
+        }
+      }
+
+      function setSidebarOpen(open) {
+        if (open) {
+          $('codeEditor').blur();
+        } else {
+          expandedProjectMenuId = null;
+        }
+        $('projectsSidebar').classList.toggle('open', open);
+        $('sidebarBackdrop').classList.toggle('open', open);
+        renderProjectsSidebar();
+        renderAccountUI();
+      }
+
+      function saveProjectsLocal() {
+        try {
+          localStorage.setItem('darko_studio_projects_v1', JSON.stringify(projects));
+          if (activeProjectId) {
+            localStorage.setItem('darko_studio_active_id_v1', activeProjectId);
+          }
+        } catch (_) {}
+      }
+
+      function updateLineCountBadge() {
+        const linesCount = $('codeEditor').value.split('\n').length;
+        $('lineCountBadge').textContent = linesCount + ' ' + t('linesSuffix');
+      }
+
+      function renderLineNumbers(count) {
+        let html = '';
+        for (let n = 1; n <= count; n++) {
+          html += '<span class="gutter-line">' + n + '</span>';
+        }
+        $('lineNumbers').innerHTML = html;
+      }
+
+      function highlightLine(line) {
+        if (line.length > 2000) return esc(line);
+        let out = '';
+        let i = 0;
+        const kwSet = keywordsByLang[activeLang] || keywordsByLang.python;
+        const biSet = builtinsByLang[activeLang] || new Set();
+
+        while (i < line.length) {
+          const rest = line.slice(i);
+          let m;
+
+          if (activeLang === 'python' && rest.startsWith('#')) {
+            out += '<span class="comment">' + esc(rest) + '</span>';
+            break;
+          }
+          if (activeLang !== 'python' && (rest.startsWith('//') || rest.startsWith('/*'))) {
+            out += '<span class="comment">' + esc(rest) + '</span>';
+            break;
+          }
+          if ((m = rest.match(/^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)/))) {
+            out += '<span class="str">' + esc(m[0]) + '</span>';
+            i += m[0].length;
+            continue;
+          }
+          if ((m = rest.match(/^(?:0[xX][\da-fA-F]+|\d+(?:\.\d+)?)/))) {
+            out += '<span class="num">' + m[0] + '</span>';
+            i += m[0].length;
+            continue;
+          }
+          if ((m = rest.match(/^[A-Za-z_$][\w$]*/))) {
+            const word = m[0];
+            if (kwSet.has(word)) {
+              out += '<span class="kw">' + esc(word) + '</span>';
+            } else if (biSet.has(word)) {
+              out += '<span class="builtin">' + esc(word) + '</span>';
+            } else {
+              out += esc(word);
+            }
+            i += word.length;
+            continue;
+          }
+          if ((m = rest.match(/^(?:===|!==|==|!=|<=|>=|=>|->|\+\+|--|&&|\|\||\+=|-=|\*=|\/=|[+\-*\/%=<>!&|^~:.,;()[\]{}?#])/))) {
+            out += '<span class="op">' + esc(m[0]) + '</span>';
+            i += m[0].length;
+            continue;
+          }
+          out += esc(line[i]);
+          i += 1;
+        }
+        return out || ' ';
+      }
+
+      function syncEditorScroll() {
+        $('codeHighlight').scrollTop = $('codeEditor').scrollTop;
+        $('codeHighlight').scrollLeft = $('codeEditor').scrollLeft;
+        $('lineNumbers').scrollTop = $('codeEditor').scrollTop;
+      }
+
+      function renderHighlight() {
+        updateLineCountBadge();
+        const lines = $('codeEditor').value.split('\n');
+        renderLineNumbers(lines.length);
+        $('codeHighlight').innerHTML = lines.map((l) => '<span class="line" dir="ltr">' + highlightLine(l) + '</span>').join('\n');
+        syncEditorScroll();
+      }
+
+      function ensureProjectOnFirstType() {
+        const text = $('codeEditor').value;
+        if (!text.trim()) return;
+        if (!activeProjectId) {
+          const id = 'proj_' + Date.now();
+          const title = $('currentProjectTitle').value.trim() || (t('defaultProjectPrefix') + ' 1');
+          projects.unshift({ id: id, title: title, lang: activeLang, code: text, pinned: false });
+          activeProjectId = id;
+          $('currentProjectTitle').value = title;
+        } else {
+          const idx = projects.findIndex((p) => p.id === activeProjectId);
+          if (idx !== -1) {
+            projects[idx].code = text;
+            projects[idx].lang = activeLang;
+            projects[idx].title = $('currentProjectTitle').value.trim() || projects[idx].title;
+          }
+        }
+        saveProjectsLocal();
+        renderProjectsSidebar();
+        $('saveStateText').textContent = t('savedAuto');
+        if (window.DarKoCloud && window.DarKoCloud.syncActive) {
+          window.DarKoCloud.syncActive();
+        }
+      }
+
+      function createNewProject() {
+        const id = 'proj_' + Date.now();
+        const title = t('defaultProjectPrefix') + ' ' + (projects.length + 1);
+        projects.unshift({ id: id, title: title, lang: activeLang, code: '', pinned: false });
+        activeProjectId = id;
+        expandedProjectMenuId = null;
+        $('currentProjectTitle').value = title;
+        $('codeEditor').value = '';
+        lastValue = '';
+        renderHighlight();
+        saveProjectsLocal();
+        renderProjectsSidebar();
+        $('saveStateText').textContent = title + ' — ' + t('ready');
+      }
+
+      function openProjectById(id) {
+        const found = projects.find((p) => p.id === id);
+        if (!found) return;
+        activeProjectId = found.id;
+        expandedProjectMenuId = null;
+        setLanguage(found.lang || 'python');
+        $('currentProjectTitle').value = found.title;
+        $('codeEditor').value = found.code || '';
+        lastValue = $('codeEditor').value;
+        renderHighlight();
+        saveProjectsLocal();
+        renderProjectsSidebar();
+        setSidebarOpen(false);
+      }
+
+      function deleteProjectById(id) {
+        projects = projects.filter((p) => p.id !== id);
+        if (expandedProjectMenuId === id) expandedProjectMenuId = null;
+        if (activeProjectId === id) {
+          activeProjectId = projects[0] ? projects[0].id : null;
+          if (activeProjectId) {
+            openProjectById(activeProjectId);
+          } else {
+            $('currentProjectTitle').value = t('defaultProjectPrefix') + ' 1';
+            $('codeEditor').value = '';
+            lastValue = '';
+            renderHighlight();
+          }
+        }
+        saveProjectsLocal();
+        renderProjectsSidebar();
+        if (window.DarKoCloud && window.DarKoCloud.deleteProject) {
+          window.DarKoCloud.deleteProject(id);
+        }
+      }
+
+      function buildProjectItem(p) {
+        const wrapper = document.createElement('div');
+        wrapper.style.display = 'flex';
+        wrapper.style.flexDirection = 'column';
+
+        const row = document.createElement('div');
+        row.className = 'project-card' + (p.id === activeProjectId ? ' active' : '');
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'project-card-name';
+        nameEl.textContent = p.title;
+        nameEl.onclick = () => openProjectById(p.id);
+
+        const dotsBtn = document.createElement('button');
+        dotsBtn.type = 'button';
+        dotsBtn.className = 'project-dots-btn';
+        dotsBtn.textContent = '⋮';
+        dotsBtn.onclick = (e) => {
+          e.stopPropagation();
+          expandedProjectMenuId = expandedProjectMenuId === p.id ? null : p.id;
+          renderProjectsSidebar();
+        };
+
+        row.append(nameEl, dotsBtn);
+        wrapper.appendChild(row);
+
+        if (expandedProjectMenuId === p.id) {
+          const menu = document.createElement('div');
+          menu.className = 'project-inline-menu';
+
+          const pinBtn = document.createElement('button');
+          pinBtn.type = 'button';
+          pinBtn.className = 'project-action-item';
+          pinBtn.textContent = p.pinned ? t('unpin') : t('pin');
+          pinBtn.onclick = (e) => {
+            e.stopPropagation();
+            p.pinned = !p.pinned;
+            expandedProjectMenuId = null;
+            saveProjectsLocal();
+            renderProjectsSidebar();
+            if (window.DarKoCloud && window.DarKoCloud.syncProject) {
+              window.DarKoCloud.syncProject(p);
+            }
+          };
+
+          const renameBtn = document.createElement('button');
+          renameBtn.type = 'button';
+          renameBtn.className = 'project-action-item';
+          renameBtn.textContent = t('rename');
+          renameBtn.onclick = (e) => {
+            e.stopPropagation();
+            const nextName = window.prompt(t('renamePrompt'), p.title);
+            if (nextName && nextName.trim()) {
+              p.title = nextName.trim();
+              if (activeProjectId === p.id) {
+                $('currentProjectTitle').value = p.title;
+              }
+              expandedProjectMenuId = null;
+              saveProjectsLocal();
+              renderProjectsSidebar();
+              if (window.DarKoCloud && window.DarKoCloud.syncProject) {
+                window.DarKoCloud.syncProject(p);
+              }
+            }
+          };
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'project-action-item danger';
+          delBtn.textContent = t('delete');
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            deleteProjectById(p.id);
+          };
+
+          menu.append(pinBtn, renameBtn, delBtn);
+          wrapper.appendChild(menu);
+        }
+
+        return wrapper;
+      }
+
+      function renderProjectsSidebar() {
+        const pinnedBox = $('pinnedProjectsList');
+        const recentBox = $('recentProjectsList');
+        const pinned = projects.filter((p) => Boolean(p.pinned));
+        const recent = projects.filter((p) => !Boolean(p.pinned));
+
+        pinnedBox.innerHTML = pinned.length ? '' : '<div class="muted-note">' + t('noPinned') + '</div>';
+        pinned.forEach((p) => pinnedBox.appendChild(buildProjectItem(p)));
+
+        recentBox.innerHTML = recent.length ? '' : '<div class="muted-note">' + t('noRecent') + '</div>';
+        recent.forEach((p) => recentBox.appendChild(buildProjectItem(p)));
+      }
+
+      function setLanguage(lang) {
+        activeLang = LANG_ICONS[lang] ? lang : 'python';
+        $('activeLangIconBtn').textContent = LANG_ICONS[activeLang];
+        document.querySelectorAll('.lang-option').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === activeLang);
+        });
+        renderHighlight();
+        if (activeProjectId) {
+          const cur = projects.find((p) => p.id === activeProjectId);
+          if (cur) {
+            cur.lang = activeLang;
+            saveProjectsLocal();
+          }
+        }
+      }
+
+      function applyUiLanguage(langCode) {
+        activeUiLang = UI_TRANSLATIONS[langCode] ? langCode : 'ar';
+        localStorage.setItem('darko_studio_ui_lang_v1', activeUiLang);
+        const pack = UI_TRANSLATIONS[activeUiLang];
+
+        document.documentElement.lang = pack.langAttr;
+        document.documentElement.dir = pack.dir;
+
+        $('accountSectionLabel').textContent = pack.account;
+        $('sidebarLangLabel').textContent = pack.language;
+        $('sidebarNewProjectBtn').textContent = pack.newProject;
+        $('pinnedSectionLabel').textContent = pack.pinnedProjects;
+        $('recentSectionLabel').textContent = pack.recentProjects;
+        $('saveStateText').textContent = pack.ready;
+        $('outputSheetTitle').textContent = pack.outputTitle;
+
+        document.querySelector('label[for="profileNameInput"]').textContent = pack.nameLabel;
+        $('profileNameInput').placeholder = pack.namePlaceholder;
+        document.querySelector('label[for="profilePhotoInput"]').textContent = pack.photoLabel;
+        $('saveProfileBtn').textContent = pack.saveProfileBtn;
+        $('removePhotoBtn').textContent = pack.removePhotoBtn;
+
+        $('authTitle').textContent = pack.authTitle;
+        $('authSubtitle').textContent = pack.authSubtitle;
+        $('googleAuthBtn').textContent = pack.googleBtn;
+        $('appleAuthBtn').textContent = pack.appleBtn;
+        $('phoneAuthBtn').textContent = pack.phoneBtn;
+        $('authDividerText').textContent = pack.orEmail;
+        $('emailInput').placeholder = pack.emailPlaceholder;
+        $('passwordInput').placeholder = pack.passwordPlaceholder;
+        $('emailContinueBtn').textContent = pack.continueBtn;
+
+        $('optNewProject').textContent = pack.optNewProject;
+        $('optCopyCode').textContent = pack.optCopyCode;
+        $('optDownloadCode').textContent = pack.optDownloadCode;
+        $('optClearCode').textContent = pack.optClearCode;
+        $('optOpenProjects').textContent = pack.optOpenProjects;
+
+        document.querySelectorAll('.sidebar-lang-row').forEach((row) => {
+          const selected = row.dataset.uiLang === activeUiLang;
+          row.classList.toggle('active', selected);
+          const mark = row.querySelector('span:last-child');
+          if (mark) mark.textContent = selected ? '✓' : '';
+        });
+
+        renderAccountUI();
+        updateLineCountBadge();
+        renderProjectsSidebar();
+      }
+
+      async function copyEntireCode() {
+        const text = $('codeEditor').value;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        $('saveStateText').textContent = '✓';
+        setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1500);
+      }
+
+      function downloadCodeAsFile() {
+        const code = $('codeEditor').value || '';
+        const rawName = ($('currentProjectTitle').value || 'project').trim();
+        const baseName = rawName.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_') || 'darko_project';
+        const extMap = { python: 'py', web: 'html', java: 'java', cpp: 'cpp' };
+        const ext = extMap[activeLang] || 'txt';
+        const fileName = baseName.endsWith('.' + ext) ? baseName : baseName + '.' + ext;
+
+        const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        $('saveStateText').textContent = '↓ ' + fileName;
+        setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1800);
+      }
+
+      function runProgram() {
+        const code = $('codeEditor').value;
+        const outBox = $('consoleOutput');
+        const frame = $('webSandboxFrame');
+        $('outputSheet').classList.add('visible');
+
+        if (activeLang === 'web') {
+          outBox.style.display = 'none';
+          frame.classList.add('active');
+          frame.srcdoc = code;
+          return;
+        }
+
+        frame.classList.remove('active');
+        frame.srcdoc = '';
+        outBox.style.display = 'block';
+        outBox.textContent = '';
+
+        if (activeLang !== 'python') {
+          outBox.textContent = activeLang.toUpperCase() + ' mode active.';
+          return;
+        }
+
+        if (typeof window.Sk === 'undefined') {
+          outBox.textContent = 'Skulpt runtime not loaded yet.';
+          return;
+        }
+
+        Sk.configure({
+          output: (txt) => {
+            outBox.textContent += txt;
+            outBox.scrollTop = outBox.scrollHeight;
+          },
+          read: (x) => {
+            if (!Sk.builtinFiles || !Sk.builtinFiles['files'][x]) {
+              throw new Error("File not found: '" + x + "'");
+            }
+            return Sk.builtinFiles['files'][x];
+          }
+        });
+
+        Sk.misceval
+          .asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, code, true))
+          .catch((err) => {
+            outBox.textContent += '\nError: ' + err.toString();
+          });
+      }
+
+      $('optIconPython').textContent = LANG_ICONS.python;
+      $('optIconWeb').textContent = LANG_ICONS.web;
+      $('optIconJava').textContent = LANG_ICONS.java;
+      $('optIconCpp').textContent = LANG_ICONS.cpp;
+
+      $('sidebarToggleBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setSidebarOpen(!$('projectsSidebar').classList.contains('open'));
+      });
+
+      $('closeSidebarBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setSidebarOpen(false);
+      });
+
+      $('sidebarBackdrop').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setSidebarOpen(false);
+      });
+
+      $('projectsSidebar').addEventListener('click', (e) => e.stopPropagation());
+
+      $('accountCardToggle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setAccountPanelOpen(!accountPanelOpen);
+      });
+
+      $('profilePhotoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          draftPhotoData = String(reader.result || '');
+          renderAccountUI();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      $('removePhotoBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        draftPhotoData = '';
+        profileData.photo = '';
+        $('profilePhotoInput').value = '';
+        localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
+        renderAccountUI();
+      });
+
+      $('saveProfileBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileData = {
+          name: ($('profileNameInput').value || '').trim(),
+          photo: draftPhotoData || ''
+        };
+        localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
+        renderAccountUI();
+        if (window.DarKoCloud && window.DarKoCloud.saveProfile) {
+          window.DarKoCloud.saveProfile(profileData);
+        }
+        $('saveStateText').textContent = t('profileSaved');
+        setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1600);
+      });
+
+      $('sidebarLogoutBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setAccountPanelOpen(false);
+        setSidebarOpen(false);
+        if (window.DarKoCloud && window.DarKoCloud.signOutUser) {
+          window.DarKoCloud.signOutUser();
+        }
+      });
+
+      $('sidebarLangToggleBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !$('sidebarLangTable').classList.contains('open');
+        $('sidebarLangTable').classList.toggle('open', open);
+        $('sidebarLangArrow').textContent = open ? '▴' : '▾';
+      });
+
+      document.querySelectorAll('.sidebar-lang-row').forEach((row) => {
+        row.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyUiLanguage(row.dataset.uiLang);
+        });
+      });
+
+      $('langArrowBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        $('langDropdown').classList.toggle('open');
+      });
+
+      document.querySelectorAll('.lang-option').forEach((opt) => {
+        opt.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setLanguage(opt.dataset.lang);
+          $('langDropdown').classList.remove('open');
+        });
+      });
+
+      $('quickMenuBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        $('quickOptionsMenu').classList.toggle('open');
+      });
+
+      document.addEventListener('click', () => {
+        $('langDropdown').classList.remove('open');
+        $('quickOptionsMenu').classList.remove('open');
+        if (expandedProjectMenuId !== null) {
+          expandedProjectMenuId = null;
+          renderProjectsSidebar();
+        }
+      });
+
+      $('optNewProject').addEventListener('click', createNewProject);
+      $('sidebarNewProjectBtn').addEventListener('click', createNewProject);
+      $('optCopyCode').addEventListener('click', copyEntireCode);
+      $('copyAllBtn').addEventListener('click', copyEntireCode);
+      $('downloadFileBtn').addEventListener('click', downloadCodeAsFile);
+      $('optDownloadCode').addEventListener('click', downloadCodeAsFile);
+      $('optClearCode').addEventListener('click', () => {
+        $('codeEditor').value = '';
+        lastValue = '';
+        renderHighlight();
+        ensureProjectOnFirstType();
+      });
+      $('optOpenProjects').addEventListener('click', (e) => {
+        e.stopPropagation();
+        $('quickOptionsMenu').classList.remove('open');
+        setSidebarOpen(true);
+      });
+
+      $('symbolBar').addEventListener('pointerdown', (e) => {
+        const btn = e.target.closest('.sym-btn');
+        if (!btn) return;
+        e.preventDefault();
+        const editor = $('codeEditor');
+        editor.focus();
+        const sym = btn.dataset.sym;
+        const start = editor.selectionStart || 0;
+        const end = editor.selectionEnd || 0;
+        const insertText = sym === 'TAB' ? '    ' : sym;
+        editor.value = editor.value.slice(0, start) + insertText + editor.value.slice(end);
+        const nextPos = start + insertText.length;
+        editor.setSelectionRange(nextPos, nextPos);
+        lastValue = editor.value;
+        renderHighlight();
+        ensureProjectOnFirstType();
+      });
+
+      $('codeEditor').addEventListener('input', () => {
+        lastValue = $('codeEditor').value;
+        renderHighlight();
+        ensureProjectOnFirstType();
+      });
+      $('codeEditor').addEventListener('scroll', syncEditorScroll);
+
+      $('currentProjectTitle').addEventListener('input', () => {
+        if (!activeProjectId) return;
+        const cur = projects.find((p) => p.id === activeProjectId);
+        if (cur) {
+          cur.title = $('currentProjectTitle').value.trim() || cur.title;
+          saveProjectsLocal();
+          renderProjectsSidebar();
+        }
+      });
+
+      $('runBtn').addEventListener('click', runProgram);
+      $('sheetCloseBtn').addEventListener('click', () => {
+        $('outputSheet').classList.remove('visible');
+        $('webSandboxFrame').srcdoc = '';
+      });
+
+      $('authOpenBtn').addEventListener('click', () => {
+        if (currentFirebaseUser) {
+          setSidebarOpen(true);
+          setAccountPanelOpen(true);
+          return;
+        }
+        $('authStatusMsg').textContent = '';
+        $('authModal').classList.add('open');
+      });
+
+      $('closeAuthBtn').addEventListener('click', () => {
+        $('authModal').classList.remove('open');
+      });
+
+      window.DarKoAppBridge = {
+        setAuthUser(u) {
+          currentFirebaseUser = u || null;
+          if (currentFirebaseUser && !profileData.name && currentFirebaseUser.displayName) {
+            profileData.name = currentFirebaseUser.displayName;
+            localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
+          }
+          renderAccountUI();
+        },
+        getActiveProject() {
+          if (!activeProjectId) return null;
+          return projects.find((p) => p.id === activeProjectId) || null;
+        },
+        getAllProjects() {
+          return projects;
+        },
+        mergeCloudProjects(cloudList) {
+          if (Array.isArray(cloudList) && cloudList.length) {
+            projects = cloudList.map((item) => ({ ...item, pinned: Boolean(item.pinned) }));
+            saveProjectsLocal();
+            renderProjectsSidebar();
+          }
+        },
+        setAuthStatus(txt) {
+          $('authStatusMsg').textContent = txt || '';
+        },
+        closeAuthModal() {
+          $('authModal').classList.remove('open');
+        }
+      };
+
+      setLanguage('python');
+      applyUiLanguage(activeUiLang);
+      if (activeProjectId) {
+        const existing = projects.find((p) => p.id === activeProjectId);
+        if (existing) {
+          $('currentProjectTitle').value = existing.title;
+          $('codeEditor').value = existing.code || '';
+          lastValue = $('codeEditor').value;
+          setLanguage(existing.lang || 'python');
+        }
+      }
+      renderHighlight();
+    })();
   </script>
 
   <script type="module">
@@ -1152,1607 +2000,133 @@
       appId: "1:604438477917:web:42cc577d3a3a1e29a361b4"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    let user = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      let user = null;
 
-    const $ = (id) => document.getElementById(id);
-
-    const GAME_CANVAS_TEMPLATE = `<!DOCTYPE html>
-<html>
-<head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-    body { margin: 0; background: #060913; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 100vh; }
-    canvas { background: radial-gradient(circle at top, #132244, #060913 75%); width: 100%; height: 100%; }
-  </style>
-</head>
-<body>
-  <canvas id="game"></canvas>
-  <script>
-    const c = document.getElementById("game");
-    const ctx = c.getContext("2d");
-    function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
-    resize();
-    window.addEventListener("resize", resize);
-
-    let player = { x: c.width / 2, y: c.height - 80, r: 18, vx: 0 };
-    let stars = Array.from({ length: 60 }, () => ({
-      x: Math.random() * c.width,
-      y: Math.random() * c.height,
-      s: Math.random() * 2 + 1,
-      v: Math.random() * 2.5 + 1
-    }));
-
-    c.addEventListener("pointermove", (e) => { player.x = e.clientX; });
-    c.addEventListener("pointerdown", (e) => { player.x = e.clientX; });
-
-    function loop() {
-      ctx.clearRect(0, 0, c.width, c.height);
-      for (const st of stars) {
-        st.y += st.v;
-        if (st.y > c.height) { st.y = 0; st.x = Math.random() * c.width; }
-        ctx.fillStyle = "rgba(255,255,255,0.75)";
-        ctx.beginPath();
-        ctx.arc(st.x, st.y, st.s, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = "#38bdf8";
-      ctx.beginPath();
-      ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
-      ctx.fill();
-      requestAnimationFrame(loop);
-    }
-    loop();
-  <\/script>
-</body>
-</html>`;
-
-    const THREE_3D_WORLD_TEMPLATE = `<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #070b14; touch-action: none; }
-    #hud {
-      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 5;
-      display: flex; justify-content: space-between; align-items: center;
-      color: #e2e8f0; font-family: system-ui, sans-serif; font-size: 12px;
-      background: rgba(15, 23, 42, 0.72); padding: 8px 12px; border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.25); pointer-events: none;
-    }
-    #touchPad {
-      position: fixed; bottom: 16px; left: 16px; width: 112px; height: 112px;
-      border-radius: 50%; background: rgba(30, 41, 59, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.35); z-index: 6;
-      display: grid; place-items: center; color: #94a3b8; font-size: 11px;
-      font-family: system-ui, sans-serif; user-select: none;
-    }
-    #stick {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: rgba(56, 189, 248, 0.75); transform: translate(0, 0);
-    }
-  </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
-      }
-    }
-  </script>
-</head>
-<body>
-  <div id="hud">
-    <span>DarKo 3D World • WASD / Arrows or Touch Pad</span>
-    <span id="posLabel">X: 0.0 | Z: 0.0</span>
-  </div>
-  <div id="touchPad"><div id="stick"></div></div>
-
-  <script type="module">
-    import * as THREE from 'three';
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x090e1a);
-    scene.fog = new THREE.FogExp2(0x090e1a, 0.022);
-
-    const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.1, 250);
-    camera.position.set(0, 8, 14);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setSize(innerWidth, innerHeight);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    document.body.appendChild(renderer.domElement);
-
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.9);
-    scene.add(hemiLight);
-
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.8);
-    dirLight.position.set(16, 26, 14);
-    dirLight.castShadow = true;
-    dirLight.shadow.mapSize.set(2048, 2048);
-    dirLight.shadow.camera.near = 2;
-    dirLight.shadow.camera.far = 80;
-    const d = 24;
-    dirLight.shadow.camera.left = -d;
-    dirLight.shadow.camera.right = d;
-    dirLight.shadow.camera.top = d;
-    dirLight.shadow.camera.bottom = -d;
-    scene.add(dirLight);
-
-    const groundMat = new THREE.MeshStandardMaterial({ color: 0x162032, roughness: 0.85, metalness: 0.1 });
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), groundMat);
-    ground.rotation.x = -Math.PI / 2;
-    ground.receiveShadow = true;
-    scene.add(ground);
-
-    const grid = new THREE.GridHelper(90, 45, 0x2563eb, 0x1e293b);
-    grid.position.y = 0.01;
-    scene.add(grid);
-
-    const playerMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.4 });
-    const player = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.4, 1.4), playerMat);
-    player.position.set(0, 0.7, 0);
-    player.castShadow = true;
-    player.receiveShadow = true;
-    scene.add(player);
-
-    const props = [];
-    const propColors = [0xf59e0b, 0x10b981, 0xa855f7, 0xef4444];
-    for (let i = 0; i < 18; i++) {
-      const angle = (i / 18) * Math.PI * 2;
-      const radius = 8 + (i % 3) * 6.5;
-      const mat = new THREE.MeshStandardMaterial({
-        color: propColors[i % propColors.length],
-        roughness: 0.4,
-        metalness: 0.25
-      });
-      const mesh = i % 2 === 0
-        ? new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2 + (i % 3), 2.2), mat)
-        : new THREE.Mesh(new THREE.ConeGeometry(1.4, 3.2, 6), mat);
-      mesh.position.set(Math.cos(angle) * radius, mesh.geometry.parameters.height ? mesh.geometry.parameters.height / 2 : 1.6, Math.sin(angle) * radius);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      scene.add(mesh);
-      props.push(mesh);
-    }
-
-    const keys = {};
-    addEventListener('keydown', (e) => { keys[e.code] = true; });
-    addEventListener('keyup', (e) => { keys[e.code] = false; });
-
-    const pad = document.getElementById('touchPad');
-    const stick = document.getElementById('stick');
-    let touchMove = { x: 0, z: 0 };
-    let activeTouchId = null;
-
-    function updateStick(clientX, clientY) {
-      const rect = pad.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const maxR = 34;
-      let dx = clientX - cx;
-      let dy = clientY - cy;
-      const dist = Math.hypot(dx, dy);
-      if (dist > maxR) {
-        dx = (dx / dist) * maxR;
-        dy = (dy / dist) * maxR;
-      }
-      stick.style.transform = \`translate(\${dx}px, \${dy}px)\`;
-      touchMove.x = dx / maxR;
-      touchMove.z = dy / maxR;
-    }
-
-    pad.addEventListener('pointerdown', (e) => {
-      activeTouchId = e.pointerId;
-      pad.setPointerCapture(e.pointerId);
-      updateStick(e.clientX, e.clientY);
-    });
-    pad.addEventListener('pointermove', (e) => {
-      if (e.pointerId === activeTouchId) updateStick(e.clientX, e.clientY);
-    });
-    function resetStick(e) {
-      if (e.pointerId === activeTouchId) {
-        activeTouchId = null;
-        stick.style.transform = 'translate(0px, 0px)';
-        touchMove.x = 0;
-        touchMove.z = 0;
-      }
-    }
-    pad.addEventListener('pointerup', resetStick);
-    pad.addEventListener('pointercancel', resetStick);
-
-    let yaw = 0;
-    let draggingView = false;
-    let lastX = 0;
-    renderer.domElement.addEventListener('pointerdown', (e) => {
-      if (e.target === pad || e.target === stick) return;
-      draggingView = true;
-      lastX = e.clientX;
-    });
-    addEventListener('pointermove', (e) => {
-      if (!draggingView) return;
-      yaw -= (e.clientX - lastX) * 0.006;
-      lastX = e.clientX;
-    });
-    addEventListener('pointerup', () => { draggingView = false; });
-
-    addEventListener('resize', () => {
-      camera.aspect = innerWidth / innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(innerWidth, innerHeight);
-    });
-
-    const posLabel = document.getElementById('posLabel');
-    const clock = new THREE.Clock();
-
-    function animate() {
-      requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
-
-      let moveX = touchMove.x;
-      let moveZ = touchMove.z;
-      if (keys['KeyA'] || keys['ArrowLeft']) moveX -= 1;
-      if (keys['KeyD'] || keys['ArrowRight']) moveX += 1;
-      if (keys['KeyW'] || keys['ArrowUp']) moveZ -= 1;
-      if (keys['KeyS'] || keys['ArrowDown']) moveZ += 1;
-
-      const len = Math.hypot(moveX, moveZ);
-      if (len > 1) { moveX /= len; moveZ /= len; }
-
-      const speed = 10 * dt;
-      const forwardX = Math.sin(yaw);
-      const forwardZ = Math.cos(yaw);
-      const rightX = Math.cos(yaw);
-      const rightZ = -Math.sin(yaw);
-
-      player.position.x += (rightX * moveX + forwardX * moveZ) * speed;
-      player.position.z += (rightZ * moveX + forwardZ * moveZ) * speed;
-      player.position.x = Math.max(-42, Math.min(42, player.position.x));
-      player.position.z = Math.max(-42, Math.min(42, player.position.z));
-
-      if (len > 0.05) {
-        player.rotation.y = Math.atan2(rightX * moveX + forwardX * moveZ, rightZ * moveX + forwardZ * moveZ);
-      }
-
-      props.forEach((m, idx) => {
-        m.rotation.y += dt * (0.4 + (idx % 3) * 0.15);
-      });
-
-      camera.position.x = player.position.x - Math.sin(yaw) * 13;
-      camera.position.z = player.position.z - Math.cos(yaw) * 13;
-      camera.position.y = player.position.y + 7.5;
-      camera.lookAt(player.position.x, player.position.y + 1.2, player.position.z);
-
-      posLabel.textContent = \`X: \${player.position.x.toFixed(1)} | Z: \${player.position.z.toFixed(1)}\`;
-      renderer.render(scene, camera);
-    }
-    animate();
-  <\/script>
-</body>
-</html>`;
-
-    const UI_TRANSLATIONS = {
-      ar: {
-        dir: 'rtl',
-        langAttr: 'ar',
-        account: 'الحساب',
-        guest: 'زائر (DarKo)',
-        autoSave: 'الحفظ التلقائي مفعل',
-        cloudConnected: 'متصل بالسحابة',
-        language: 'اللغة',
-        newProject: '+ مشروع جديد',
-        pinnedProjects: 'المشاريع المثبتة',
-        recentProjects: 'المشاريع الأخيرة',
-        noPinned: 'لا توجد مشاريع مثبتة.',
-        noRecent: 'لا توجد مشاريع بعد.',
-        defaultProjectPrefix: 'مشروع',
-        ready: 'جاهز',
-        savedAuto: 'تم الحفظ تلقائياً',
-        pin: 'تثبيت',
-        unpin: 'إلغاء التثبيت',
-        rename: 'إعادة التسمية',
-        delete: 'حذف',
-        renamePrompt: 'أدخل الاسم الجديد للمشروع:',
-        loginBtn: 'تسجيل الدخول',
-        logoutBtn: 'خروج',
-        authTitle: 'سجّل الدخول أو أنشئ حساباً',
-        authSubtitle: 'أنشئ حسابك وابدأ البرمجة واحفظ مشاريعك بأمان.',
-        googleBtn: 'المتابعة باستخدام حساب Google',
-        appleBtn: 'المتابعة باستخدام حساب Apple',
-        phoneBtn: 'المتابعة باستخدام رقم الهاتف',
-        orEmail: 'أو باستخدام البريد الإلكتروني',
-        emailPlaceholder: 'عنوان البريد الإلكتروني',
-        passwordPlaceholder: 'كلمة المرور',
-        continueBtn: 'متابعة',
-        signingIn: 'جاري تسجيل الدخول...',
-        optNewProject: '+ مشروع جديد',
-        optLoadGameDemo: 'قالب لعبة Canvas',
-        optLoad3DDemo: 'قالب عالم 3D (Three.js)',
-        optCopyCode: 'نسخ كل الكود',
-        optClearCode: 'تفريغ المحرر',
-        optOpenProjects: 'المشاريع الأخيرة',
-        outputTitle: 'المخرجات',
-        linesSuffix: 'سطر',
-        nameLabel: 'الاسم',
-        namePlaceholder: 'اكتب اسمك...',
-        photoLabel: 'صورة البروفايل (من الهاتف)',
-        saveProfileBtn: 'حفظ البيانات',
-        removePhotoBtn: 'إزالة الصورة',
-        profileSaved: 'تم حفظ بيانات الحساب'
-      },
-      en: {
-        dir: 'ltr',
-        langAttr: 'en',
-        account: 'Account',
-        guest: 'Guest (DarKo)',
-        autoSave: 'Auto-save enabled',
-        cloudConnected: 'Connected to cloud',
-        language: 'Language',
-        newProject: '+ New Project',
-        pinnedProjects: 'Pinned Projects',
-        recentProjects: 'Recent Projects',
-        noPinned: 'No pinned projects.',
-        noRecent: 'No recent projects yet.',
-        defaultProjectPrefix: 'Project',
-        ready: 'Ready',
-        savedAuto: 'Auto-saved',
-        pin: 'Pin',
-        unpin: 'Unpin',
-        rename: 'Rename',
-        delete: 'Delete',
-        renamePrompt: 'Enter new project name:',
-        loginBtn: 'Sign In',
-        logoutBtn: 'Sign Out',
-        authTitle: 'Sign in or create an account',
-        authSubtitle: 'Create your account to code and save your projects securely.',
-        googleBtn: 'Continue with Google',
-        appleBtn: 'Continue with Apple',
-        phoneBtn: 'Continue with Phone Number',
-        orEmail: 'Or continue with Email',
-        emailPlaceholder: 'Email address',
-        passwordPlaceholder: 'Password',
-        continueBtn: 'Continue',
-        signingIn: 'Signing in...',
-        optNewProject: '+ New Project',
-        optLoadGameDemo: 'Canvas Game Template',
-        optLoad3DDemo: '3D World Template (Three.js)',
-        optCopyCode: 'Copy All Code',
-        optClearCode: 'Clear Editor',
-        optOpenProjects: 'Recent Projects',
-        outputTitle: 'Output',
-        linesSuffix: 'lines',
-        nameLabel: 'Name',
-        namePlaceholder: 'Enter your name...',
-        photoLabel: 'Profile Photo (from phone)',
-        saveProfileBtn: 'Save Profile',
-        removePhotoBtn: 'Remove Photo',
-        profileSaved: 'Profile saved'
-      },
-      es: {
-        dir: 'ltr',
-        langAttr: 'es',
-        account: 'Cuenta',
-        guest: 'Invitado (DarKo)',
-        autoSave: 'Autoguardado activado',
-        cloudConnected: 'Conectado a la nube',
-        language: 'Idioma',
-        newProject: '+ Nuevo proyecto',
-        pinnedProjects: 'Proyectos fijados',
-        recentProjects: 'Proyectos recientes',
-        noPinned: 'No hay proyectos fijados.',
-        noRecent: 'Aún no hay proyectos recientes.',
-        defaultProjectPrefix: 'Proyecto',
-        ready: 'Listo',
-        savedAuto: 'Guardado automáticamente',
-        pin: 'Fijar',
-        unpin: 'Desfijar',
-        rename: 'Renombrar',
-        delete: 'Eliminar',
-        renamePrompt: 'Introduce el nuevo nombre del proyecto:',
-        loginBtn: 'Iniciar sesión',
-        logoutBtn: 'Cerrar sesión',
-        authTitle: 'Inicia sesión o crea una cuenta',
-        authSubtitle: 'Crea tu cuenta para programar y guardar tus proyectos con seguridad.',
-        googleBtn: 'Continuar con Google',
-        appleBtn: 'Continuar con Apple',
-        phoneBtn: 'Continuar con número de teléfono',
-        orEmail: 'O continuar con correo electrónico',
-        emailPlaceholder: 'Correo electrónico',
-        passwordPlaceholder: 'Contraseña',
-        continueBtn: 'Continuar',
-        signingIn: 'Iniciando sesión...',
-        optNewProject: '+ Nuevo proyecto',
-        optLoadGameDemo: 'Plantilla de juego Canvas',
-        optLoad3DDemo: 'Plantilla mundo 3D (Three.js)',
-        optCopyCode: 'Copiar todo el código',
-        optClearCode: 'Limpiar editor',
-        optOpenProjects: 'Proyectos recientes',
-        outputTitle: 'Salida',
-        linesSuffix: 'líneas',
-        nameLabel: 'Nombre',
-        namePlaceholder: 'Escribe tu nombre...',
-        photoLabel: 'Foto de perfil (desde el teléfono)',
-        saveProfileBtn: 'Guardar datos',
-        removePhotoBtn: 'Quitar foto',
-        profileSaved: 'Perfil guardado'
-      },
-      ja: {
-        dir: 'ltr',
-        langAttr: 'ja',
-        account: 'アカウント',
-        guest: 'ゲスト (DarKo)',
-        autoSave: '自動保存が有効です',
-        cloudConnected: 'クラウドに接続済み',
-        language: '言語',
-        newProject: '+ 新規プロジェクト',
-        pinnedProjects: 'ピン留めされたプロジェクト',
-        recentProjects: '最近のプロジェクト',
-        noPinned: 'ピン留めされたプロジェクトはありません。',
-        noRecent: '最近のプロジェクトはまだありません。',
-        defaultProjectPrefix: 'プロジェクト',
-        ready: '準備完了',
-        savedAuto: '自動保存されました',
-        pin: 'ピン留め',
-        unpin: 'ピン留め解除',
-        rename: '名前を変更',
-        delete: '削除',
-        renamePrompt: '新しいプロジェクト名を入力してください:',
-        loginBtn: 'ログイン',
-        logoutBtn: 'ログアウト',
-        authTitle: 'ログインまたはアカウント作成',
-        authSubtitle: 'アカウントを作成してプログラミングし、プロジェクトを安全に保存しましょう。',
-        googleBtn: 'Googleアカウントで続行',
-        appleBtn: 'Appleで続行',
-        phoneBtn: '電話番号で続行',
-        orEmail: 'またはメールアドレスで続行',
-        emailPlaceholder: 'メールアドレス',
-        passwordPlaceholder: 'パスワード',
-        continueBtn: '続行',
-        signingIn: 'ログイン中...',
-        optNewProject: '+ 新規プロジェクト',
-        optLoadGameDemo: 'Canvasゲームテンプレート',
-        optLoad3DDemo: '3Dワールドテンプレート (Three.js)',
-        optCopyCode: 'すべてのコードをコピー',
-        optClearCode: 'エディタをクリア',
-        optOpenProjects: '最近のプロジェクト',
-        outputTitle: '出力',
-        linesSuffix: '行',
-        nameLabel: '名前',
-        namePlaceholder: '名前を入力...',
-        photoLabel: 'プロフィール写真（端末から選択）',
-        saveProfileBtn: '保存する',
-        removePhotoBtn: '写真を削除',
-        profileSaved: '保存しました'
-      }
-    };
-
-    let activeUiLang = localStorage.getItem('darko_studio_ui_lang_v1') || 'ar';
-    let profileData = JSON.parse(localStorage.getItem('darko_studio_profile_v1') || '{"name":"","photo":""}');
-    let draftPhotoData = profileData.photo || '';
-    let accountPanelOpen = false;
-
-    function t(key) {
-      const pack = UI_TRANSLATIONS[activeUiLang] || UI_TRANSLATIONS.ar;
-      return pack[key] !== undefined ? pack[key] : UI_TRANSLATIONS.ar[key];
-    }
-
-    function getActiveDisplayName() {
-      if (profileData.name && profileData.name.trim()) return profileData.name.trim();
-      if (user) return user.displayName || user.email || 'User';
-      return t('guest');
-    }
-
-    function renderAccountUI() {
-      const displayName = getActiveDisplayName();
-      $('userDisplayLabel').textContent = displayName;
-      $('userStatusLabel').textContent = user ? (user.email || t('cloudConnected')) : t('autoSave');
-
-      const photoToShow = draftPhotoData || profileData.photo || (user && user.photoURL) || '';
-      const circle = $('accountAvatarCircle');
-      if (photoToShow) {
-        circle.innerHTML = `<img src="${photoToShow}" alt="Avatar" />`;
-      } else {
-        const initial = (displayName.trim()[0] || 'D').toUpperCase();
-        circle.textContent = initial;
-      }
-
-      if ($('profileNameInput') && document.activeElement !== $('profileNameInput')) {
-        $('profileNameInput').value = profileData.name || (user && user.displayName) || '';
-      }
-
-      const logoutBtn = $('sidebarLogoutBtn');
-      if (logoutBtn) {
-        logoutBtn.textContent = t('logoutBtn');
-        logoutBtn.style.display = user ? 'block' : 'none';
-      }
-
-      if ($('authOpenBtn')) {
-        $('authOpenBtn').textContent = user ? (user.email ? user.email.split('@')[0] : t('logoutBtn')) : t('loginBtn');
-      }
-    }
-
-    function setAccountPanelOpen(open) {
-      accountPanelOpen = Boolean(open);
-      $('accountSettingsPanel').classList.toggle('open', accountPanelOpen);
-      $('accountCardToggle').setAttribute('aria-expanded', String(accountPanelOpen));
-      $('accountCardArrow').textContent = accountPanelOpen ? '▴' : '▾';
-      if (accountPanelOpen) {
-        draftPhotoData = profileData.photo || (user && user.photoURL) || '';
-        renderAccountUI();
-      }
-    }
-
-    function setSidebarOpen(open) {
-      if (open) {
-        $('codeEditor').blur();
-      } else {
-        expandedProjectMenuId = null;
-      }
-      $('projectsSidebar').classList.toggle('open', open);
-      $('sidebarBackdrop').classList.toggle('open', open);
-      renderProjectsSidebar();
-      renderAccountUI();
-    }
-
-    function applyUiLanguage(langCode) {
-      activeUiLang = UI_TRANSLATIONS[langCode] ? langCode : 'ar';
-      localStorage.setItem('darko_studio_ui_lang_v1', activeUiLang);
-      const pack = UI_TRANSLATIONS[activeUiLang];
-
-      document.documentElement.lang = pack.langAttr;
-      document.documentElement.dir = pack.dir;
-
-      $('accountSectionLabel').textContent = pack.account;
-      $('sidebarLangLabel').textContent = pack.language;
-      $('sidebarNewProjectBtn').textContent = pack.newProject;
-      $('pinnedSectionLabel').textContent = pack.pinnedProjects;
-      $('recentSectionLabel').textContent = pack.recentProjects;
-      $('saveStateText').textContent = pack.ready;
-      $('outputSheetTitle').textContent = pack.outputTitle;
-
-      document.querySelector('label[for="profileNameInput"]').textContent = pack.nameLabel;
-      $('profileNameInput').placeholder = pack.namePlaceholder;
-      document.querySelector('label[for="profilePhotoInput"]').textContent = pack.photoLabel;
-      $('saveProfileBtn').textContent = pack.saveProfileBtn;
-      $('removePhotoBtn').textContent = pack.removePhotoBtn;
-
-      $('authTitle').textContent = pack.authTitle;
-      $('authSubtitle').textContent = pack.authSubtitle;
-      $('googleAuthBtn').textContent = pack.googleBtn;
-      $('appleAuthBtn').textContent = pack.appleBtn;
-      $('phoneAuthBtn').textContent = pack.phoneBtn;
-      $('authDividerText').textContent = pack.orEmail;
-      $('emailInput').placeholder = pack.emailPlaceholder;
-      $('passwordInput').placeholder = pack.passwordPlaceholder;
-      $('emailContinueBtn').textContent = pack.continueBtn;
-
-      $('optNewProject').textContent = pack.optNewProject;
-      $('optLoadGameDemo').textContent = pack.optLoadGameDemo;
-      $('optLoad3DDemo').textContent = pack.optLoad3DDemo;
-      $('optCopyCode').textContent = pack.optCopyCode;
-      $('optClearCode').textContent = pack.optClearCode;
-      $('optOpenProjects').textContent = pack.optOpenProjects;
-
-      document.querySelectorAll('.sidebar-lang-row').forEach((row) => {
-        const isSel = row.dataset.uiLang === activeUiLang;
-        row.classList.toggle('active', isSel);
-        const checkSpan = row.querySelector('span:last-child');
-        if (checkSpan) checkSpan.textContent = isSel ? '✓' : '';
-      });
-
-      renderAccountUI();
-      updateLineCountBadge();
-      renderProjectsSidebar();
-    }
-
-    function updateViewportHeight() {
-      const shell = $('appShell');
-      if (!shell) return;
-      if (window.visualViewport) {
-        shell.style.height = window.visualViewport.height + 'px';
-        shell.style.top = window.visualViewport.offsetTop + 'px';
-      } else {
-        shell.style.height = window.innerHeight + 'px';
-      }
-      keepCaretAboveKeyboard();
-    }
-
-    function keepCaretAboveKeyboard() {
-      const editor = $('codeEditor');
-      if (!editor) return;
-      const pos = editor.selectionStart || 0;
-      const lineIndex = editor.value.slice(0, pos).split('\n').length - 1;
-      const lineHeight = 24;
-      const caretY = 12 + lineIndex * lineHeight;
-      const visibleH = editor.clientHeight;
-      const bottomMargin = 48;
-
-      if (caretY + lineHeight > editor.scrollTop + visibleH - bottomMargin) {
-        editor.scrollTop = caretY + lineHeight - visibleH + bottomMargin;
-      } else if (caretY < editor.scrollTop + 12) {
-        editor.scrollTop = Math.max(0, caretY - 12);
-      }
-      syncEditorScroll();
-    }
-
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', updateViewportHeight);
-      window.visualViewport.addEventListener('scroll', updateViewportHeight);
-    }
-    window.addEventListener('resize', updateViewportHeight);
-
-    const LANG_ICONS = {
-      python: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.5 2 7.8 4 7.8 4V6.1H12.1V6.7H6.1C6.1 6.7 3 6.3 3 11.2C3 16.1 5.7 15.9 5.7 15.9H7.5V13.6C7.5 13.6 7.4 10.6 10.4 10.6H14.7C14.7 10.6 17.5 10.6 17.5 7.9V4.8C17.5 4.8 17.9 2 12 2ZM9.6 3.7C10.1 3.7 10.5 4.1 10.5 4.6C10.5 5.1 10.1 5.5 9.6 5.5C9.1 5.5 8.7 5.1 8.7 4.6C8.7 4.1 9.1 3.7 9.6 3.7Z" fill="#3776AB"/><path d="M12 22C16.5 22 16.2 20 16.2 20V17.9H11.9V17.3H17.9C17.9 17.3 21 17.7 21 12.8C21 7.9 18.3 8.1 18.3 8.1H16.5V10.4C16.5 10.4 16.6 13.4 13.6 13.4H9.3C9.3 13.4 6.5 13.4 6.5 16.1V19.2C6.5 19.2 6.1 22 12 22ZM14.4 20.3C13.9 20.3 13.5 19.9 13.5 19.4C13.5 18.9 13.9 18.5 14.4 18.5C14.9 18.5 15.3 18.9 15.3 19.4C15.3 19.9 14.9 20.3 14.4 20.3Z" fill="#FFD43B"/></svg>`,
-      web: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="#38bdf8" stroke-width="2"/><path d="M9 10L7 12L9 14M15 10L17 12L15 14" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>`,
-      java: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8.5 16.5C8.5 16.5 7.2 17.3 9.4 17.6C12 17.9 13.3 17.8 16.1 17.3C16.1 17.3 16.8 17.7 17.8 18.1C14.2 19.6 9.6 18.9 8.5 16.5Z" fill="#E76F00"/><path d="M15.2 13.2C16.8 14.1 17.6 15.2 16.1 16.3C16.1 16.3 18.4 15.8 17.6 14.2C17.1 13.2 15.2 13.2 15.2 13.2Z" fill="#5382A1"/><path d="M12.3 3C12.3 3 14.6 5.3 12.5 8C10.8 10.1 11.7 11.3 12.5 12.4C10.4 10.5 8.9 9.1 10.4 6.7C11.5 5 12.3 3 12.3 3Z" fill="#E76F00"/></svg>`,
-      cpp: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00599C"/><text x="12" y="15.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">C++</text></svg>`
-    };
-
-    const syntaxKeywords = {
-      python: new Set('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' ')),
-      web: new Set('const let var function return if else for while switch case break continue class extends import export default async await new try catch throw html head body script style canvas'.split(' ')),
-      java: new Set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null var'.split(' ')),
-      cpp: new Set('alignas alignof and and_eq asm auto bitand bitor bool break case catch char class compl concept const constexpr const_cast continue co_await co_return co_yield decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while'.split(' '))
-    };
-
-    const syntaxBuiltins = {
-      python: new Set('print input len range int str float list dict set tuple sum min max abs open enumerate zip map filter sorted type super self'.split(' ')),
-      web: new Set('document window console requestAnimationFrame getContext clearRect fillRect beginPath arc fill Math Array THREE WebGLRenderer Scene PerspectiveCamera MeshStandardMaterial'.split(' ')),
-      java: new Set('System String Integer Boolean Double Float Math Object Scanner ArrayList HashMap List Map'.split(' ')),
-      cpp: new Set('cout cin cerr endl string vector map set pair printf scanf size_t std'.split(' '))
-    };
-
-    let activeLang = 'python';
-    let projects = JSON.parse(localStorage.getItem('darko_studio_projects_v1') || '[]').map((p) => ({
-      ...p,
-      pinned: Boolean(p.pinned)
-    }));
-    let activeProjectId = localStorage.getItem('darko_studio_active_id_v1') || null;
-    let expandedProjectMenuId = null;
-
-    function saveProjectsLocal() {
-      try {
-        localStorage.setItem('darko_studio_projects_v1', JSON.stringify(projects));
-        if (activeProjectId) {
-          localStorage.setItem('darko_studio_active_id_v1', activeProjectId);
+      window.DarKoCloud = {
+        async syncProject(proj) {
+          if (!user || !proj) return;
+          try {
+            await setDoc(doc(db, "users", user.uid, "projects", proj.id), {
+              title: proj.title,
+              lang: proj.lang,
+              code: proj.code,
+              pinned: Boolean(proj.pinned),
+              updatedAt: serverTimestamp()
+            });
+          } catch (_) {}
+        },
+        async syncActive() {
+          const cur = window.DarKoAppBridge && window.DarKoAppBridge.getActiveProject();
+          if (cur) await this.syncProject(cur);
+        },
+        async deleteProject(id) {
+          if (!user || !id) return;
+          try {
+            await deleteDoc(doc(db, "users", user.uid, "projects", id));
+          } catch (_) {}
+        },
+        async saveProfile(profile) {
+          if (!user || !profile) return;
+          try {
+            if (profile.name) {
+              await updateProfile(user, { displayName: profile.name });
+            }
+            await setDoc(
+              doc(db, "users", user.uid),
+              {
+                displayName: profile.name || user.displayName || "",
+                photoURL: profile.photo && profile.photo.length < 350000 ? profile.photo : (user.photoURL || ""),
+                updatedAt: serverTimestamp()
+              },
+              { merge: true }
+            );
+          } catch (_) {}
+        },
+        async signOutUser() {
+          try {
+            await signOut(auth);
+          } catch (_) {}
         }
-      } catch (_) {}
-    }
-
-    async function syncProjectCloud(proj) {
-      if (!db || !user || !proj) return;
-      try {
-        await setDoc(doc(db, 'users', user.uid, 'projects', proj.id), {
-          title: proj.title,
-          lang: proj.lang,
-          code: proj.code,
-          pinned: Boolean(proj.pinned),
-          updatedAt: serverTimestamp()
-        });
-      } catch (_) {}
-    }
-
-    async function syncActiveProjectCloud() {
-      if (!activeProjectId) return;
-      const current = projects.find((p) => p.id === activeProjectId);
-      if (!current) return;
-      await syncProjectCloud(current);
-    }
-
-    function nextDefaultProjectTitle() {
-      const prefix = t('defaultProjectPrefix');
-      const existingNums = projects.map((p) => {
-        const match = String(p.title || '').match(/^(?:مشروع|Project|Proyecto|プロジェクト)\s*(\d+)$/i);
-        return match ? Number(match[1]) : 0;
-      });
-      const maxNum = existingNums.length ? Math.max(...existingNums) : 0;
-      return `${prefix} ${maxNum + 1}`;
-    }
-
-    function ensureProjectOnFirstType() {
-      const text = $('codeEditor').value;
-      if (!text.trim()) return;
-      if (!activeProjectId) {
-        const id = 'proj_' + Date.now();
-        const title = $('currentProjectTitle').value.trim() || `${t('defaultProjectPrefix')} 1`;
-        projects.unshift({ id, title, lang: activeLang, code: text, pinned: false });
-        activeProjectId = id;
-        $('currentProjectTitle').value = title;
-      } else {
-        const idx = projects.findIndex((p) => p.id === activeProjectId);
-        if (idx !== -1) {
-          projects[idx].code = text;
-          projects[idx].lang = activeLang;
-          projects[idx].title = $('currentProjectTitle').value.trim() || projects[idx].title;
-        }
-      }
-      saveProjectsLocal();
-      renderProjectsSidebar();
-      $('saveStateText').textContent = t('savedAuto');
-      syncActiveProjectCloud();
-    }
-
-    function createNewProject() {
-      const id = 'proj_' + Date.now();
-      const title = nextDefaultProjectTitle();
-      projects.unshift({ id, title, lang: activeLang, code: '', pinned: false });
-      activeProjectId = id;
-      expandedProjectMenuId = null;
-      $('currentProjectTitle').value = title;
-      $('codeEditor').value = '';
-      lastValue = '';
-      renderHighlight();
-      saveProjectsLocal();
-      renderProjectsSidebar();
-      syncActiveProjectCloud();
-      $('saveStateText').textContent = `${title} — ${t('ready')}`;
-    }
-
-    function openProjectById(id) {
-      const found = projects.find((p) => p.id === id);
-      if (!found) return;
-      activeProjectId = found.id;
-      expandedProjectMenuId = null;
-      setLanguage(found.lang || 'python');
-      $('currentProjectTitle').value = found.title;
-      $('codeEditor').value = found.code || '';
-      lastValue = $('codeEditor').value;
-      renderHighlight();
-      saveProjectsLocal();
-      renderProjectsSidebar();
-      setSidebarOpen(false);
-    }
-
-    async function deleteProjectById(id) {
-      projects = projects.filter((item) => item.id !== id);
-      if (expandedProjectMenuId === id) expandedProjectMenuId = null;
-      if (activeProjectId === id) {
-        activeProjectId = projects[0]?.id || null;
-        if (activeProjectId) {
-          openProjectById(activeProjectId);
-        } else {
-          $('currentProjectTitle').value = `${t('defaultProjectPrefix')} 1`;
-          $('codeEditor').value = '';
-          lastValue = '';
-          renderHighlight();
-        }
-      }
-      saveProjectsLocal();
-      renderProjectsSidebar();
-      if (user) {
-        try { await deleteDoc(doc(db, 'users', user.uid, 'projects', id)); } catch (_) {}
-      }
-    }
-
-    function buildProjectItem(p) {
-      const wrapper = document.createElement('div');
-      wrapper.style.display = 'flex';
-      wrapper.style.flexDirection = 'column';
-
-      const row = document.createElement('div');
-      row.className = 'project-card' + (p.id === activeProjectId ? ' active' : '');
-
-      const nameEl = document.createElement('div');
-      nameEl.className = 'project-card-name';
-      nameEl.textContent = p.title;
-      nameEl.onclick = () => openProjectById(p.id);
-
-      const dotsBtn = document.createElement('button');
-      dotsBtn.type = 'button';
-      dotsBtn.className = 'project-dots-btn';
-      dotsBtn.textContent = '⋮';
-      dotsBtn.onclick = (e) => {
-        e.stopPropagation();
-        expandedProjectMenuId = expandedProjectMenuId === p.id ? null : p.id;
-        renderProjectsSidebar();
       };
 
-      row.append(nameEl, dotsBtn);
-      wrapper.appendChild(row);
-
-      if (expandedProjectMenuId === p.id) {
-        const menu = document.createElement('div');
-        menu.className = 'project-inline-menu';
-
-        const pinBtn = document.createElement('button');
-        pinBtn.type = 'button';
-        pinBtn.className = 'project-action-item';
-        pinBtn.textContent = p.pinned ? t('unpin') : t('pin');
-        pinBtn.onclick = (e) => {
-          e.stopPropagation();
-          p.pinned = !p.pinned;
-          expandedProjectMenuId = null;
-          saveProjectsLocal();
-          renderProjectsSidebar();
-          syncProjectCloud(p);
-        };
-
-        const renameBtn = document.createElement('button');
-        renameBtn.type = 'button';
-        renameBtn.className = 'project-action-item';
-        renameBtn.textContent = t('rename');
-        renameBtn.onclick = (e) => {
-          e.stopPropagation();
-          const nextName = window.prompt(t('renamePrompt'), p.title);
-          if (nextName && nextName.trim()) {
-            p.title = nextName.trim();
-            if (activeProjectId === p.id) {
-              $('currentProjectTitle').value = p.title;
-            }
-            expandedProjectMenuId = null;
-            saveProjectsLocal();
-            renderProjectsSidebar();
-            syncProjectCloud(p);
-          }
-        };
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'project-action-item danger';
-        delBtn.textContent = t('delete');
-        delBtn.onclick = async (e) => {
-          e.stopPropagation();
-          await deleteProjectById(p.id);
-        };
-
-        menu.append(pinBtn, renameBtn, delBtn);
-        wrapper.appendChild(menu);
-      }
-
-      return wrapper;
-    }
-
-    function renderProjectsSidebar() {
-      const pinnedContainer = $('pinnedProjectsList');
-      const recentContainer = $('recentProjectsList');
-
-      const pinnedList = projects.filter((p) => Boolean(p.pinned));
-      const recentList = projects.filter((p) => !Boolean(p.pinned));
-
-      if (!pinnedList.length) {
-        pinnedContainer.innerHTML = `<div class="muted-note">${t('noPinned')}</div>`;
-      } else {
-        pinnedContainer.innerHTML = '';
-        pinnedList.forEach((p) => pinnedContainer.appendChild(buildProjectItem(p)));
-      }
-
-      if (!recentList.length) {
-        recentContainer.innerHTML = `<div class="muted-note">${t('noRecent')}</div>`;
-      } else {
-        recentContainer.innerHTML = '';
-        recentList.forEach((p) => recentContainer.appendChild(buildProjectItem(p)));
-      }
-    }
-
-    function setLanguage(lang) {
-      activeLang = lang;
-      $('activeLangIconBtn').innerHTML = LANG_ICONS[lang] || LANG_ICONS.python;
-      document.querySelectorAll('.lang-option').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
+      document.getElementById("googleAuthBtn").addEventListener("click", async () => {
+        window.DarKoAppBridge.setAuthStatus("جاري التحويل إلى Google...");
+        try {
+          await signInWithRedirect(auth, new GoogleAuthProvider());
+        } catch (e) {
+          window.DarKoAppBridge.setAuthStatus(e.message);
+        }
       });
-      renderHighlight();
-      if (activeProjectId) {
-        const current = projects.find((p) => p.id === activeProjectId);
-        if (current) {
-          current.lang = lang;
-          saveProjectsLocal();
-        }
-      }
-    }
 
-    function esc(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function highlightLine(line) {
-      if (line.length > 2000) return esc(line);
-      let out = '';
-      let i = 0;
-      const keywords = syntaxKeywords[activeLang] || syntaxKeywords.python;
-      const builtins = syntaxBuiltins[activeLang] || new Set();
-
-      while (i < line.length) {
-        const rest = line.slice(i);
-        let m;
-
-        if (activeLang === 'python' && rest.startsWith('#')) {
-          out += '<span class="comment">' + esc(rest) + '</span>';
-          break;
+      document.getElementById("appleAuthBtn").addEventListener("click", async () => {
+        window.DarKoAppBridge.setAuthStatus("جاري التحويل إلى Apple...");
+        try {
+          const provider = new OAuthProvider("apple.com");
+          provider.addScope("email");
+          provider.addScope("name");
+          await signInWithRedirect(auth, provider);
+        } catch (e) {
+          window.DarKoAppBridge.setAuthStatus(e.message);
         }
-        if (activeLang !== 'python' && (rest.startsWith('//') || rest.startsWith('/*'))) {
-          out += '<span class="comment">' + esc(rest) + '</span>';
-          break;
-        }
-        if ((m = rest.match(/^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)/))) {
-          out += '<span class="str">' + esc(m[0]) + '</span>';
-          i += m[0].length;
-          continue;
-        }
-        if ((m = rest.match(/^(?:0[xX][\da-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/))) {
-          out += '<span class="num">' + m[0] + '</span>';
-          i += m[0].length;
-          continue;
-        }
-        if ((m = rest.match(/^[A-Za-z_$][\w$]*/))) {
-          const word = m[0];
-          if (keywords.has(word)) {
-            out += '<span class="kw">' + esc(word) + '</span>';
-          } else if (builtins.has(word)) {
-            out += '<span class="builtin">' + esc(word) + '</span>';
-          } else {
-            out += esc(word);
-          }
-          i += word.length;
-          continue;
-        }
-        if ((m = rest.match(/^(?:===|!==|==|!=|<=|>=|=>|->|\+\+|--|&&|\|\||\+=|-=|\*=|\/=|<<|>>|[+\-*\/%=<>!&|^~:.,;()[\]{}?#])/))) {
-          out += '<span class="op">' + esc(m[0]) + '</span>';
-          i += m[0].length;
-          continue;
-        }
-        out += esc(line[i]);
-        i++;
-      }
-      return out || ' ';
-    }
-
-    function updateLineCountBadge() {
-      const count = $('codeEditor').value.split('\n').length;
-      $('lineCountBadge').textContent = `${count} ${t('linesSuffix')}`;
-    }
-
-    function renderLineNumbers(count) {
-      let html = '';
-      for (let n = 1; n <= count; n++) {
-        html += `<span class="gutter-line">${n}</span>`;
-      }
-      $('lineNumbers').innerHTML = html;
-    }
-
-    let highlightRaf = null;
-    function renderHighlight() {
-      updateLineCountBadge();
-      if (highlightRaf) cancelAnimationFrame(highlightRaf);
-      highlightRaf = requestAnimationFrame(() => {
-        const lines = $('codeEditor').value.split('\n');
-        renderLineNumbers(lines.length);
-        $('codeHighlight').innerHTML = lines.map((l) => `<span class="line" dir="ltr">${highlightLine(l)}</span>`).join('\n');
-        syncEditorScroll();
       });
-    }
 
-    function syncEditorScroll() {
-      $('codeHighlight').scrollTop = $('codeEditor').scrollTop;
-      $('codeHighlight').scrollLeft = $('codeEditor').scrollLeft;
-      $('lineNumbers').scrollTop = $('codeEditor').scrollTop;
-    }
+      document.getElementById("phoneAuthBtn").addEventListener("click", () => {
+        window.DarKoAppBridge.setAuthStatus("ميزة الهاتف تحتاج تفعيل مزود Phone في Firebase.");
+      });
 
-    const pairMap = {
-      '(': ')',
-      '[': ']',
-      '{': '}',
-      "'": "'",
-      '"': '"'
-    };
-    const closingSet = new Set([')', ']', '}', "'", '"']);
-    let lastValue = $('codeEditor').value;
-
-    function insertAtSelection(editor, insertText, cursorOffsetFromInsertStart) {
-      const start = editor.selectionStart;
-      const end = editor.selectionEnd;
-      const val = editor.value;
-      editor.value = val.slice(0, start) + insertText + val.slice(end);
-      const pos = start + cursorOffsetFromInsertStart;
-      editor.setSelectionRange(pos, pos);
-      lastValue = editor.value;
-      renderHighlight();
-      ensureProjectOnFirstType();
-      keepCaretAboveKeyboard();
-    }
-
-    function handleSmartChar(editor, ch) {
-      const start = editor.selectionStart;
-      const end = editor.selectionEnd;
-      const val = editor.value;
-
-      if (start === end && closingSet.has(ch) && val[start] === ch) {
-        editor.setSelectionRange(start + 1, start + 1);
-        keepCaretAboveKeyboard();
-        return;
-      }
-
-      if (pairMap[ch]) {
-        const closer = pairMap[ch];
-        const selected = val.slice(start, end);
-        if (selected.length > 0) {
-          const wrapped = ch + selected + closer;
-          editor.value = val.slice(0, start) + wrapped + val.slice(end);
-          editor.setSelectionRange(start + wrapped.length, start + wrapped.length);
-          lastValue = editor.value;
-          renderHighlight();
-          ensureProjectOnFirstType();
-        } else {
-          insertAtSelection(editor, ch + closer, 1);
-        }
-      } else {
-        insertAtSelection(editor, ch, ch.length);
-      }
-    }
-
-    $('symbolBar').addEventListener('pointerdown', (e) => {
-      const btn = e.target.closest('.sym-btn');
-      if (!btn) return;
-      e.preventDefault();
-      const editor = $('codeEditor');
-      editor.focus();
-      const sym = btn.dataset.sym;
-      if (sym === 'TAB') {
-        insertAtSelection(editor, '    ', 4);
-      } else {
-        handleSmartChar(editor, sym);
-      }
-    });
-
-    $('codeEditor').addEventListener('beforeinput', (e) => {
-      const editor = e.currentTarget;
-      const data = e.data;
-
-      if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph' || data === '\n') {
-        const start = editor.selectionStart;
-        const val = editor.value;
-        const beforeCursor = val.slice(0, start);
-        const lineStart = beforeCursor.lastIndexOf('\n') + 1;
-        const prevLine = beforeCursor.slice(lineStart);
-        const baseIndentMatch = prevLine.match(/^[ \t]*/);
-        const baseIndent = baseIndentMatch ? baseIndentMatch[0] : '';
-        const trimmedPrev = prevLine.replace(/[ \t]+$/, '');
-        const extraIndent = trimmedPrev.endsWith(':') ? '    ' : '';
-        const fullIndent = baseIndent + extraIndent;
-
-        if (fullIndent.length > 0) {
-          e.preventDefault();
-          insertAtSelection(editor, '\n' + fullIndent, 1 + fullIndent.length);
-        }
-        return;
-      }
-
-      if (typeof data === 'string' && data.length === 1) {
-        const start = editor.selectionStart;
-        const end = editor.selectionEnd;
-        const val = editor.value;
-
-        if (start === end && closingSet.has(data) && val[start] === data) {
-          e.preventDefault();
-          editor.setSelectionRange(start + 1, start + 1);
-          keepCaretAboveKeyboard();
+      document.getElementById("emailContinueBtn").addEventListener("click", async () => {
+        const email = (document.getElementById("emailInput").value || "").trim();
+        const pass = document.getElementById("passwordInput").value;
+        if (!email || !pass) {
+          window.DarKoAppBridge.setAuthStatus("أدخل البريد الإلكتروني وكلمة المرور.");
           return;
         }
-
-        if (pairMap[data]) {
-          const opener = data;
-          const closer = pairMap[opener];
-          if (opener === "'" || opener === '"') {
-            const prevChar = val[start - 1] || '';
-            if (prevChar === '\\') return;
-          }
-          e.preventDefault();
-          const selected = val.slice(start, end);
-          if (selected.length > 0) {
-            const wrapped = opener + selected + closer;
-            editor.value = val.slice(0, start) + wrapped + val.slice(end);
-            editor.setSelectionRange(start + wrapped.length, start + wrapped.length);
-            lastValue = editor.value;
-            renderHighlight();
-            ensureProjectOnFirstType();
-          } else {
-            insertAtSelection(editor, opener + closer, 1);
-          }
-        }
-      }
-    });
-
-    function applySmartTyping(editor) {
-      const val = editor.value;
-      const selStart = editor.selectionStart;
-      const selEnd = editor.selectionEnd;
-
-      if (selStart === selEnd && val.length > lastValue.length) {
-        const addedLen = val.length - lastValue.length;
-        const inserted = val.slice(selStart - addedLen, selStart);
-
-        if (inserted === '\n') {
-          const beforeNewline = val.slice(0, selStart - 1);
-          const lineStart = beforeNewline.lastIndexOf('\n') + 1;
-          const prevLine = beforeNewline.slice(lineStart);
-          const baseIndentMatch = prevLine.match(/^[ \t]*/);
-          const baseIndent = baseIndentMatch ? baseIndentMatch[0] : '';
-          const trimmedPrev = prevLine.replace(/[ \t]+$/, '');
-          const extraIndent = trimmedPrev.endsWith(':') ? '    ' : '';
-          const fullIndent = baseIndent + extraIndent;
-
-          if (fullIndent.length > 0) {
-            editor.value = val.slice(0, selStart) + fullIndent + val.slice(selStart);
-            const nextPos = selStart + fullIndent.length;
-            editor.setSelectionRange(nextPos, nextPos);
-          }
-        } else if (addedLen === 1 && pairMap[inserted]) {
-          const opener = inserted;
-          const closer = pairMap[opener];
-          const charAtCursor = val[selStart];
-
-          if (opener === "'" || opener === '"') {
-            const prevChar = val[selStart - 2] || '';
-            const isEscaped = prevChar === '\\';
-            if (!isEscaped && charAtCursor !== opener) {
-              editor.value = val.slice(0, selStart) + closer + val.slice(selStart);
-              editor.setSelectionRange(selStart, selStart);
+        window.DarKoAppBridge.setAuthStatus("جاري تسجيل الدخول...");
+        try {
+          await signInWithEmailAndPassword(auth, email, pass);
+          window.DarKoAppBridge.setAuthStatus("");
+          window.DarKoAppBridge.closeAuthModal();
+        } catch (err) {
+          if (err && err.code === "auth/user-not-found") {
+            try {
+              await createUserWithEmailAndPassword(auth, email, pass);
+              window.DarKoAppBridge.setAuthStatus("");
+              window.DarKoAppBridge.closeAuthModal();
+            } catch (createErr) {
+              window.DarKoAppBridge.setAuthStatus(createErr.message);
             }
           } else {
-            editor.value = val.slice(0, selStart) + closer + val.slice(selStart);
-            editor.setSelectionRange(selStart, selStart);
+            window.DarKoAppBridge.setAuthStatus(err.message);
           }
         }
-      }
-
-      lastValue = editor.value;
-    }
-
-    async function copyEntireCode() {
-      const text = $('codeEditor').value;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (_) {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-      }
-      $('saveStateText').textContent = '✓';
-      setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1500);
-    }
-
-    function downloadCodeAsFile() {
-      const code = $('codeEditor').value || '';
-      const rawTitle = ($('currentProjectTitle').value || 'project').trim();
-      const safeBaseName = rawTitle.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_') || 'darko_project';
-
-      const extMap = {
-        python: 'py',
-        web: 'html',
-        java: 'java',
-        cpp: 'cpp'
-      };
-      const ext = extMap[activeLang] || 'txt';
-      const fileName = safeBaseName.endsWith('.' + ext) ? safeBaseName : `${safeBaseName}.${ext}`;
-
-      const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-      $('saveStateText').textContent = `↓ ${fileName}`;
-      setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1800);
-    }
-
-    const sheet = $('outputSheet');
-    const handle = $('sheetDragHandle');
-    let isDraggingSheet = false;
-    let startY = 0;
-    let startHeight = 0;
-
-    function setSheetHeight(px) {
-      const maxH = Math.max(120, window.innerHeight - 92);
-      const clamped = Math.max(38, Math.min(maxH, px));
-      sheet.style.height = clamped + 'px';
-    }
-
-    function openOutputSheet(defaultHeight = 260) {
-      sheet.classList.add('visible');
-      setSheetHeight(defaultHeight);
-    }
-
-    handle.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
-      isDraggingSheet = true;
-      startY = e.clientY;
-      startHeight = sheet.getBoundingClientRect().height;
-      sheet.classList.add('dragging');
-      handle.setPointerCapture(e.pointerId);
-    });
-
-    handle.addEventListener('pointermove', (e) => {
-      if (!isDraggingSheet) return;
-      setSheetHeight(startHeight + (startY - e.clientY));
-    });
-
-    handle.addEventListener('pointerup', (e) => {
-      if (!isDraggingSheet) return;
-      isDraggingSheet = false;
-      sheet.classList.remove('dragging');
-      if (handle.hasPointerCapture(e.pointerId)) {
-        handle.releasePointerCapture(e.pointerId);
-      }
-    });
-
-    $('sheetMinBtn').addEventListener('click', () => setSheetHeight(38));
-    $('sheetMaxBtn').addEventListener('click', () => setSheetHeight(window.innerHeight - 92));
-    $('sheetCloseBtn').addEventListener('click', () => {
-      sheet.classList.remove('visible');
-      $('webSandboxFrame').srcdoc = '';
-    });
-
-    function runProgram() {
-      const code = $('codeEditor').value;
-      const outBox = $('consoleOutput');
-      const frame = $('webSandboxFrame');
-
-      if (activeLang === 'web') {
-        openOutputSheet(Math.max(340, window.innerHeight * 0.62));
-        outBox.style.display = 'none';
-        frame.classList.add('active');
-        frame.srcdoc = code;
-        return;
-      }
-
-      openOutputSheet(250);
-      frame.classList.remove('active');
-      frame.srcdoc = '';
-      outBox.style.display = 'block';
-      outBox.textContent = '';
-
-      if (activeLang !== 'python') {
-        outBox.textContent = `${activeLang.toUpperCase()} mode active.`;
-        return;
-      }
-
-      Sk.configure({
-        output: (txt) => {
-          outBox.textContent += txt;
-          outBox.scrollTop = outBox.scrollHeight;
-        },
-        read: (x) => {
-          if (!Sk.builtinFiles || !Sk.builtinFiles['files'][x]) {
-            throw new Error("File not found: '" + x + "'");
-          }
-          return Sk.builtinFiles['files'][x];
-        }
       });
 
-      Sk.misceval
-        .asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, code, true))
-        .catch((err) => {
-          outBox.textContent += '\nError: ' + err.toString();
-        });
-    }
-
-    $('optIconPython').innerHTML = LANG_ICONS.python;
-    $('optIconWeb').innerHTML = LANG_ICONS.web;
-    $('optIconJava').innerHTML = LANG_ICONS.java;
-    $('optIconCpp').innerHTML = LANG_ICONS.cpp;
-    setLanguage('python');
-
-    $('accountCardToggle').addEventListener('click', (e) => {
-      e.stopPropagation();
-      setAccountPanelOpen(!accountPanelOpen);
-    });
-
-    $('profilePhotoInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        draftPhotoData = String(reader.result || '');
-        renderAccountUI();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    $('removePhotoBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      draftPhotoData = '';
-      profileData.photo = '';
-      $('profilePhotoInput').value = '';
-      localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
-      renderAccountUI();
-    });
-
-    $('saveProfileBtn').addEventListener('click', async (e) => {
-      e.stopPropagation();
-      const nextName = ($('profileNameInput').value || '').trim();
-      profileData = {
-        name: nextName,
-        photo: draftPhotoData || ''
-      };
-      localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
-
-      if (user && nextName) {
-        try {
-          await updateProfile(user, { displayName: nextName });
-        } catch (_) {}
-      }
-
-      if (db && user) {
-        try {
-          await setDoc(
-            doc(db, 'users', user.uid),
-            {
-              displayName: nextName || user.displayName || '',
-              photoURL: profileData.photo && profileData.photo.length < 350000 ? profileData.photo : (user.photoURL || ''),
-              updatedAt: serverTimestamp()
-            },
-            { merge: true }
-          );
-        } catch (_) {}
-      }
-
-      renderAccountUI();
-      $('saveStateText').textContent = t('profileSaved');
-      setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1600);
-    });
-
-    $('sidebarLogoutBtn').addEventListener('click', async (e) => {
-      e.stopPropagation();
-      setAccountPanelOpen(false);
-      setSidebarOpen(false);
-      try {
-        await signOut(auth);
-      } catch (_) {}
-    });
-
-    $('sidebarLangToggleBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = !$('sidebarLangTable').classList.contains('open');
-      $('sidebarLangTable').classList.toggle('open', open);
-      $('sidebarLangArrow').textContent = open ? '▴' : '▾';
-    });
-
-    document.querySelectorAll('.sidebar-lang-row').forEach((row) => {
-      row.addEventListener('click', (e) => {
-        e.stopPropagation();
-        applyUiLanguage(row.dataset.uiLang);
+      getRedirectResult(auth).catch((e) => {
+        if (e && e.message) window.DarKoAppBridge.setAuthStatus(e.message);
       });
-    });
 
-    $('langArrowBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = !$('langDropdown').classList.contains('open');
-      $('langDropdown').classList.toggle('open', open);
-      $('langArrowBtn').classList.toggle('open', open);
-    });
-
-    document.querySelectorAll('.lang-option').forEach((opt) => {
-      opt.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setLanguage(opt.dataset.lang);
-        $('langDropdown').classList.remove('open');
-        $('langArrowBtn').classList.remove('open');
-      });
-    });
-
-    $('quickMenuBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      $('quickOptionsMenu').classList.toggle('open');
-    });
-
-    document.addEventListener('click', () => {
-      $('langDropdown').classList.remove('open');
-      $('langArrowBtn').classList.remove('open');
-      $('quickOptionsMenu').classList.remove('open');
-      if (expandedProjectMenuId !== null) {
-        expandedProjectMenuId = null;
-        renderProjectsSidebar();
-      }
-    });
-
-    $('sidebarToggleBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = $('projectsSidebar').classList.contains('open');
-      setSidebarOpen(!isOpen);
-    });
-
-    $('closeSidebarBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      setSidebarOpen(false);
-    });
-
-    $('sidebarBackdrop').addEventListener('click', (e) => {
-      e.stopPropagation();
-      setSidebarOpen(false);
-    });
-
-    $('projectsSidebar').addEventListener('click', (e) => {
-      e.stopPropagation();
-    });
-
-    $('optOpenProjects').addEventListener('click', (e) => {
-      e.stopPropagation();
-      $('quickOptionsMenu').classList.remove('open');
-      setSidebarOpen(true);
-    });
-
-    $('optLoadGameDemo').addEventListener('click', (e) => {
-      e.stopPropagation();
-      $('quickOptionsMenu').classList.remove('open');
-      setLanguage('web');
-      $('codeEditor').value = GAME_CANVAS_TEMPLATE;
-      lastValue = GAME_CANVAS_TEMPLATE;
-      renderHighlight();
-      ensureProjectOnFirstType();
-      runProgram();
-    });
-
-    $('optLoad3DDemo').addEventListener('click', (e) => {
-      e.stopPropagation();
-      $('quickOptionsMenu').classList.remove('open');
-      setLanguage('web');
-      $('codeEditor').value = THREE_3D_WORLD_TEMPLATE;
-      lastValue = THREE_3D_WORLD_TEMPLATE;
-      renderHighlight();
-      ensureProjectOnFirstType();
-      runProgram();
-    });
-
-    $('optNewProject').addEventListener('click', createNewProject);
-    $('sidebarNewProjectBtn').addEventListener('click', createNewProject);
-    $('optCopyCode').addEventListener('click', copyEntireCode);
-    $('copyAllBtn').addEventListener('click', copyEntireCode);
-    $('downloadFileBtn').addEventListener('click', downloadCodeAsFile);
-
-    $('optClearCode').addEventListener('click', () => {
-      $('codeEditor').value = '';
-      lastValue = '';
-      renderHighlight();
-      ensureProjectOnFirstType();
-    });
-
-    $('codeEditor').addEventListener('input', (e) => {
-      const target = e.currentTarget;
-      applySmartTyping(target);
-      renderHighlight();
-      ensureProjectOnFirstType();
-      keepCaretAboveKeyboard();
-    });
-
-    $('codeEditor').addEventListener('click', keepCaretAboveKeyboard);
-    $('codeEditor').addEventListener('keyup', keepCaretAboveKeyboard);
-    $('codeEditor').addEventListener('focus', updateViewportHeight);
-    $('codeEditor').addEventListener('scroll', syncEditorScroll);
-
-    $('currentProjectTitle').addEventListener('input', () => {
-      if (!activeProjectId) return;
-      const cur = projects.find((p) => p.id === activeProjectId);
-      if (cur) {
-        cur.title = $('currentProjectTitle').value.trim() || cur.title;
-        saveProjectsLocal();
-        renderProjectsSidebar();
-        syncActiveProjectCloud();
-      }
-    });
-
-    $('runBtn').addEventListener('click', runProgram);
-
-    getRedirectResult(auth).catch((e) => {
-      if ($('authStatusMsg')) $('authStatusMsg').textContent = e.message;
-    });
-
-    $('authOpenBtn').addEventListener('click', () => {
-      if (user) {
-        setSidebarOpen(true);
-        setAccountPanelOpen(true);
-        return;
-      }
-      $('authStatusMsg').textContent = '';
-      $('authModal').classList.add('open');
-    });
-
-    $('closeAuthBtn').addEventListener('click', () => {
-      $('authModal').classList.remove('open');
-    });
-
-    $('googleAuthBtn').addEventListener('click', async () => {
-      $('authStatusMsg').textContent = 'جاري التحويل إلى Google...';
-      try {
-        await signInWithRedirect(auth, new GoogleAuthProvider());
-      } catch (e) {
-        $('authStatusMsg').textContent = e.message;
-      }
-    });
-
-    $('appleAuthBtn').addEventListener('click', async () => {
-      $('authStatusMsg').textContent = 'جاري التحويل إلى Apple...';
-      try {
-        const appleProvider = new OAuthProvider('apple.com');
-        appleProvider.addScope('email');
-        appleProvider.addScope('name');
-        await signInWithRedirect(auth, appleProvider);
-      } catch (e) {
-        $('authStatusMsg').textContent = e.message;
-      }
-    });
-
-    $('phoneAuthBtn').addEventListener('click', () => {
-      $('authStatusMsg').textContent = 'ميزة الهاتف تحتاج تفعيل مزود Phone في Firebase.';
-    });
-
-    $('emailContinueBtn').addEventListener('click', async () => {
-      const email = ($('emailInput').value || '').trim();
-      const pass = $('passwordInput').value;
-      if (!email || !pass) {
-        $('authStatusMsg').textContent = 'أدخل البريد الإلكتروني وكلمة المرور.';
-        return;
-      }
-      $('authStatusMsg').textContent = t('signingIn');
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        $('authStatusMsg').textContent = '';
-        $('authModal').classList.remove('open');
-      } catch (signInErr) {
-        if (signInErr && signInErr.code === 'auth/user-not-found') {
+      onAuthStateChanged(auth, async (u) => {
+        user = u;
+        window.DarKoAppBridge.setAuthUser(u);
+        if (u) {
+          window.DarKoAppBridge.closeAuthModal();
           try {
-            await createUserWithEmailAndPassword(auth, email, pass);
-            $('authStatusMsg').textContent = '';
-            $('authModal').classList.remove('open');
-          } catch (createErr) {
-            $('authStatusMsg').textContent = createErr.message;
-          }
-        } else {
-          $('authStatusMsg').textContent = signInErr.message;
+            const snap = await getDocs(collection(db, "users", u.uid, "projects"));
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, pinned: false, ...d.data() }));
+            if (list.length) window.DarKoAppBridge.mergeCloudProjects(list);
+          } catch (_) {}
         }
-      }
-    });
-
-    onAuthStateChanged(auth, async (u) => {
-      user = u;
-      if (u) {
-        $('authModal').classList.remove('open');
-        if (!profileData.name && u.displayName) {
-          profileData.name = u.displayName;
-          localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
-        }
-        renderAccountUI();
-        try {
-          const snap = await getDocs(collection(db, 'users', u.uid, 'projects'));
-          const cloudList = [];
-          snap.forEach((d) => cloudList.push({ id: d.id, pinned: false, ...d.data() }));
-          if (cloudList.length) {
-            projects = cloudList;
-            saveProjectsLocal();
-            renderProjectsSidebar();
-          }
-        } catch (_) {}
-      } else {
-        setAccountPanelOpen(false);
-        renderAccountUI();
-      }
-    });
-
-    applyUiLanguage(activeUiLang);
-    if (activeProjectId) {
-      const existing = projects.find((p) => p.id === activeProjectId);
-      if (existing) {
-        $('currentProjectTitle').value = existing.title;
-        $('codeEditor').value = existing.code || '';
-        lastValue = $('codeEditor').value;
-        setLanguage(existing.lang || 'python');
+      });
+    } catch (e) {
+      if (window.DarKoAppBridge) {
+        window.DarKoAppBridge.setAuthStatus("تعذر تهيئة Firebase: " + (e && e.message ? e.message : ""));
       }
     }
-    renderHighlight();
-    updateViewportHeight();
   </script>
 </body>
 </html>
