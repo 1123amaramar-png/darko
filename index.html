@@ -1,2513 +1,983 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
-  <title>DarKo Studio</title>
-  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
-  <style>
-    :root {
-      --bg: #07090d;
-      --panel: #10141c;
-      --panel-2: #171d28;
-      --border: #252e3d;
-      --text: #f1f5f9;
-      --muted: #8b96a8;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --run: #1f883d;
-      --run-hover: #269f49;
-      --kw: #ff7b72;
-      --builtin: #79c0ff;
-      --str: #7ee787;
-      --num: #ffa657;
-      --comment: #8b949e;
-      --op: #d2a8ff;
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: var(--bg);
-      color: var(--text);
-      overflow: hidden;
-    }
-
-    .app-shell {
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      max-height: 100dvh;
-      width: 100%;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      overflow: hidden;
-    }
-
-    .app-shell.locked .main-body,
-    .app-shell.locked .top-bar {
-      filter: blur(2px);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .top-bar {
-      height: 48px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 8px;
-      gap: 6px;
-      z-index: 60;
-      flex-shrink: 0;
-      width: 100%;
-    }
-
-    .top-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 0.82rem;
-      white-space: nowrap;
-    }
-
-    button, input {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 6px 8px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    button:hover {
-      border-color: var(--accent);
-    }
-
-    .icon-btn {
-      padding: 6px 8px;
-      font-size: 0.9rem;
-      line-height: 1;
-      flex-shrink: 0;
-      background: var(--panel-2);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-run {
-      background: var(--run);
-      border-color: var(--run-hover);
-      color: #fff;
-      font-weight: 700;
-      padding: 6px 10px;
-      font-size: 0.76rem;
-    }
-
-    .lang-switcher {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 2px 6px;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .lang-icon-btn {
-      background: transparent;
-      border: 0;
-      padding: 1px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 24px;
-      height: 22px;
-    }
-
-    .lang-arrow-btn {
-      background: transparent;
-      border: 0;
-      padding: 1px 3px;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .lang-menu {
-      position: absolute;
-      top: calc(100% + 6px);
-      inset-inline-start: 0;
-      min-width: 165px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px;
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-      z-index: 80;
-    }
-
-    .lang-menu.open {
-      display: flex;
-    }
-
-    .lang-option {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 7px 10px;
-      border-radius: 7px;
-      font-weight: 600;
-    }
-
-    .lang-option:hover, .lang-option.active {
-      background: var(--accent-soft);
-      border-color: rgba(59, 130, 246, 0.45);
-    }
-
-    .menu-wrapper {
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .quick-options-menu {
-      position: absolute;
-      top: calc(100% + 6px);
-      inset-inline-end: 0;
-      min-width: 200px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px;
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-      z-index: 80;
-    }
-
-    .quick-options-menu.open {
-      display: flex;
-    }
-
-    .quick-option-item {
-      text-align: start;
-      background: transparent;
-      border: 0;
-      padding: 8px 10px;
-      border-radius: 7px;
-      width: 100%;
-    }
-
-    .quick-option-item:hover {
-      background: var(--panel-2);
-    }
-
-    .main-body {
-      flex: 1;
-      display: flex;
-      position: relative;
-      overflow: hidden;
-      min-height: 0;
-      width: 100%;
-    }
-
-    .sidebar-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      z-index: 110;
-    }
-
-    .sidebar-backdrop.open {
-      display: block;
-    }
-
-    .drawer-sidebar {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 296px;
-      max-width: 90vw;
-      background: var(--panel);
-      padding: 14px;
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      z-index: 120;
-      overflow-y: auto;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
-    }
-
-    html[dir="ltr"] .drawer-sidebar {
-      left: 0;
-      border-right: 1px solid var(--border);
-    }
-
-    html[dir="rtl"] .drawer-sidebar {
-      right: 0;
-      border-left: 1px solid var(--border);
-    }
-
-    .drawer-sidebar.open {
-      display: flex;
-    }
-
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .account-summary-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      width: 100%;
-      text-align: start;
-    }
-
-    .account-summary-card:hover {
-      border-color: var(--accent);
-    }
-
-    .account-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .avatar-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      font-weight: 700;
-      color: var(--builtin);
-      font-size: 1rem;
-    }
-
-    .avatar-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .account-panel-dropdown {
-      margin-top: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .account-panel-dropdown.open {
-      display: flex;
-    }
-
-    .account-field-label {
-      font-size: 0.74rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .account-input {
-      width: 100%;
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 7px 9px;
-      font-size: 0.82rem;
-    }
-
-    .avatar-trigger-btn {
-      width: 100%;
-      background: var(--panel-2);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      text-align: start;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--builtin);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .account-actions-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn-save-profile {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      flex: 1;
-    }
-
-    .btn-logout-account {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.5);
-      color: #fca5a5;
-      font-weight: 700;
-      flex: 1;
-    }
-
-    .lang-selector-trigger {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-
-    .lang-selector-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .sidebar-lang-table {
-      margin-top: 6px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--bg);
-      display: none;
-      flex-direction: column;
-    }
-
-    .sidebar-lang-table.open {
-      display: flex;
-    }
-
-    .sidebar-lang-row {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid var(--border);
-      border-radius: 0;
-      padding: 9px 12px;
-      text-align: start;
-      font-size: 0.84rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .sidebar-lang-row:last-child {
-      border-bottom: 0;
-    }
-
-    .sidebar-lang-row:hover {
-      background: var(--panel-2);
-    }
-
-    .sidebar-lang-row.active {
-      background: var(--accent-soft);
-      color: var(--builtin);
-    }
-
-    .project-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.85rem;
-    }
-
-    .project-card.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .project-card-name {
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .project-dots-btn {
-      background: transparent;
-      border: 0;
-      padding: 2px 6px;
-      font-size: 1rem;
-      line-height: 1;
-      color: var(--muted);
-    }
-
-    .project-inline-menu {
-      margin-top: 6px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .project-action-item {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      border-radius: 6px;
-      padding: 7px 10px;
-      text-align: start;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .project-action-item:hover {
-      background: var(--accent-soft);
-    }
-
-    .project-action-item.danger {
-      color: #f87171;
-    }
-
-    .editor-column {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      min-width: 0;
-      min-height: 0;
-      width: 100%;
-    }
-
-    .sub-toolbar {
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      padding: 6px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .project-name-input {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      width: 140px;
-      padding: 5px 8px;
-      font-size: 0.82rem;
-      border-radius: 6px;
-    }
-
-    .code-stage {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      background: var(--bg);
-      overflow: hidden;
-      direction: ltr;
-      text-align: left;
-      display: flex;
-    }
-
-    .gutter-col {
-      width: 54px;
-      flex-shrink: 0;
-      background: var(--bg);
-      border-right: 1px solid #263042;
-      padding: 12px 8px 36px 0;
-      font-family: monospace;
-      font-size: 14px;
-      line-height: 24px;
-      color: #6b768a;
-      text-align: right;
-      user-select: none;
-      overflow: hidden;
-    }
-
-    .gutter-line {
-      display: block;
-      height: 24px;
-    }
-
-    .code-canvas-wrap {
-      position: relative;
-      flex: 1;
-      height: 100%;
-      overflow: hidden;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .code-highlight,
-    .code-input,
-    .code-highlight span {
-      font-family: monospace !important;
-      font-size: 14px !important;
-      line-height: 24px !important;
-      letter-spacing: 0 !important;
-      word-spacing: 0 !important;
-      font-weight: 400 !important;
-      font-style: normal !important;
-      font-variant-ligatures: none !important;
-      font-feature-settings: "liga" 0, "calt" 0 !important;
-      tab-size: 4 !important;
-      -moz-tab-size: 4 !important;
-    }
-
-    .code-highlight,
-    .code-input {
-      position: absolute;
-      inset: 0;
-      margin: 0;
-      padding: 12px;
-      white-space: pre;
-      overflow: auto;
-      border: 0;
-      outline: none;
-      width: 100%;
-      height: 100%;
-      direction: ltr;
-      text-align: left;
-      unicode-bidi: isolate;
-    }
-
-    .code-highlight .line {
-      display: block;
-      height: 24px;
-      direction: ltr;
-      text-align: left;
-      unicode-bidi: isolate;
-    }
-
-    .code-highlight {
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .code-input {
-      background: transparent;
-      color: transparent;
-      caret-color: #ffffff;
-      resize: none;
-      z-index: 2;
-    }
-
-    .symbol-bar {
-      height: 36px;
-      background: #131923;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding: 0 4px;
-      flex-shrink: 0;
-      direction: ltr;
-      z-index: 25;
-    }
-
-    .sym-btn {
-      background: transparent;
-      border: 0;
-      border-right: 1px solid #252e3d;
-      border-radius: 0;
-      color: #e2e8f0;
-      font-family: monospace;
-      font-size: 0.9rem;
-      font-weight: 600;
-      height: 24px;
-      flex: 1;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .sym-btn:last-child {
-      border-right: 0;
-    }
-
-    .kw { color: var(--kw); }
-    .builtin { color: var(--builtin); }
-    .str { color: var(--str); }
-    .num { color: var(--num); }
-    .comment { color: var(--comment); }
-    .op { color: var(--op); }
-
-    .bottom-sheet {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 240px;
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      display: none;
-      flex-direction: column;
-      z-index: 30;
-      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
-    }
-
-    .bottom-sheet.visible {
-      display: flex;
-    }
-
-    .drag-handle-zone {
-      height: 38px;
-      background: var(--panel-2);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      flex-shrink: 0;
-    }
-
-    .sheet-title-row {
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .sheet-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .console-output {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px 14px;
-      font-family: monospace;
-      font-size: 0.86rem;
-      white-space: pre-wrap;
-      background: #05070a;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .web-sandbox-frame {
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      background: #0b0f17;
-      display: none;
-    }
-
-    .web-sandbox-frame.active {
-      display: block;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: #07090d;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 150;
-      overflow-y: auto;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .auth-box {
-      width: 100%;
-      max-width: 390px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .auth-provider-btn {
-      width: 100%;
-      padding: 10px 12px;
-      font-weight: 600;
-      text-align: center;
-      background: var(--panel-2);
-    }
-
-    .auth-divider {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin: 2px 0;
-    }
-
-    .auth-submit-btn {
-      width: 100%;
-      padding: 10px 12px;
-      background: #ffffff;
-      color: #0b0e13;
-      font-weight: 700;
-      border-color: #ffffff;
-    }
-
-    .standalone-page {
-      position: fixed;
-      inset: 0;
-      background: #07090d;
-      display: none;
-      flex-direction: column;
-      z-index: 170;
-      overflow-y: auto;
-      padding: 18px;
-    }
-
-    .standalone-page.open {
-      display: flex;
-    }
-
-    .standalone-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
-    }
-
-    .standalone-container {
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .google-account-row {
-      width: 100%;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: start;
-    }
-
-    .google-account-row:hover {
-      border-color: var(--accent);
-      background: var(--panel-2);
-    }
-
-    .google-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--builtin);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .apple-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .setup-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .muted-note {
-      font-size: 0.74rem;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+<title>DarKo Studio</title>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<style>
+:root{--bg:#07090d;--panel:#10141c;--panel-2:#171d28;--border:#252e3d;--text:#f1f5f9;--muted:#8b96a8;--accent:#3b82f6;--accent-soft:rgba(59,130,246,.16);--run:#1f883d;--run-hover:#269f49;--kw:#ff7b72;--builtin:#79c0ff;--str:#7ee787;--num:#ffa657;--comment:#8b949e;--op:#d2a8ff}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--text);overflow:hidden}
+.app-shell{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;width:100%;position:fixed;top:0;left:0;right:0;overflow:hidden}
+.app-shell.locked .main-body,.app-shell.locked .top-bar{filter:blur(2px);pointer-events:none;user-select:none}
+.top-bar{height:48px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 8px;gap:6px;z-index:60;flex-shrink:0;width:100%}
+.top-group{display:flex;align-items:center;gap:6px;min-width:0}
+.brand-title{font-weight:700;font-size:.82rem;white-space:nowrap}
+button,input{background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:6px 8px;font-size:.78rem;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--accent)}
+.icon-btn{padding:6px 8px;font-size:.9rem;line-height:1;flex-shrink:0;background:var(--panel-2);color:var(--text);display:inline-flex;align-items:center;justify-content:center}
+.btn-run{background:var(--run);border-color:var(--run-hover);color:#fff;font-weight:700;padding:6px 10px;font-size:.76rem}
+.lang-switcher{position:relative;display:inline-flex;align-items:center;background:var(--panel-2);border:1px solid var(--border);border-radius:7px;padding:2px 6px;gap:4px;flex-shrink:0}
+.lang-icon-btn{background:transparent;border:0;padding:1px;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px}
+.lang-arrow-btn{background:transparent;border:0;padding:1px 3px;font-size:.75rem;color:var(--muted)}
+.lang-menu,.quick-options-menu{position:absolute;top:calc(100% + 6px);background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:6px;display:none;flex-direction:column;gap:4px;box-shadow:0 12px 28px rgba(0,0,0,.65);z-index:80}
+.lang-menu{inset-inline-start:0;min-width:165px}
+.quick-options-menu{inset-inline-end:0;min-width:200px}
+.lang-menu.open,.quick-options-menu.open{display:flex}
+.lang-option{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:transparent;border:1px solid transparent;padding:7px 10px;border-radius:7px;font-weight:600}
+.lang-option:hover,.lang-option.active{background:var(--accent-soft);border-color:rgba(59,130,246,.45)}
+.menu-wrapper{position:relative;flex-shrink:0}
+.quick-option-item{text-align:start;background:transparent;border:0;padding:8px 10px;border-radius:7px;width:100%}
+.quick-option-item:hover{background:var(--panel-2)}
+.main-body{flex:1;display:flex;position:relative;overflow:hidden;min-height:0;width:100%}
+.sidebar-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:110}
+.sidebar-backdrop.open{display:block}
+.drawer-sidebar{position:fixed;top:0;bottom:0;width:296px;max-width:90vw;background:var(--panel);padding:14px;display:none;flex-direction:column;gap:14px;z-index:120;overflow-y:auto;box-shadow:0 12px 32px rgba(0,0,0,.85)}
+html[dir="ltr"] .drawer-sidebar{left:0;border-right:1px solid var(--border)}
+html[dir="rtl"] .drawer-sidebar{right:0;border-left:1px solid var(--border)}
+.drawer-sidebar.open{display:flex}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px}
+.section-label{font-size:.78rem;color:var(--muted);font-weight:700;margin-bottom:6px}
+.account-summary-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;width:100%;text-align:start}
+.account-summary-card:hover{border-color:var(--accent)}
+.account-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.avatar-circle{width:42px;height:42px;border-radius:50%;background:var(--panel-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-weight:700;color:var(--builtin);font-size:1rem}
+.avatar-circle img{width:100%;height:100%;object-fit:cover;display:block}
+.account-panel-dropdown{margin-top:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;display:none;flex-direction:column;gap:8px}
+.account-panel-dropdown.open{display:flex}
+.account-field-label{font-size:.74rem;color:var(--muted);font-weight:600}
+.account-input{width:100%;background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:7px 9px;font-size:.82rem}
+.avatar-trigger-btn{width:100%;background:var(--panel-2);border:1px dashed var(--border);border-radius:8px;padding:8px 10px;text-align:start;font-size:.8rem;font-weight:600;color:var(--builtin);display:flex;align-items:center;justify-content:space-between}
+.account-actions-row{display:flex;gap:6px;flex-wrap:wrap}
+.btn-save-profile{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;flex:1}
+.btn-logout-account{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.5);color:#fca5a5;font-weight:700;flex:1}
+.lang-selector-trigger{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 10px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:.85rem}
+.lang-selector-left{display:inline-flex;align-items:center;gap:8px}
+.sidebar-lang-table{margin-top:6px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg);display:none;flex-direction:column}
+.sidebar-lang-table.open{display:flex}
+.sidebar-lang-row{width:100%;background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:9px 12px;text-align:start;font-size:.84rem;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.sidebar-lang-row:last-child{border-bottom:0}
+.sidebar-lang-row:hover{background:var(--panel-2)}
+.sidebar-lang-row.active{background:var(--accent-soft);color:var(--builtin)}
+.project-card{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.85rem}
+.project-card.active{border-color:var(--accent);background:var(--accent-soft)}
+.project-card-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;font-weight:600}
+.project-dots-btn{background:transparent;border:0;padding:2px 6px;font-size:1rem;line-height:1;color:var(--muted)}
+.project-inline-menu{margin-top:6px;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:2px}
+.project-action-item{width:100%;background:transparent;border:0;border-radius:6px;padding:7px 10px;text-align:start;font-size:.82rem;font-weight:600}
+.project-action-item:hover{background:var(--accent-soft)}
+.project-action-item.danger{color:#f87171}
+.editor-column{flex:1;display:flex;flex-direction:column;position:relative;min-width:0;min-height:0;width:100%}
+.sub-toolbar{background:var(--panel);border-bottom:1px solid var(--border);padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.project-name-input{background:var(--bg);color:var(--text);border:1px solid var(--border);width:140px;padding:5px 8px;font-size:.82rem;border-radius:6px}
+.code-stage{position:relative;flex:1;min-height:0;background:var(--bg);overflow:hidden;direction:ltr;text-align:left;display:flex}
+.gutter-col{width:54px;flex-shrink:0;background:var(--bg);border-right:1px solid #263042;padding:12px 8px 36px 0;font-family:monospace;font-size:14px;line-height:24px;color:#6b768a;text-align:right;user-select:none;overflow:hidden}
+.gutter-line{display:block;height:24px}
+.code-canvas-wrap{position:relative;flex:1;height:100%;overflow:hidden;direction:ltr;text-align:left}
+.code-highlight,.code-input,.code-highlight span{font-family:monospace!important;font-size:14px!important;line-height:24px!important;letter-spacing:0!important;word-spacing:0!important;font-weight:400!important;font-style:normal!important;font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important;tab-size:4!important;-moz-tab-size:4!important}
+.code-highlight,.code-input{position:absolute;inset:0;margin:0;padding:12px;white-space:pre;overflow:auto;border:0;outline:none;width:100%;height:100%;direction:ltr;text-align:left;unicode-bidi:isolate}
+.code-highlight .line{display:block;height:24px;direction:ltr;text-align:left;unicode-bidi:isolate}
+.code-highlight{pointer-events:none;z-index:1}
+.code-input{background:transparent;color:transparent;caret-color:#fff;resize:none;z-index:2}
+.symbol-bar{height:36px;background:#131923;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding:0 4px;flex-shrink:0;direction:ltr;z-index:25}
+.sym-btn{background:transparent;border:0;border-right:1px solid #252e3d;border-radius:0;color:#e2e8f0;font-family:monospace;font-size:.9rem;font-weight:600;height:24px;flex:1;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.sym-btn:last-child{border-right:0}
+.kw{color:var(--kw)}.builtin{color:var(--builtin)}.str{color:var(--str)}.num{color:var(--num)}.comment{color:var(--comment)}.op{color:var(--op)}
+.err-ln{color:#ff4d4d!important;font-weight:700}
+.code-highlight .line.err-line{background:rgba(255,77,77,.16)}
+.err-word{color:#ff5555!important;background:rgba(255,0,0,.35);text-decoration:underline wavy #ff4d4d}
+.err-hint{margin-top:8px;color:#ff8080;white-space:pre-wrap}
+.bottom-sheet{position:absolute;left:0;right:0;bottom:0;height:var(--sheet-h,25dvh);max-height:95dvh;background:var(--panel);border-top:1px solid var(--border);display:none;flex-direction:column;z-index:30;box-shadow:0 -8px 24px rgba(0,0,0,.55)}
+.bottom-sheet.visible{display:flex}
+.bottom-sheet.full{position:fixed;inset:0;height:100dvh!important;max-height:100dvh;z-index:140}
+.drag-handle-zone{height:30px;background:var(--panel-2);display:flex;align-items:center;justify-content:space-between;padding:0 12px;flex-shrink:0;position:relative;touch-action:none;cursor:ns-resize}
+.drag-handle-zone::before{content:"";position:absolute;left:50%;top:4px;width:36px;height:3px;margin-left:-18px;border-radius:2px;background:#3a4558}
+.sheet-title-row{font-size:.82rem;font-weight:700}
+.sheet-actions{display:flex;align-items:center;gap:4px}
+#sheetExpandBtn,#sheetCloseBtn{background:transparent;border:0;padding:2px 8px;display:inline-flex;align-items:center}
+#sheetCloseBtn{opacity:.6;font-size:.95rem}
+.console-output{flex:1;overflow-y:auto;padding:12px 14px;font-family:monospace;font-size:.86rem;white-space:pre-wrap;background:#05070a;direction:ltr;text-align:left}
+.web-sandbox-frame{flex:1;width:100%;height:100%;border:0;background:#0b0f17;display:none}
+.web-sandbox-frame.active{display:block}
+.modal-overlay{position:fixed;inset:0;background:#07090d;display:none;align-items:center;justify-content:center;padding:16px;z-index:150;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.auth-box{width:100%;max-width:390px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:11px}
+.auth-provider-btn{width:100%;padding:10px 12px;font-weight:600;text-align:center;background:var(--panel-2)}
+.auth-divider{text-align:center;font-size:.78rem;color:var(--muted);margin:2px 0}
+.auth-submit-btn{width:100%;padding:10px 12px;background:#fff;color:#0b0e13;font-weight:700;border-color:#fff}
+.muted-note{font-size:.74rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#authStatusMsg{white-space:normal}
+</style>
 </head>
 <body>
-  <div id="appShell" class="app-shell locked">
-    <header class="top-bar">
-      <div class="top-group">
-        <button id="sidebarToggleBtn" class="icon-btn" type="button" title="القائمة الجانبية">☰</button>
-        <span class="brand-title">DarKo Studio</span>
-
-        <div class="lang-switcher">
-          <button id="activeLangIconBtn" class="lang-icon-btn" type="button" title="اللغة الحالية"></button>
-          <button id="langArrowBtn" class="lang-arrow-btn" type="button" aria-label="تبديل اللغة">▾</button>
-
-          <div id="langDropdown" class="lang-menu">
-            <button class="lang-option active" data-lang="python" type="button">
-              <span id="optIconPython"></span>
-              <span>Python</span>
-            </button>
-            <button class="lang-option" data-lang="web" type="button">
-              <span id="optIconWeb"></span>
-              <span>Web / Game</span>
-            </button>
-            <button class="lang-option" data-lang="java" type="button">
-              <span id="optIconJava"></span>
-              <span>Java</span>
-            </button>
-            <button class="lang-option" data-lang="cpp" type="button">
-              <span id="optIconCpp"></span>
-              <span>C++</span>
-            </button>
-          </div>
+<div id="appShell" class="app-shell locked">
+  <header class="top-bar">
+    <div class="top-group">
+      <button id="sidebarToggleBtn" class="icon-btn" type="button" title="القائمة الجانبية">☰</button>
+      <span class="brand-title">DarKo Studio</span>
+      <div class="lang-switcher">
+        <button id="activeLangIconBtn" class="lang-icon-btn" type="button" title="اللغة الحالية"></button>
+        <button id="langArrowBtn" class="lang-arrow-btn" type="button" aria-label="تبديل اللغة">▾</button>
+        <div id="langDropdown" class="lang-menu">
+          <button class="lang-option active" data-lang="python" type="button"><span id="optIconPython"></span><span>Python</span></button>
+          <button class="lang-option" data-lang="web" type="button"><span id="optIconWeb"></span><span>Web / Game</span></button>
+          <button class="lang-option" data-lang="java" type="button"><span id="optIconJava"></span><span>Java</span></button>
+          <button class="lang-option" data-lang="cpp" type="button"><span id="optIconCpp"></span><span>C++</span></button>
         </div>
       </div>
-
-      <div class="top-group">
-        <button id="runBtn" class="btn-run" type="button">▶ RUN</button>
-        <button id="copyAllBtn" class="icon-btn" type="button" title="نسخ الكود">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="11" height="11" rx="2.5"></rect>
-            <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"></path>
-          </svg>
-        </button>
-        <button id="downloadFileBtn" class="icon-btn" type="button" title="تنزيل الكود كملف">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 4v11"></path>
-            <path d="m7.5 11.5 4.5 4.5 4.5-4.5"></path>
-            <path d="M4 16.5v1A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-1"></path>
-          </svg>
-        </button>
-
-        <div class="menu-wrapper">
-          <button id="quickMenuBtn" class="icon-btn" type="button" title="خيارات سريعة">=</button>
-          <div id="quickOptionsMenu" class="quick-options-menu">
-            <button id="optNewProject" class="quick-option-item" type="button">+ مشروع جديد</button>
-            <button id="optCopyCode" class="quick-option-item" type="button">نسخ كل الكود</button>
-            <button id="optDownloadCode" class="quick-option-item" type="button">تنزيل الكود كملف</button>
-            <button id="optClearCode" class="quick-option-item" type="button">تفريغ المحرر</button>
-            <button id="optOpenProjects" class="quick-option-item" type="button">المشاريع الأخيرة</button>
-          </div>
+    </div>
+    <div class="top-group">
+      <button id="runBtn" class="btn-run" type="button">▶ RUN</button>
+      <button id="copyAllBtn" class="icon-btn" type="button" title="نسخ الكود">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"></path></svg>
+      </button>
+      <button id="downloadFileBtn" class="icon-btn" type="button" title="تنزيل الكود كملف">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7.5 11.5 4.5 4.5 4.5-4.5"></path><path d="M4 16.5v1A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-1"></path></svg>
+      </button>
+      <div class="menu-wrapper">
+        <button id="quickMenuBtn" class="icon-btn" type="button" title="خيارات سريعة">=</button>
+        <div id="quickOptionsMenu" class="quick-options-menu">
+          <button id="optNewProject" class="quick-option-item" type="button">+ مشروع جديد</button>
+          <button id="optCopyCode" class="quick-option-item" type="button">نسخ كل الكود</button>
+          <button id="optDownloadCode" class="quick-option-item" type="button">تنزيل الكود كملف</button>
+          <button id="optClearCode" class="quick-option-item" type="button">تفريغ المحرر</button>
+          <button id="optOpenProjects" class="quick-option-item" type="button">المشاريع الأخيرة</button>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <div class="main-body">
-      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
-
-      <aside id="projectsSidebar" class="drawer-sidebar">
-        <div class="drawer-header">
-          <strong>DarKo Studio</strong>
-          <button id="closeSidebarBtn" class="icon-btn" type="button" aria-label="إغلاق القائمة">✕</button>
-        </div>
-
-        <div>
-          <div id="accountSectionLabel" class="section-label">الحساب</div>
-          <button id="accountCardToggle" class="account-summary-card" type="button" aria-expanded="false">
-            <span class="account-left">
-              <span id="accountAvatarCircle" class="avatar-circle" title="صورة الحساب">D</span>
-              <span style="display: flex; flex-direction: column; min-width: 0; gap: 2px;">
-                <strong id="userDisplayLabel" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem;">DarKo</strong>
-                <span id="userContactLabel" class="muted-note"></span>
-              </span>
+  <div class="main-body">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="projectsSidebar" class="drawer-sidebar">
+      <div class="drawer-header">
+        <strong>DarKo Studio</strong>
+        <button id="closeSidebarBtn" class="icon-btn" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div>
+        <div id="accountSectionLabel" class="section-label">الحساب</div>
+        <button id="accountCardToggle" class="account-summary-card" type="button" aria-expanded="false">
+          <span class="account-left">
+            <span id="accountAvatarCircle" class="avatar-circle" title="صورة الحساب">D</span>
+            <span style="display:flex;flex-direction:column;min-width:0;gap:2px">
+              <strong id="userDisplayLabel" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem">DarKo</strong>
+              <span id="userContactLabel" class="muted-note"></span>
             </span>
-            <span id="accountCardArrow" class="muted-note">▾</span>
-          </button>
-
-          <div id="accountSettingsPanel" class="account-panel-dropdown">
-            <button id="avatarActionBtn" class="avatar-trigger-btn" type="button">
-              <span id="avatarActionText">إضافة صورة بروفايل</span>
-              <span>🖼️</span>
-            </button>
-            <input id="profilePhotoInput" type="file" accept="image/*" style="display: none;" />
-
-            <label for="profileNameInput" class="account-field-label">الاسم</label>
-            <input id="profileNameInput" class="account-input" type="text" placeholder="اكتب اسمك..." />
-
-            <label for="profileUsernameInput" class="account-field-label">اسم المستخدم</label>
-            <input id="profileUsernameInput" class="account-input" type="text" placeholder="@username" />
-
-            <label for="changePasswordInput" class="account-field-label">تغيير كلمة المرور</label>
-            <input id="changePasswordInput" class="account-input" type="password" placeholder="كلمة المرور الجديدة" />
-
-            <div class="account-actions-row">
-              <button id="saveProfileBtn" class="btn-save-profile" type="button">حفظ البيانات</button>
-              <button id="logoutAccountBtn" class="btn-logout-account" type="button">تسجيل الخروج</button>
-            </div>
-            <div id="accountFeedbackMsg" class="muted-note"></div>
+          </span>
+          <span id="accountCardArrow" class="muted-note">▾</span>
+        </button>
+        <div id="accountSettingsPanel" class="account-panel-dropdown">
+          <button id="avatarActionBtn" class="avatar-trigger-btn" type="button"><span id="avatarActionText">إضافة صورة بروفايل</span><span>🖼️</span></button>
+          <input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none" />
+          <label for="profileNameInput" class="account-field-label">الاسم</label>
+          <input id="profileNameInput" class="account-input" type="text" placeholder="اكتب اسمك..." />
+          <label for="profileUsernameInput" class="account-field-label">اسم المستخدم</label>
+          <input id="profileUsernameInput" class="account-input" type="text" placeholder="@username" />
+          <label for="changePasswordInput" class="account-field-label">تغيير كلمة المرور</label>
+          <input id="changePasswordInput" class="account-input" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة" />
+          <div class="account-actions-row">
+            <button id="saveProfileBtn" class="btn-save-profile" type="button">حفظ البيانات</button>
+            <button id="logoutAccountBtn" class="btn-logout-account" type="button">تسجيل الخروج</button>
           </div>
+          <div id="accountFeedbackMsg" class="muted-note"></div>
         </div>
-
-        <div>
-          <button id="sidebarLangToggleBtn" class="lang-selector-trigger" type="button">
-            <span class="lang-selector-left">
-              <span id="sidebarLangLabel">اللغة</span>
-            </span>
-            <span id="sidebarLangArrow">▾</span>
-          </button>
-
-          <div id="sidebarLangTable" class="sidebar-lang-table">
-            <button class="sidebar-lang-row active" data-ui-lang="ar" type="button">
-              <span>العربية</span>
-              <span>✓</span>
-            </button>
-            <button class="sidebar-lang-row" data-ui-lang="en" type="button">
-              <span>English</span>
-              <span></span>
-            </button>
-            <button class="sidebar-lang-row" data-ui-lang="es" type="button">
-              <span>Español</span>
-              <span></span>
-            </button>
-            <button class="sidebar-lang-row" data-ui-lang="ja" type="button">
-              <span>日本語</span>
-              <span></span>
-            </button>
-          </div>
-        </div>
-
-        <button id="sidebarNewProjectBtn" type="button">+ مشروع جديد</button>
-
-        <div>
-          <div id="pinnedSectionLabel" class="section-label">المشاريع المثبتة</div>
-          <div id="pinnedProjectsList" style="display: flex; flex-direction: column; gap: 6px;"></div>
-        </div>
-
-        <div>
-          <div id="recentSectionLabel" class="section-label">المشاريع الأخيرة</div>
-          <div id="recentProjectsList" style="display: flex; flex-direction: column; gap: 6px;"></div>
-        </div>
-      </aside>
-
-      <main class="editor-column">
-        <div class="sub-toolbar">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <input id="currentProjectTitle" class="project-name-input" type="text" value="مشروع 1" />
-            <span id="saveStateText" class="muted-note">جاهز</span>
-          </div>
-          <span id="lineCountBadge" class="muted-note">1 سطر</span>
-        </div>
-
-        <div class="code-stage">
-          <div id="lineNumbers" class="gutter-col" aria-hidden="true"></div>
-          <div class="code-canvas-wrap">
-            <pre id="codeHighlight" class="code-highlight" aria-hidden="true"></pre>
-            <textarea
-              id="codeEditor"
-              class="code-input"
-              dir="ltr"
-              inputmode="verbatim"
-              spellcheck="false"
-              autocomplete="off"
-              autocapitalize="off"
-              autocorrect="off"
-            ></textarea>
-          </div>
-        </div>
-
-        <div id="symbolBar" class="symbol-bar">
-          <button class="sym-btn" type="button" data-sym="TAB">Tab</button>
-          <button class="sym-btn" type="button" data-sym=":">:</button>
-          <button class="sym-btn" type="button" data-sym=";">;</button>
-          <button class="sym-btn" type="button" data-sym="'">'</button>
-          <button class="sym-btn" type="button" data-sym='"'>"</button>
-          <button class="sym-btn" type="button" data-sym="#">#</button>
-          <button class="sym-btn" type="button" data-sym="(">(</button>
-          <button class="sym-btn" type="button" data-sym=")">)</button>
-        </div>
-
-        <section id="outputSheet" class="bottom-sheet">
-          <div class="drag-handle-zone">
-            <span id="outputSheetTitle" class="sheet-title-row">المخرجات</span>
-            <div class="sheet-actions">
-              <button id="sheetCloseBtn" type="button">✕</button>
-            </div>
-          </div>
-          <div id="consoleOutput" class="console-output"></div>
-          <iframe id="webSandboxFrame" class="web-sandbox-frame" sandbox="allow-scripts allow-same-origin"></iframe>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <!-- شاشة تسجيل الدخول الإجبارية الأساسية -->
-  <div id="authModal" class="modal-overlay open">
-    <div class="auth-box">
-      <h2 id="authTitle" style="margin: 0; font-size: 1.2rem; text-align: center;">سجّل الدخول أو أنشئ حساباً</h2>
-      <p id="authSubtitle" class="muted-note" style="margin: 0; text-align: center;">سجّل الدخول للمتابعة إلى DarKo Studio.</p>
-
-      <button id="googleAuthBtn" class="auth-provider-btn" type="button">المتابعة باستخدام حساب Google</button>
-      <button id="appleAuthBtn" class="auth-provider-btn" type="button">المتابعة باستخدام حساب Apple</button>
-      <button id="phoneAuthBtn" class="auth-provider-btn" type="button">المتابعة باستخدام رقم الهاتف</button>
-
-      <div id="authDividerText" class="auth-divider">أو باستخدام البريد الإلكتروني</div>
-      <input id="emailInput" type="email" placeholder="عنوان البريد الإلكتروني" />
-      <input id="passwordInput" type="password" placeholder="كلمة المرور" />
-      <button id="emailContinueBtn" class="auth-submit-btn" type="button">متابعة</button>
-      <div id="authStatusMsg" class="muted-note" style="text-align: center;"></div>
-    </div>
-  </div>
-
-  <!-- صفحة مستقلة لاختيار حساب Google -->
-  <div id="googlePickerScreen" class="standalone-page">
-    <div class="standalone-top">
-      <strong>Google — اختيار حساب</strong>
-      <button id="closeGoogleScreenBtn" type="button">رجوع</button>
-    </div>
-    <div class="standalone-container">
-      <div class="muted-note">اختر حسابك في Google للمتابعة:</div>
-      <div id="googleAccountsList" style="display: flex; flex-direction: column; gap: 8px;"></div>
-      <input id="googleCustomEmailInput" type="email" placeholder="أو أدخل بريد Google آخر (example@gmail.com)" />
-      <button id="googleCustomContinueBtn" class="auth-submit-btn" type="button">متابعة بهذا الحساب</button>
-      <div id="googleScreenMsg" class="muted-note" style="text-align: center;"></div>
-    </div>
-  </div>
-
-  <!-- صفحة مستقلة لتسجيل الدخول بحساب Apple -->
-  <div id="appleSignInScreen" class="standalone-page">
-    <div class="standalone-top">
-      <strong>حساب Apple</strong>
-      <button id="closeAppleScreenBtn" type="button">رجوع</button>
-    </div>
-    <div class="standalone-container">
-      <div class="apple-card">
-        <div style="font-size: 1rem; font-weight: 700; text-align: center;">تسجيل الدخول باستخدام Apple</div>
-        <input id="appleAccountInput" type="text" placeholder="البريد الإلكتروني أو رقم الهاتف" />
-        <button id="appleContinueBtn" class="auth-submit-btn" type="button">متابعة</button>
-        <div id="appleScreenMsg" class="muted-note" style="text-align: center;"></div>
       </div>
-    </div>
-  </div>
-
-  <!-- صفحة مستقلة تماماً للحسابات غير المسجلة: إضافة كلمة المرور واسم المستخدم فقط ثم موافق -->
-  <div id="newAccountSetupScreen" class="standalone-page">
-    <div class="standalone-top">
-      <strong id="setupAccountTitle">إكمال بيانات الحساب</strong>
-      <button id="closeSetupScreenBtn" type="button">رجوع</button>
-    </div>
-    <div class="standalone-container">
-      <div class="setup-card">
-        <div id="setupAccountHint" class="muted-note" style="text-align: center;"></div>
-        <input id="setupPasswordInput" type="password" placeholder="إضافة كلمة المرور" />
-        <input id="setupUsernameInput" type="text" placeholder="إضافة اسم المستخدم" />
-        <button id="setupConfirmBtn" class="auth-submit-btn" type="button">موافق</button>
-        <div id="setupScreenMsg" class="muted-note" style="text-align: center;"></div>
+      <div>
+        <button id="sidebarLangToggleBtn" class="lang-selector-trigger" type="button">
+          <span class="lang-selector-left"><span id="sidebarLangLabel">اللغة</span></span>
+          <span id="sidebarLangArrow">▾</span>
+        </button>
+        <div id="sidebarLangTable" class="sidebar-lang-table">
+          <button class="sidebar-lang-row active" data-ui-lang="ar" type="button"><span>العربية</span><span>✓</span></button>
+          <button class="sidebar-lang-row" data-ui-lang="en" type="button"><span>English</span><span></span></button>
+          <button class="sidebar-lang-row" data-ui-lang="es" type="button"><span>Español</span><span></span></button>
+          <button class="sidebar-lang-row" data-ui-lang="ja" type="button"><span>日本語</span><span></span></button>
+        </div>
       </div>
-    </div>
+      <button id="sidebarNewProjectBtn" type="button">+ مشروع جديد</button>
+      <div><div id="pinnedSectionLabel" class="section-label">المشاريع المثبتة</div><div id="pinnedProjectsList" style="display:flex;flex-direction:column;gap:6px"></div></div>
+      <div><div id="recentSectionLabel" class="section-label">المشاريع الأخيرة</div><div id="recentProjectsList" style="display:flex;flex-direction:column;gap:6px"></div></div>
+    </aside>
+
+    <main class="editor-column">
+      <div class="sub-toolbar">
+        <div style="display:flex;align-items:center;gap:6px">
+          <input id="currentProjectTitle" class="project-name-input" type="text" value="مشروع 1" />
+          <span id="saveStateText" class="muted-note">جاهز</span>
+        </div>
+        <span id="lineCountBadge" class="muted-note">1 سطر</span>
+      </div>
+      <div class="code-stage">
+        <div id="lineNumbers" class="gutter-col" aria-hidden="true"></div>
+        <div class="code-canvas-wrap">
+          <pre id="codeHighlight" class="code-highlight" aria-hidden="true"></pre>
+          <textarea id="codeEditor" class="code-input" dir="ltr" inputmode="verbatim" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+        </div>
+      </div>
+      <div id="symbolBar" class="symbol-bar">
+        <button class="sym-btn" type="button" data-sym="TAB">Tab</button>
+        <button class="sym-btn" type="button" data-sym=":">:</button>
+        <button class="sym-btn" type="button" data-sym=";">;</button>
+        <button class="sym-btn" type="button" data-sym="'">'</button>
+        <button class="sym-btn" type="button" data-sym='"'>"</button>
+        <button class="sym-btn" type="button" data-sym="#">#</button>
+        <button class="sym-btn" type="button" data-sym="(">(</button>
+        <button class="sym-btn" type="button" data-sym=")">)</button>
+      </div>
+      <section id="outputSheet" class="bottom-sheet">
+        <div class="drag-handle-zone">
+          <span id="outputSheetTitle" class="sheet-title-row">المخرجات</span>
+          <div class="sheet-actions">
+            <button id="sheetExpandBtn" type="button" title="تكبير"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="M20 4l-7 7"/><path d="M4 20l7-7"/></svg></button>
+            <button id="sheetCloseBtn" type="button">✕</button>
+          </div>
+        </div>
+        <div id="consoleOutput" class="console-output"></div>
+        <iframe id="webSandboxFrame" class="web-sandbox-frame" sandbox="allow-scripts allow-modals allow-forms allow-pointer-lock" allow="fullscreen"></iframe>
+      </section>
+    </main>
   </div>
-
-  <script>
-    (function () {
-      const $ = (id) => document.getElementById(id);
-
-      const LANG_ICONS = {
-        python: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.5 2 7.8 4 7.8 4V6.1H12.1V6.7H6.1C6.1 6.7 3 6.3 3 11.2C3 16.1 5.7 15.9 5.7 15.9H7.5V13.6C7.5 13.6 7.4 10.6 10.4 10.6H14.7C14.7 10.6 17.5 10.6 17.5 7.9V4.8C17.5 4.8 17.9 2 12 2ZM9.6 3.7C10.1 3.7 10.5 4.1 10.5 4.6C10.5 5.1 10.1 5.5 9.6 5.5C9.1 5.5 8.7 5.1 8.7 4.6C8.7 4.1 9.1 3.7 9.6 3.7Z" fill="#3776AB"/><path d="M12 22C16.5 22 16.2 20 16.2 20V17.9H11.9V17.3H17.9C17.9 17.3 21 17.7 21 12.8C21 7.9 18.3 8.1 18.3 8.1H16.5V10.4C16.5 10.4 16.6 13.4 13.6 13.4H9.3C9.3 13.4 6.5 13.4 6.5 16.1V19.2C6.5 19.2 6.1 22 12 22ZM14.4 20.3C13.9 20.3 13.5 19.9 13.5 19.4C13.5 18.9 13.9 18.5 14.4 18.5C14.9 18.5 15.3 18.9 15.3 19.4C15.3 19.9 14.9 20.3 14.4 20.3Z" fill="#FFD43B"/></svg>`,
-        web: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="#38bdf8" stroke-width="2"/><path d="M9 10L7 12L9 14M15 10L17 12L15 14" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>`,
-        java: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8.5 16.5C8.5 16.5 7.2 17.3 9.4 17.6C12 17.9 13.3 17.8 16.1 17.3C16.1 17.3 16.8 17.7 17.8 18.1C14.2 19.6 9.6 18.9 8.5 16.5Z" fill="#E76F00"/><path d="M15.2 13.2C16.8 14.1 17.6 15.2 16.1 16.3C16.1 16.3 18.4 15.8 17.6 14.2C17.1 13.2 15.2 13.2 15.2 13.2Z" fill="#5382A1"/><path d="M12.3 3C12.3 3 14.6 5.3 12.5 8C10.8 10.1 11.7 11.3 12.5 12.4C10.4 10.5 8.9 9.1 10.4 6.7C11.5 5 12.3 3 12.3 3Z" fill="#E76F00"/></svg>`,
-        cpp: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00599C"/><text x="12" y="15.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">C++</text></svg>`
-      };
-
-      const UI_TRANSLATIONS = {
-        ar: {
-          dir: 'rtl',
-          langAttr: 'ar',
-          account: 'الحساب',
-          language: 'اللغة',
-          newProject: '+ مشروع جديد',
-          pinnedProjects: 'المشاريع المثبتة',
-          recentProjects: 'المشاريع الأخيرة',
-          noPinned: 'لا توجد مشاريع مثبتة.',
-          noRecent: 'لا توجد مشاريع بعد.',
-          defaultProjectPrefix: 'مشروع',
-          ready: 'جاهز',
-          savedAuto: 'محفوظ',
-          pin: 'تثبيت',
-          unpin: 'إلغاء التثبيت',
-          rename: 'إعادة التسمية',
-          delete: 'حذف',
-          renamePrompt: 'أدخل الاسم الجديد للمشروع:',
-          authTitle: 'سجّل الدخول أو أنشئ حساباً',
-          authSubtitle: 'سجّل الدخول للمتابعة إلى DarKo Studio.',
-          googleBtn: 'المتابعة باستخدام حساب Google',
-          appleBtn: 'المتابعة باستخدام حساب Apple',
-          phoneBtn: 'المتابعة باستخدام رقم الهاتف',
-          orEmail: 'أو باستخدام البريد الإلكتروني',
-          emailPlaceholder: 'عنوان البريد الإلكتروني',
-          passwordPlaceholder: 'كلمة المرور',
-          continueBtn: 'متابعة',
-          optNewProject: '+ مشروع جديد',
-          optCopyCode: 'نسخ كل الكود',
-          optDownloadCode: 'تنزيل الكود كملف',
-          optClearCode: 'تفريغ المحرر',
-          optOpenProjects: 'المشاريع الأخيرة',
-          outputTitle: 'المخرجات',
-          linesSuffix: 'سطر',
-          nameLabel: 'الاسم',
-          namePlaceholder: 'اكتب اسمك...',
-          usernameLabel: 'اسم المستخدم',
-          usernamePlaceholder: '@username',
-          changePasswordLabel: 'تغيير كلمة المرور',
-          changePasswordPlaceholder: 'كلمة المرور الجديدة',
-          addAvatarLabel: 'إضافة صورة بروفايل',
-          changeAvatarLabel: 'تغيير صورة البروفايل',
-          saveProfileBtn: 'حفظ البيانات',
-          logoutBtn: 'تسجيل الخروج',
-          passwordAddedMsg: 'تمت إضافة/تحديث كلمة المرور',
-          profileSavedMsg: 'تم حفظ بيانات الحساب'
-        },
-        en: {
-          dir: 'ltr',
-          langAttr: 'en',
-          account: 'Account',
-          language: 'Language',
-          newProject: '+ New Project',
-          pinnedProjects: 'Pinned Projects',
-          recentProjects: 'Recent Projects',
-          noPinned: 'No pinned projects.',
-          noRecent: 'No recent projects yet.',
-          defaultProjectPrefix: 'Project',
-          ready: 'Ready',
-          savedAuto: 'Saved',
-          pin: 'Pin',
-          unpin: 'Unpin',
-          rename: 'Rename',
-          delete: 'Delete',
-          renamePrompt: 'Enter new project name:',
-          authTitle: 'Sign in or create an account',
-          authSubtitle: 'Sign in to continue to DarKo Studio.',
-          googleBtn: 'Continue with Google',
-          appleBtn: 'Continue with Apple',
-          phoneBtn: 'Continue with Phone Number',
-          orEmail: 'Or continue with Email',
-          emailPlaceholder: 'Email address',
-          passwordPlaceholder: 'Password',
-          continueBtn: 'Continue',
-          optNewProject: '+ New Project',
-          optCopyCode: 'Copy All Code',
-          optDownloadCode: 'Download Code File',
-          optClearCode: 'Clear Editor',
-          optOpenProjects: 'Recent Projects',
-          outputTitle: 'Output',
-          linesSuffix: 'lines',
-          nameLabel: 'Name',
-          namePlaceholder: 'Enter your name...',
-          usernameLabel: 'Username',
-          usernamePlaceholder: '@username',
-          changePasswordLabel: 'Change Password',
-          changePasswordPlaceholder: 'New password',
-          addAvatarLabel: 'Add profile photo',
-          changeAvatarLabel: 'Change profile photo',
-          saveProfileBtn: 'Save Profile',
-          logoutBtn: 'Log Out',
-          passwordAddedMsg: 'Password added/updated',
-          profileSavedMsg: 'Profile saved'
-        },
-        es: {
-          dir: 'ltr',
-          langAttr: 'es',
-          account: 'Cuenta',
-          language: 'Idioma',
-          newProject: '+ Nuevo proyecto',
-          pinnedProjects: 'Proyectos fijados',
-          recentProjects: 'Proyectos recientes',
-          noPinned: 'No hay proyectos fijados.',
-          noRecent: 'Aún no hay proyectos recientes.',
-          defaultProjectPrefix: 'Proyecto',
-          ready: 'Listo',
-          savedAuto: 'Guardado',
-          pin: 'Fijar',
-          unpin: 'Desfijar',
-          rename: 'Renombrar',
-          delete: 'Eliminar',
-          renamePrompt: 'Introduce el nuevo nombre del proyecto:',
-          authTitle: 'Inicia sesión o crea una cuenta',
-          authSubtitle: 'Inicia sesión para continuar en DarKo Studio.',
-          googleBtn: 'Continuar con Google',
-          appleBtn: 'Continuar con Apple',
-          phoneBtn: 'Continuar con número de teléfono',
-          orEmail: 'O continuar con correo electrónico',
-          emailPlaceholder: 'Correo electrónico',
-          passwordPlaceholder: 'Contraseña',
-          continueBtn: 'Continuar',
-          optNewProject: '+ Nuevo proyecto',
-          optCopyCode: 'Copiar todo el código',
-          optDownloadCode: 'Descargar archivo de código',
-          optClearCode: 'Limpiar editor',
-          optOpenProjects: 'Proyectos recientes',
-          outputTitle: 'Salida',
-          linesSuffix: 'líneas',
-          nameLabel: 'Nombre',
-          namePlaceholder: 'Escribe tu nombre...',
-          usernameLabel: 'Nombre de usuario',
-          usernamePlaceholder: '@username',
-          changePasswordLabel: 'Cambiar contraseña',
-          changePasswordPlaceholder: 'Nueva contraseña',
-          addAvatarLabel: 'Añadir foto de perfil',
-          changeAvatarLabel: 'Cambiar foto de perfil',
-          saveProfileBtn: 'Guardar datos',
-          logoutBtn: 'Cerrar sesión',
-          passwordAddedMsg: 'Contraseña añadida/actualizada',
-          profileSavedMsg: 'Perfil guardado'
-        },
-        ja: {
-          dir: 'ltr',
-          langAttr: 'ja',
-          account: 'アカウント',
-          language: '言語',
-          newProject: '+ 新規プロジェクト',
-          pinnedProjects: 'ピン留めされたプロジェクト',
-          recentProjects: '最近のプロジェクト',
-          noPinned: 'ピン留めされたプロジェクトはありません。',
-          noRecent: '最近のプロジェクトはまだありません。',
-          defaultProjectPrefix: 'プロジェクト',
-          ready: '準備完了',
-          savedAuto: '保存済み',
-          pin: 'ピン留め',
-          unpin: 'ピン留め解除',
-          rename: '名前を変更',
-          delete: '削除',
-          renamePrompt: '新しいプロジェクト名を入力してください:',
-          authTitle: 'ログインまたはアカウント作成',
-          authSubtitle: 'DarKo Studio に進むにはログインしてください。',
-          googleBtn: 'Googleアカウントで続行',
-          appleBtn: 'Appleで続行',
-          phoneBtn: '電話番号で続行',
-          orEmail: 'またはメールアドレスで続行',
-          emailPlaceholder: 'メールアドレス',
-          passwordPlaceholder: 'パスワード',
-          continueBtn: '続行',
-          optNewProject: '+ 新規プロジェクト',
-          optCopyCode: 'すべてのコードをコピー',
-          optDownloadCode: 'コードファイルをダウンロード',
-          optClearCode: 'エディタをクリア',
-          optOpenProjects: '最近のプロジェクト',
-          outputTitle: '出力',
-          linesSuffix: '行',
-          nameLabel: '名前',
-          namePlaceholder: '名前を入力...',
-          usernameLabel: 'ユーザー名',
-          usernamePlaceholder: '@username',
-          changePasswordLabel: 'パスワードを変更',
-          changePasswordPlaceholder: '新しいパスワード',
-          addAvatarLabel: 'プロフィール写真を追加',
-          changeAvatarLabel: 'プロフィール写真を変更',
-          saveProfileBtn: '保存する',
-          logoutBtn: 'ログアウト',
-          passwordAddedMsg: 'パスワードを設定しました',
-          profileSavedMsg: '保存しました'
-        }
-      };
-
-      const keywordsByLang = {
-        python: new Set(['False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try', 'while', 'with', 'yield']),
-        web: new Set(['const', 'let', 'var', 'function', 'return', 'if', 'else', 'for', 'while', 'switch', 'case', 'break', 'continue', 'class', 'extends', 'import', 'export', 'default', 'async', 'await', 'new', 'try', 'catch', 'throw']),
-        java: new Set(['abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char', 'class', 'const', 'continue', 'default', 'do', 'double', 'else', 'enum', 'extends', 'final', 'finally', 'float', 'for', 'goto', 'if', 'implements', 'import', 'instanceof', 'int', 'interface', 'long', 'native', 'new', 'package', 'private', 'protected', 'public', 'return', 'short', 'static', 'strictfp', 'super', 'switch', 'synchronized', 'this', 'throw', 'throws', 'transient', 'try', 'void', 'volatile', 'while', 'true', 'false', 'null']),
-        cpp: new Set(['auto', 'bool', 'break', 'case', 'catch', 'char', 'class', 'const', 'continue', 'default', 'delete', 'do', 'double', 'else', 'enum', 'explicit', 'export', 'extern', 'false', 'float', 'for', 'friend', 'goto', 'if', 'inline', 'int', 'long', 'mutable', 'namespace', 'new', 'nullptr', 'operator', 'private', 'protected', 'public', 'return', 'short', 'signed', 'sizeof', 'static', 'struct', 'switch', 'template', 'this', 'throw', 'true', 'typedef', 'typename', 'union', 'unsigned', 'using', 'virtual', 'void', 'volatile', 'while'])
-      };
-
-      const builtinsByLang = {
-        python: new Set(['print', 'input', 'len', 'range', 'int', 'str', 'float', 'list', 'dict', 'set', 'tuple', 'sum', 'min', 'max', 'abs', 'open', 'enumerate', 'zip', 'map', 'filter', 'sorted', 'type', 'super', 'self']),
-        web: new Set(['document', 'window', 'console', 'requestAnimationFrame', 'Math', 'Array']),
-        java: new Set(['System', 'String', 'Integer', 'Boolean', 'Double', 'Float', 'Math', 'Object', 'Scanner']),
-        cpp: new Set(['cout', 'cin', 'cerr', 'endl', 'string', 'vector', 'std'])
-      };
-
-      let activeUiLang = localStorage.getItem('darko_studio_ui_lang_v1') || 'ar';
-      let activeLang = 'python';
-      let sessionAuth = JSON.parse(localStorage.getItem('darko_studio_auth_session_v1') || 'null');
-      let registeredAccounts = JSON.parse(localStorage.getItem('darko_studio_registered_accounts_v1') || '[]');
-      let googleDeviceAccounts = JSON.parse(localStorage.getItem('darko_studio_google_accounts_v1') || '[]');
-      let profileData = JSON.parse(localStorage.getItem('darko_studio_profile_v1') || '{"name":"","username":"","photo":"","passwordSet":false}');
-      let draftPhotoData = profileData.photo || '';
-      let pendingNewAccount = null;
-      let accountPanelOpen = false;
-      let expandedProjectMenuId = null;
-
-      let projects = JSON.parse(localStorage.getItem('darko_studio_projects_v1') || '[]').map((p) => ({
-        ...p,
-        pinned: Boolean(p.pinned)
-      }));
-      let activeProjectId = localStorage.getItem('darko_studio_active_id_v1') || null;
-      let lastValue = '';
-
-      function t(key) {
-        const pack = UI_TRANSLATIONS[activeUiLang] || UI_TRANSLATIONS.ar;
-        return pack[key] !== undefined ? pack[key] : UI_TRANSLATIONS.ar[key];
-      }
-
-      function esc(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function isAuthenticated() {
-        return Boolean(sessionAuth && (sessionAuth.email || sessionAuth.phone || sessionAuth.provider));
-      }
-
-      function closeAllStandaloneScreens() {
-        $('googlePickerScreen').classList.remove('open');
-        $('appleSignInScreen').classList.remove('open');
-        $('newAccountSetupScreen').classList.remove('open');
-      }
-
-      function syncLockState() {
-        const loggedIn = isAuthenticated();
-        $('appShell').classList.toggle('locked', !loggedIn);
-        $('authModal').classList.toggle('open', !loggedIn);
-        if (loggedIn) {
-          closeAllStandaloneScreens();
-        } else {
-          $('projectsSidebar').classList.remove('open');
-          $('sidebarBackdrop').classList.remove('open');
-          accountPanelOpen = false;
-          $('accountSettingsPanel').classList.remove('open');
-        }
-      }
-
-      function findRegisteredAccount(identifier) {
-        const target = (identifier || '').toLowerCase().trim();
-        if (!target) return null;
-        return registeredAccounts.find((a) => (a.email || '').toLowerCase().trim() === target || (a.phone || '').toLowerCase().trim() === target) || null;
-      }
-
-      function saveRegisteredAccount(entry) {
-        const key = (entry.email || entry.phone || '').toLowerCase().trim();
-        if (!key) return;
-        const idx = registeredAccounts.findIndex((a) => (a.email || a.phone || '').toLowerCase().trim() === key);
-        const record = {
-          provider: entry.provider || 'email',
-          email: entry.email || '',
-          phone: entry.phone || '',
-          username: entry.username || '',
-          password: entry.password || ''
-        };
-        if (idx !== -1) {
-          registeredAccounts[idx] = { ...registeredAccounts[idx], ...record };
-        } else {
-          registeredAccounts.unshift(record);
-        }
-        localStorage.setItem('darko_studio_registered_accounts_v1', JSON.stringify(registeredAccounts));
-
-        if (record.email && record.email.toLowerCase().endsWith('@gmail.com')) {
-          const gIdx = googleDeviceAccounts.findIndex((g) => g.toLowerCase() === record.email.toLowerCase());
-          if (gIdx === -1) {
-            googleDeviceAccounts.unshift(record.email);
-            localStorage.setItem('darko_studio_google_accounts_v1', JSON.stringify(googleDeviceAccounts));
-          }
-        }
-      }
-
-      function openNewAccountSetup(payload) {
-        pendingNewAccount = payload;
-        $('setupPasswordInput').value = payload.password || '';
-        $('setupUsernameInput').value = payload.username || '';
-        $('setupScreenMsg').textContent = '';
-        $('setupAccountHint').textContent = payload.email || payload.phone || '';
-        closeAllStandaloneScreens();
-        $('newAccountSetupScreen').classList.add('open');
-      }
-
-      function completeSignIn(authPayload) {
-        sessionAuth = {
-          provider: authPayload.provider || 'email',
-          email: authPayload.email || '',
-          phone: authPayload.phone || '',
-          username: authPayload.username || '',
-          loggedInAt: Date.now()
-        };
-        localStorage.setItem('darko_studio_auth_session_v1', JSON.stringify(sessionAuth));
-        if (authPayload.username) {
-          profileData.username = authPayload.username;
-          localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
-        }
-        pendingNewAccount = null;
-        $('authStatusMsg').textContent = '';
-        syncLockState();
-        renderAccountUI();
-      }
-
-      function performSignOut() {
-        sessionAuth = null;
-        localStorage.removeItem('darko_studio_auth_session_v1');
-        $('emailInput').value = '';
-        $('passwordInput').value = '';
-        $('authStatusMsg').textContent = '';
-        syncLockState();
-      }
-
-      function openGooglePickerPage() {
-        $('googleCustomEmailInput').value = '';
-        $('googleScreenMsg').textContent = '';
-        const listBox = $('googleAccountsList');
-        listBox.innerHTML = '';
-
-        googleDeviceAccounts.forEach((mail) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'google-account-row';
-          const initial = (mail.trim()[0] || 'G').toUpperCase();
-          btn.innerHTML = '<span class="google-badge">' + esc(initial) + '</span><span>' + esc(mail) + '</span>';
-          btn.onclick = () => {
-            const existing = findRegisteredAccount(mail);
-            if (existing) {
-              completeSignIn({
-                provider: 'google',
-                email: existing.email || mail,
-                username: existing.username || ''
-              });
-            } else {
-              openNewAccountSetup({ provider: 'google', email: mail });
-            }
-          };
-          listBox.appendChild(btn);
-        });
-
-        closeAllStandaloneScreens();
-        $('googlePickerScreen').classList.add('open');
-      }
-
-      function openAppleSignInPage() {
-        $('appleAccountInput').value = '';
-        $('appleScreenMsg').textContent = '';
-        closeAllStandaloneScreens();
-        $('appleSignInScreen').classList.add('open');
-      }
-
-      function getContactIdentifier() {
-        if (sessionAuth && sessionAuth.email) return sessionAuth.email;
-        if (sessionAuth && sessionAuth.phone) return sessionAuth.phone;
-        if (sessionAuth && sessionAuth.provider) return sessionAuth.provider.toUpperCase();
-        return '';
-      }
-
-      function getActiveDisplayName() {
-        if (profileData.name && profileData.name.trim()) return profileData.name.trim();
-        if (profileData.username && profileData.username.trim()) return profileData.username.trim();
-        if (sessionAuth && sessionAuth.username) return sessionAuth.username;
-        const contact = getContactIdentifier();
-        if (contact && contact.includes('@')) return contact.split('@')[0];
-        return 'DarKo';
-      }
-
-      function getInitialLetter() {
-        const contact = getContactIdentifier();
-        if (contact) return contact.trim()[0].toUpperCase();
-        const name = getActiveDisplayName();
-        return (name.trim()[0] || 'D').toUpperCase();
-      }
-
-      function renderAccountUI() {
-        const contact = getContactIdentifier();
-        const name = getActiveDisplayName();
-        $('userDisplayLabel').textContent = name;
-        $('userContactLabel').textContent = contact;
-
-        const photoSrc = draftPhotoData || profileData.photo || '';
-        const avatar = $('accountAvatarCircle');
-        if (photoSrc) {
-          avatar.innerHTML = '<img src="' + photoSrc + '" alt="Avatar" />';
-          $('avatarActionText').textContent = t('changeAvatarLabel');
-        } else {
-          avatar.textContent = getInitialLetter();
-          $('avatarActionText').textContent = t('addAvatarLabel');
-        }
-
-        if (document.activeElement !== $('profileNameInput')) {
-          $('profileNameInput').value = profileData.name || '';
-        }
-        if (document.activeElement !== $('profileUsernameInput')) {
-          $('profileUsernameInput').value = profileData.username || '';
-        }
-      }
-
-      function setAccountPanelOpen(open) {
-        if (!isAuthenticated()) return;
-        accountPanelOpen = Boolean(open);
-        $('accountSettingsPanel').classList.toggle('open', accountPanelOpen);
-        $('accountCardToggle').setAttribute('aria-expanded', String(accountPanelOpen));
-        $('accountCardArrow').textContent = accountPanelOpen ? '▴' : '▾';
-        if (accountPanelOpen) {
-          draftPhotoData = profileData.photo || '';
-          $('accountFeedbackMsg').textContent = '';
-          renderAccountUI();
-        }
-      }
-
-      function setSidebarOpen(open) {
-        if (open && !isAuthenticated()) {
-          syncLockState();
-          return;
-        }
-        if (open) {
-          $('codeEditor').blur();
-        } else {
-          expandedProjectMenuId = null;
-        }
-        $('projectsSidebar').classList.toggle('open', open);
-        $('sidebarBackdrop').classList.toggle('open', open);
-        renderProjectsSidebar();
-        renderAccountUI();
-      }
-
-      function saveProjectsLocal() {
-        try {
-          localStorage.setItem('darko_studio_projects_v1', JSON.stringify(projects));
-          if (activeProjectId) {
-            localStorage.setItem('darko_studio_active_id_v1', activeProjectId);
-          }
-        } catch (_) {}
-      }
-
-      function updateLineCountBadge() {
-        const linesCount = $('codeEditor').value.split('\n').length;
-        $('lineCountBadge').textContent = linesCount + ' ' + t('linesSuffix');
-      }
-
-      function renderLineNumbers(count) {
-        let html = '';
-        for (let n = 1; n <= count; n++) {
-          html += '<span class="gutter-line">' + n + '</span>';
-        }
-        $('lineNumbers').innerHTML = html;
-      }
-
-      function highlightLine(line) {
-        if (line.length > 2000) return esc(line);
-        let out = '';
-        let i = 0;
-        const kwSet = keywordsByLang[activeLang] || keywordsByLang.python;
-        const biSet = builtinsByLang[activeLang] || new Set();
-
-        while (i < line.length) {
-          const rest = line.slice(i);
-          let m;
-
-          if (activeLang === 'python' && rest.startsWith('#')) {
-            out += '<span class="comment">' + esc(rest) + '</span>';
-            break;
-          }
-          if (activeLang !== 'python' && (rest.startsWith('//') || rest.startsWith('/*'))) {
-            out += '<span class="comment">' + esc(rest) + '</span>';
-            break;
-          }
-          if ((m = rest.match(/^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)/))) {
-            out += '<span class="str">' + esc(m[0]) + '</span>';
-            i += m[0].length;
-            continue;
-          }
-          if ((m = rest.match(/^(?:0[xX][\da-fA-F]+|\d+(?:\.\d+)?)/))) {
-            out += '<span class="num">' + m[0] + '</span>';
-            i += m[0].length;
-            continue;
-          }
-          if ((m = rest.match(/^[A-Za-z_$][\w$]*/))) {
-            const word = m[0];
-            if (kwSet.has(word)) {
-              out += '<span class="kw">' + esc(word) + '</span>';
-            } else if (biSet.has(word)) {
-              out += '<span class="builtin">' + esc(word) + '</span>';
-            } else {
-              out += esc(word);
-            }
-            i += word.length;
-            continue;
-          }
-          if ((m = rest.match(/^(?:===|!==|==|!=|<=|>=|=>|->|\+\+|--|&&|\|\||\+=|-=|\*=|\/=|[+\-*\/%=<>!&|^~:.,;()[\]{}?#])/))) {
-            out += '<span class="op">' + esc(m[0]) + '</span>';
-            i += m[0].length;
-            continue;
-          }
-          out += esc(line[i]);
-          i += 1;
-        }
-        return out || ' ';
-      }
-
-      function syncEditorScroll() {
-        $('codeHighlight').scrollTop = $('codeEditor').scrollTop;
-        $('codeHighlight').scrollLeft = $('codeEditor').scrollLeft;
-        $('lineNumbers').scrollTop = $('codeEditor').scrollTop;
-      }
-
-      function renderHighlight() {
-        updateLineCountBadge();
-        const lines = $('codeEditor').value.split('\n');
-        renderLineNumbers(lines.length);
-        $('codeHighlight').innerHTML = lines.map((l) => '<span class="line" dir="ltr">' + highlightLine(l) + '</span>').join('\n');
-        syncEditorScroll();
-      }
-
-      function ensureProjectOnFirstType() {
-        if (!isAuthenticated()) return;
-        const text = $('codeEditor').value;
-        if (!text.trim()) return;
-        if (!activeProjectId) {
-          const id = 'proj_' + Date.now();
-          const title = $('currentProjectTitle').value.trim() || (t('defaultProjectPrefix') + ' 1');
-          projects.unshift({ id: id, title: title, lang: activeLang, code: text, pinned: false });
-          activeProjectId = id;
-          $('currentProjectTitle').value = title;
-        } else {
-          const idx = projects.findIndex((p) => p.id === activeProjectId);
-          if (idx !== -1) {
-            projects[idx].code = text;
-            projects[idx].lang = activeLang;
-            projects[idx].title = $('currentProjectTitle').value.trim() || projects[idx].title;
-          }
-        }
-        saveProjectsLocal();
-        renderProjectsSidebar();
-        $('saveStateText').textContent = t('savedAuto');
-        if (window.DarKoCloud && window.DarKoCloud.syncActive) {
-          window.DarKoCloud.syncActive();
-        }
-      }
-
-      function createNewProject() {
-        if (!isAuthenticated()) return;
-        const id = 'proj_' + Date.now();
-        const title = t('defaultProjectPrefix') + ' ' + (projects.length + 1);
-        projects.unshift({ id: id, title: title, lang: activeLang, code: '', pinned: false });
-        activeProjectId = id;
-        expandedProjectMenuId = null;
-        $('currentProjectTitle').value = title;
-        $('codeEditor').value = '';
-        lastValue = '';
-        renderHighlight();
-        saveProjectsLocal();
-        renderProjectsSidebar();
-        $('saveStateText').textContent = title + ' — ' + t('ready');
-      }
-
-      function openProjectById(id) {
-        if (!isAuthenticated()) return;
-        const found = projects.find((p) => p.id === id);
-        if (!found) return;
-        activeProjectId = found.id;
-        expandedProjectMenuId = null;
-        setLanguage(found.lang || 'python');
-        $('currentProjectTitle').value = found.title;
-        $('codeEditor').value = found.code || '';
-        lastValue = $('codeEditor').value;
-        renderHighlight();
-        saveProjectsLocal();
-        renderProjectsSidebar();
-        setSidebarOpen(false);
-      }
-
-      function deleteProjectById(id) {
-        if (!isAuthenticated()) return;
-        projects = projects.filter((p) => p.id !== id);
-        if (expandedProjectMenuId === id) expandedProjectMenuId = null;
-        if (activeProjectId === id) {
-          activeProjectId = projects[0] ? projects[0].id : null;
-          if (activeProjectId) {
-            openProjectById(activeProjectId);
-          } else {
-            $('currentProjectTitle').value = t('defaultProjectPrefix') + ' 1';
-            $('codeEditor').value = '';
-            lastValue = '';
-            renderHighlight();
-          }
-        }
-        saveProjectsLocal();
-        renderProjectsSidebar();
-        if (window.DarKoCloud && window.DarKoCloud.deleteProject) {
-          window.DarKoCloud.deleteProject(id);
-        }
-      }
-
-      function buildProjectItem(p) {
-        const wrapper = document.createElement('div');
-        wrapper.style.display = 'flex';
-        wrapper.style.flexDirection = 'column';
-
-        const row = document.createElement('div');
-        row.className = 'project-card' + (p.id === activeProjectId ? ' active' : '');
-
-        const nameEl = document.createElement('div');
-        nameEl.className = 'project-card-name';
-        nameEl.textContent = p.title;
-        nameEl.onclick = () => openProjectById(p.id);
-
-        const dotsBtn = document.createElement('button');
-        dotsBtn.type = 'button';
-        dotsBtn.className = 'project-dots-btn';
-        dotsBtn.textContent = '⋮';
-        dotsBtn.onclick = (e) => {
-          e.stopPropagation();
-          expandedProjectMenuId = expandedProjectMenuId === p.id ? null : p.id;
-          renderProjectsSidebar();
-        };
-
-        row.append(nameEl, dotsBtn);
-        wrapper.appendChild(row);
-
-        if (expandedProjectMenuId === p.id) {
-          const menu = document.createElement('div');
-          menu.className = 'project-inline-menu';
-
-          const pinBtn = document.createElement('button');
-          pinBtn.type = 'button';
-          pinBtn.className = 'project-action-item';
-          pinBtn.textContent = p.pinned ? t('unpin') : t('pin');
-          pinBtn.onclick = (e) => {
-            e.stopPropagation();
-            p.pinned = !p.pinned;
-            expandedProjectMenuId = null;
-            saveProjectsLocal();
-            renderProjectsSidebar();
-            if (window.DarKoCloud && window.DarKoCloud.syncProject) {
-              window.DarKoCloud.syncProject(p);
-            }
-          };
-
-          const renameBtn = document.createElement('button');
-          renameBtn.type = 'button';
-          renameBtn.className = 'project-action-item';
-          renameBtn.textContent = t('rename');
-          renameBtn.onclick = (e) => {
-            e.stopPropagation();
-            const nextName = window.prompt(t('renamePrompt'), p.title);
-            if (nextName && nextName.trim()) {
-              p.title = nextName.trim();
-              if (activeProjectId === p.id) {
-                $('currentProjectTitle').value = p.title;
-              }
-              expandedProjectMenuId = null;
-              saveProjectsLocal();
-              renderProjectsSidebar();
-              if (window.DarKoCloud && window.DarKoCloud.syncProject) {
-                window.DarKoCloud.syncProject(p);
-              }
-            }
-          };
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'project-action-item danger';
-          delBtn.textContent = t('delete');
-          delBtn.onclick = (e) => {
-            e.stopPropagation();
-            deleteProjectById(p.id);
-          };
-
-          menu.append(pinBtn, renameBtn, delBtn);
-          wrapper.appendChild(menu);
-        }
-
-        return wrapper;
-      }
-
-      function renderProjectsSidebar() {
-        const pinnedBox = $('pinnedProjectsList');
-        const recentBox = $('recentProjectsList');
-        const pinned = projects.filter((p) => Boolean(p.pinned));
-        const recent = projects.filter((p) => !Boolean(p.pinned));
-
-        pinnedBox.innerHTML = pinned.length ? '' : '<div class="muted-note">' + t('noPinned') + '</div>';
-        pinned.forEach((p) => pinnedBox.appendChild(buildProjectItem(p)));
-
-        recentBox.innerHTML = recent.length ? '' : '<div class="muted-note">' + t('noRecent') + '</div>';
-        recent.forEach((p) => recentBox.appendChild(buildProjectItem(p)));
-      }
-
-      function setLanguage(lang) {
-        activeLang = LANG_ICONS[lang] ? lang : 'python';
-        $('activeLangIconBtn').innerHTML = LANG_ICONS[activeLang];
-        document.querySelectorAll('.lang-option').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.lang === activeLang);
-        });
-        renderHighlight();
-        if (activeProjectId) {
-          const cur = projects.find((p) => p.id === activeProjectId);
-          if (cur) {
-            cur.lang = activeLang;
-            saveProjectsLocal();
-          }
-        }
-      }
-
-      function applyUiLanguage(langCode) {
-        activeUiLang = UI_TRANSLATIONS[langCode] ? langCode : 'ar';
-        localStorage.setItem('darko_studio_ui_lang_v1', activeUiLang);
-        const pack = UI_TRANSLATIONS[activeUiLang];
-
-        document.documentElement.lang = pack.langAttr;
-        document.documentElement.dir = pack.dir;
-
-        $('accountSectionLabel').textContent = pack.account;
-        $('sidebarLangLabel').textContent = pack.language;
-        $('sidebarNewProjectBtn').textContent = pack.newProject;
-        $('pinnedSectionLabel').textContent = pack.pinnedProjects;
-        $('recentSectionLabel').textContent = pack.recentProjects;
-        $('saveStateText').textContent = pack.ready;
-        $('outputSheetTitle').textContent = pack.outputTitle;
-
-        document.querySelector('label[for="profileNameInput"]').textContent = pack.nameLabel;
-        $('profileNameInput').placeholder = pack.namePlaceholder;
-        document.querySelector('label[for="profileUsernameInput"]').textContent = pack.usernameLabel;
-        $('profileUsernameInput').placeholder = pack.usernamePlaceholder;
-        document.querySelector('label[for="changePasswordInput"]').textContent = pack.changePasswordLabel;
-        $('changePasswordInput').placeholder = pack.changePasswordPlaceholder;
-        $('saveProfileBtn').textContent = pack.saveProfileBtn;
-        $('logoutAccountBtn').textContent = pack.logoutBtn;
-
-        $('authTitle').textContent = pack.authTitle;
-        $('authSubtitle').textContent = pack.authSubtitle;
-        $('googleAuthBtn').textContent = pack.googleBtn;
-        $('appleAuthBtn').textContent = pack.appleBtn;
-        $('phoneAuthBtn').textContent = pack.phoneBtn;
-        $('authDividerText').textContent = pack.orEmail;
-        $('emailInput').placeholder = pack.emailPlaceholder;
-        $('passwordInput').placeholder = pack.passwordPlaceholder;
-        $('emailContinueBtn').textContent = pack.continueBtn;
-
-        $('optNewProject').textContent = pack.optNewProject;
-        $('optCopyCode').textContent = pack.optCopyCode;
-        $('optDownloadCode').textContent = pack.optDownloadCode;
-        $('optClearCode').textContent = pack.optClearCode;
-        $('optOpenProjects').textContent = pack.optOpenProjects;
-
-        document.querySelectorAll('.sidebar-lang-row').forEach((row) => {
-          const selected = row.dataset.uiLang === activeUiLang;
-          row.classList.toggle('active', selected);
-          const mark = row.querySelector('span:last-child');
-          if (mark) mark.textContent = selected ? '✓' : '';
-        });
-
-        renderAccountUI();
-        updateLineCountBadge();
-        renderProjectsSidebar();
-      }
-
-      async function copyEntireCode() {
-        if (!isAuthenticated()) return;
-        const text = $('codeEditor').value;
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch (_) {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-        }
-        $('saveStateText').textContent = '✓';
-        setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1500);
-      }
-
-      function downloadCodeAsFile() {
-        if (!isAuthenticated()) return;
-        const code = $('codeEditor').value || '';
-        const rawName = ($('currentProjectTitle').value || 'project').trim();
-        const baseName = rawName.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_') || 'darko_project';
-        const extMap = { python: 'py', web: 'html', java: 'java', cpp: 'cpp' };
-        const ext = extMap[activeLang] || 'txt';
-        const fileName = baseName.endsWith('.' + ext) ? baseName : baseName + '.' + ext;
-
-        const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-        $('saveStateText').textContent = '↓ ' + fileName;
-        setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1800);
-      }
-
-      function runProgram() {
-        if (!isAuthenticated()) return;
-        const code = $('codeEditor').value;
-        const outBox = $('consoleOutput');
-        const frame = $('webSandboxFrame');
-        $('outputSheet').classList.add('visible');
-
-        if (activeLang === 'web') {
-          outBox.style.display = 'none';
-          frame.classList.add('active');
-          frame.srcdoc = code;
-          return;
-        }
-
-        frame.classList.remove('active');
-        frame.srcdoc = '';
-        outBox.style.display = 'block';
-        outBox.textContent = '';
-
-        if (activeLang !== 'python') {
-          outBox.textContent = activeLang.toUpperCase() + ' mode active.';
-          return;
-        }
-
-        if (typeof window.Sk === 'undefined') {
-          outBox.textContent = 'Skulpt runtime not loaded yet.';
-          return;
-        }
-
-        Sk.configure({
-          output: (txt) => {
-            outBox.textContent += txt;
-            outBox.scrollTop = outBox.scrollHeight;
-          },
-          read: (x) => {
-            if (!Sk.builtinFiles || !Sk.builtinFiles['files'][x]) {
-              throw new Error("File not found: '" + x + "'");
-            }
-            return Sk.builtinFiles['files'][x];
-          }
-        });
-
-        Sk.misceval
-          .asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, code, true))
-          .catch((err) => {
-            outBox.textContent += '\nError: ' + err.toString();
-          });
-      }
-
-      $('optIconPython').innerHTML = LANG_ICONS.python;
-      $('optIconWeb').innerHTML = LANG_ICONS.web;
-      $('optIconJava').innerHTML = LANG_ICONS.java;
-      $('optIconCpp').innerHTML = LANG_ICONS.cpp;
-
-      $('sidebarToggleBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        setSidebarOpen(!$('projectsSidebar').classList.contains('open'));
-      });
-
-      $('closeSidebarBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        setSidebarOpen(false);
-      });
-
-      $('sidebarBackdrop').addEventListener('click', (e) => {
-        e.stopPropagation();
-        setSidebarOpen(false);
-      });
-
-      $('projectsSidebar').addEventListener('click', (e) => e.stopPropagation());
-
-      $('accountCardToggle').addEventListener('click', (e) => {
-        e.stopPropagation();
-        setAccountPanelOpen(!accountPanelOpen);
-      });
-
-      $('accountAvatarCircle').addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (!accountPanelOpen) setAccountPanelOpen(true);
-        $('profilePhotoInput').click();
-      });
-
-      $('avatarActionBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        $('profilePhotoInput').click();
-      });
-
-      $('profilePhotoInput').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          draftPhotoData = String(reader.result || '');
-          profileData.photo = draftPhotoData;
-          localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
-          renderAccountUI();
-        };
-        reader.readAsDataURL(file);
-      });
-
-      $('logoutAccountBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        performSignOut();
-      });
-
-      $('saveProfileBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const newPass = ($('changePasswordInput').value || '').trim();
-        profileData = {
-          name: ($('profileNameInput').value || '').trim(),
-          username: ($('profileUsernameInput').value || '').trim(),
-          photo: draftPhotoData || '',
-          passwordSet: Boolean(newPass) || Boolean(profileData.passwordSet)
-        };
-        if (newPass) {
-          localStorage.setItem('darko_studio_pass_token_v1', btoa(unescape(encodeURIComponent(newPass))));
-          $('changePasswordInput').value = '';
-          $('accountFeedbackMsg').textContent = t('passwordAddedMsg') + ' • ' + t('profileSavedMsg');
-        } else {
-          $('accountFeedbackMsg').textContent = t('profileSavedMsg');
-        }
-        localStorage.setItem('darko_studio_profile_v1', JSON.stringify(profileData));
-        renderAccountUI();
-        if (window.DarKoCloud && window.DarKoCloud.saveProfile) {
-          window.DarKoCloud.saveProfile(profileData, newPass);
-        }
-      });
-
-      $('sidebarLangToggleBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = !$('sidebarLangTable').classList.contains('open');
-        $('sidebarLangTable').classList.toggle('open', open);
-        $('sidebarLangArrow').textContent = open ? '▴' : '▾';
-      });
-
-      document.querySelectorAll('.sidebar-lang-row').forEach((row) => {
-        row.addEventListener('click', (e) => {
-          e.stopPropagation();
-          applyUiLanguage(row.dataset.uiLang);
-        });
-      });
-
-      $('langArrowBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        $('langDropdown').classList.toggle('open');
-      });
-
-      document.querySelectorAll('.lang-option').forEach((opt) => {
-        opt.addEventListener('click', (e) => {
-          e.stopPropagation();
-          setLanguage(opt.dataset.lang);
-          $('langDropdown').classList.remove('open');
-        });
-      });
-
-      $('quickMenuBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        $('quickOptionsMenu').classList.toggle('open');
-      });
-
-      document.addEventListener('click', () => {
-        $('langDropdown').classList.remove('open');
-        $('quickOptionsMenu').classList.remove('open');
-        if (expandedProjectMenuId !== null) {
-          expandedProjectMenuId = null;
-          renderProjectsSidebar();
-        }
-      });
-
-      $('optNewProject').addEventListener('click', createNewProject);
-      $('sidebarNewProjectBtn').addEventListener('click', createNewProject);
-      $('optCopyCode').addEventListener('click', copyEntireCode);
-      $('copyAllBtn').addEventListener('click', copyEntireCode);
-      $('downloadFileBtn').addEventListener('click', downloadCodeAsFile);
-      $('optDownloadCode').addEventListener('click', downloadCodeAsFile);
-      $('optClearCode').addEventListener('click', () => {
-        if (!isAuthenticated()) return;
-        $('codeEditor').value = '';
-        lastValue = '';
-        renderHighlight();
-        ensureProjectOnFirstType();
-      });
-      $('optOpenProjects').addEventListener('click', (e) => {
-        e.stopPropagation();
-        $('quickOptionsMenu').classList.remove('open');
-        setSidebarOpen(true);
-      });
-
-      $('symbolBar').addEventListener('pointerdown', (e) => {
-        if (!isAuthenticated()) return;
-        const btn = e.target.closest('.sym-btn');
-        if (!btn) return;
-        e.preventDefault();
-        const editor = $('codeEditor');
-        editor.focus();
-        const sym = btn.dataset.sym;
-        const start = editor.selectionStart || 0;
-        const end = editor.selectionEnd || 0;
-        const insertText = sym === 'TAB' ? '    ' : sym;
-        editor.value = editor.value.slice(0, start) + insertText + editor.value.slice(end);
-        const nextPos = start + insertText.length;
-        editor.setSelectionRange(nextPos, nextPos);
-        lastValue = editor.value;
-        renderHighlight();
-        ensureProjectOnFirstType();
-      });
-
-      $('codeEditor').addEventListener('input', () => {
-        if (!isAuthenticated()) {
-          $('codeEditor').value = lastValue;
-          syncLockState();
-          return;
-        }
-        lastValue = $('codeEditor').value;
-        renderHighlight();
-        ensureProjectOnFirstType();
-      });
-      $('codeEditor').addEventListener('scroll', syncEditorScroll);
-
-      $('currentProjectTitle').addEventListener('input', () => {
-        if (!isAuthenticated() || !activeProjectId) return;
-        const cur = projects.find((p) => p.id === activeProjectId);
-        if (cur) {
-          cur.title = $('currentProjectTitle').value.trim() || cur.title;
-          saveProjectsLocal();
-          renderProjectsSidebar();
-        }
-      });
-
-      $('runBtn').addEventListener('click', runProgram);
-      $('sheetCloseBtn').addEventListener('click', () => {
-        $('outputSheet').classList.remove('visible');
-        $('webSandboxFrame').srcdoc = '';
-      });
-
-      // فتح صفحة اختيار حساب Google المستقلة
-      $('googleAuthBtn').addEventListener('click', () => {
-        if (window.DarKoFirebaseAuth && window.DarKoFirebaseAuth.signInGoogle) {
-          window.DarKoFirebaseAuth.signInGoogle().then((fbUser) => {
-            if (fbUser && fbUser.email) {
-              const existing = findRegisteredAccount(fbUser.email);
-              if (existing) {
-                completeSignIn({ provider: 'google', email: existing.email, username: existing.username || '' });
-              } else {
-                openNewAccountSetup({ provider: 'google', email: fbUser.email });
-              }
-            } else {
-              openGooglePickerPage();
-            }
-          }).catch(() => openGooglePickerPage());
-        } else {
-          openGooglePickerPage();
-        }
-      });
-
-      $('closeGoogleScreenBtn').addEventListener('click', closeAllStandaloneScreens);
-
-      $('googleCustomContinueBtn').addEventListener('click', () => {
-        const mail = ($('googleCustomEmailInput').value || '').trim();
-        if (!mail) {
-          $('googleScreenMsg').textContent = 'اختر حساباً أو أدخل بريداً إلكترونياً.';
-          return;
-        }
-        const existing = findRegisteredAccount(mail);
-        if (existing) {
-          completeSignIn({
-            provider: 'google',
-            email: existing.email || mail,
-            username: existing.username || ''
-          });
-        } else {
-          openNewAccountSetup({ provider: 'google', email: mail });
-        }
-      });
-
-      // فتح صفحة Apple المستقلة
-      $('appleAuthBtn').addEventListener('click', () => {
-        if (window.DarKoFirebaseAuth && window.DarKoFirebaseAuth.signInApple) {
-          window.DarKoFirebaseAuth.signInApple().then((fbUser) => {
-            if (fbUser && (fbUser.email || fbUser.phoneNumber)) {
-              const idVal = fbUser.email || fbUser.phoneNumber;
-              const existing = findRegisteredAccount(idVal);
-              if (existing) {
-                completeSignIn({ provider: 'apple', email: existing.email || '', phone: existing.phone || '', username: existing.username || '' });
-              } else {
-                openNewAccountSetup({ provider: 'apple', email: fbUser.email || '', phone: fbUser.phoneNumber || '' });
-              }
-            } else {
-              openAppleSignInPage();
-            }
-          }).catch(() => openAppleSignInPage());
-        } else {
-          openAppleSignInPage();
-        }
-      });
-
-      $('closeAppleScreenBtn').addEventListener('click', closeAllStandaloneScreens);
-
-      $('appleContinueBtn').addEventListener('click', () => {
-        const val = ($('appleAccountInput').value || '').trim();
-        if (!val) {
-          $('appleScreenMsg').textContent = 'أدخل البريد الإلكتروني أو رقم الهاتف.';
-          return;
-        }
-        const existing = findRegisteredAccount(val);
-        if (existing) {
-          completeSignIn({
-            provider: 'apple',
-            email: existing.email || (val.includes('@') ? val : ''),
-            phone: existing.phone || (!val.includes('@') ? val : ''),
-            username: existing.username || ''
-          });
-        } else {
-          openNewAccountSetup({
-            provider: 'apple',
-            email: val.includes('@') ? val : '',
-            phone: !val.includes('@') ? val : ''
-          });
-        }
-      });
-
-      // رقم الهاتف
-      $('phoneAuthBtn').addEventListener('click', () => {
-        const val = window.prompt('أدخل رقم الهاتف:');
-        if (!val || !val.trim()) return;
-        const phone = val.trim();
-        const existing = findRegisteredAccount(phone);
-        if (existing) {
-          completeSignIn({ provider: 'phone', phone: phone, username: existing.username || '' });
-        } else {
-          openNewAccountSetup({ provider: 'phone', phone: phone });
-        }
-      });
-
-      // البريد الإلكتروني وكلمة المرور من شاشة تسجيل الدخول الأساسية
-      $('emailContinueBtn').addEventListener('click', () => {
-        const email = ($('emailInput').value || '').trim();
-        const pass = ($('passwordInput').value || '').trim();
-        if (!email || !pass) {
-          $('authStatusMsg').textContent = 'أدخل البريد الإلكتروني وكلمة المرور.';
-          return;
-        }
-        const existing = findRegisteredAccount(email);
-        if (existing) {
-          if (existing.password && existing.password !== pass) {
-            $('authStatusMsg').textContent = 'كلمة المرور غير صحيحة.';
-            return;
-          }
-          completeSignIn({
-            provider: 'email',
-            email: existing.email || email,
-            username: existing.username || ''
-          });
-        } else {
-          openNewAccountSetup({
-            provider: 'email',
-            email: email,
-            password: pass
-          });
-        }
-      });
-
-      // صفحة إكمال الحساب الجديدة (إضافة كلمة المرور + إضافة اسم المستخدم + موافق)
-      $('closeSetupScreenBtn').addEventListener('click', closeAllStandaloneScreens);
-
-      $('setupConfirmBtn').addEventListener('click', () => {
-        const pass = ($('setupPasswordInput').value || '').trim();
-        const username = ($('setupUsernameInput').value || '').trim();
-        if (!pass || !username) {
-          $('setupScreenMsg').textContent = 'يرجى إضافة كلمة المرور وإضافة اسم المستخدم.';
-          return;
-        }
-        const base = pendingNewAccount || { provider: 'email', email: '' };
-        const entry = {
-          provider: base.provider || 'email',
-          email: base.email || '',
-          phone: base.phone || '',
-          password: pass,
-          username: username
-        };
-        saveRegisteredAccount(entry);
-        completeSignIn(entry);
-      });
-
-      setLanguage('python');
-      applyUiLanguage(activeUiLang);
-      syncLockState();
-      if (activeProjectId) {
-        const existing = projects.find((p) => p.id === activeProjectId);
-        if (existing) {
-          $('currentProjectTitle').value = existing.title;
-          $('codeEditor').value = existing.code || '';
-          lastValue = $('codeEditor').value;
-          setLanguage(existing.lang || 'python');
-        }
-      }
-      renderHighlight();
-    })();
-  </script>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      OAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      updateProfile,
-      updatePassword
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      setDoc,
-      getDocs,
-      deleteDoc,
-      doc,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyA1yPsKhuvFHYT-EBIuXb1U-NOsKwZJiPA",
-      authDomain: "darko-studio.firebaseapp.com",
-      projectId: "darko-studio",
-      storageBucket: "darko-studio.firebasestorage.app",
-      messagingSenderId: "604438477917",
-      appId: "1:604438477917:web:42cc577d3a3a1e29a361b4"
-    };
-
-    try {
-      const app = initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-      const db = getFirestore(app);
-
-      async function triggerProvider(providerObj) {
-        try {
-          const res = await signInWithPopup(auth, providerObj);
-          return res.user || null;
-        } catch (err) {
-          if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
-            await signInWithRedirect(auth, providerObj);
-          }
-          return null;
-        }
-      }
-
-      window.DarKoFirebaseAuth = {
-        signInGoogle: () => triggerProvider(new GoogleAuthProvider()),
-        signInApple: () => triggerProvider(new OAuthProvider("apple.com"))
-      };
-
-      window.DarKoCloud = {
-        async syncProject(proj) {
-          const u = auth.currentUser;
-          if (!u || !proj) return;
-          try {
-            await setDoc(doc(db, "users", u.uid, "projects", proj.id), {
-              title: proj.title,
-              lang: proj.lang,
-              code: proj.code,
-              pinned: Boolean(proj.pinned),
-              updatedAt: serverTimestamp()
-            });
-          } catch (_) {}
-        },
-        async syncActive() {
-          const u = auth.currentUser;
-          if (!u) return;
-          const id = localStorage.getItem("darko_studio_active_id_v1");
-          const list = JSON.parse(localStorage.getItem("darko_studio_projects_v1") || "[]");
-          const cur = list.find((p) => p.id === id);
-          if (cur) await this.syncProject(cur);
-        },
-        async deleteProject(id) {
-          const u = auth.currentUser;
-          if (!u || !id) return;
-          try {
-            await deleteDoc(doc(db, "users", u.uid, "projects", id));
-          } catch (_) {}
-        },
-        async saveProfile(profile, newPassword) {
-          const u = auth.currentUser;
-          if (!u || !profile) return;
-          try {
-            if (profile.name) await updateProfile(u, { displayName: profile.name });
-            if (newPassword) await updatePassword(u, newPassword);
-            await setDoc(
-              doc(db, "users", u.uid),
-              {
-                displayName: profile.name || u.displayName || "",
-                username: profile.username || "",
-                photoURL: profile.photo && profile.photo.length < 350000 ? profile.photo : (u.photoURL || ""),
-                updatedAt: serverTimestamp()
-              },
-              { merge: true }
-            );
-          } catch (_) {}
-        }
-      };
-    } catch (_) {}
-  </script>
+</div>
+
+<div id="authModal" class="modal-overlay">
+  <div class="auth-box">
+    <h2 id="authTitle" style="margin:0;font-size:1.2rem;text-align:center">سجّل الدخول أو أنشئ حساباً</h2>
+    <p id="authSubtitle" class="muted-note" style="margin:0;text-align:center">سجّل الدخول للمتابعة إلى DarKo Studio.</p>
+    <button id="googleAuthBtn" class="auth-provider-btn" type="button">المتابعة باستخدام حساب Google</button>
+    <button id="appleAuthBtn" class="auth-provider-btn" type="button">المتابعة باستخدام حساب Apple</button>
+    <button id="phoneAuthBtn" class="auth-provider-btn" type="button">المتابعة باستخدام رقم الهاتف</button>
+    <div id="authDividerText" class="auth-divider">أو باستخدام البريد الإلكتروني</div>
+    <input id="emailInput" type="email" autocomplete="email" autocapitalize="off" placeholder="عنوان البريد الإلكتروني" />
+    <input id="passwordInput" type="password" autocomplete="current-password" placeholder="كلمة المرور" />
+    <button id="emailContinueBtn" class="auth-submit-btn" type="button">متابعة</button>
+    <div id="authStatusMsg" class="muted-note" style="text-align:center"></div>
+  </div>
+</div>
+<div id="darko-recaptcha"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithRedirect, signInWithEmailAndPassword, createUserWithEmailAndPassword, RecaptchaVerifier, signInWithPhoneNumber, updateProfile, updatePassword } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, setDoc, getDoc, getDocs, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA1yPsKhuvFHYT-EBIuXb1U-NOsKwZJiPA",
+  authDomain: "darko-studio.firebaseapp.com",
+  projectId: "darko-studio",
+  storageBucket: "darko-studio.firebasestorage.app",
+  messagingSenderId: "604438477917",
+  appId: "1:604438477917:web:42cc577d3a3a1e29a361b4"
+};
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+const db = getFirestore(fbApp);
+const $ = (id) => document.getElementById(id);
+
+const LANG_ICONS = {
+  python: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.5 2 7.8 4 7.8 4V6.1H12.1V6.7H6.1C6.1 6.7 3 6.3 3 11.2C3 16.1 5.7 15.9 5.7 15.9H7.5V13.6C7.5 13.6 7.4 10.6 10.4 10.6H14.7C14.7 10.6 17.5 10.6 17.5 7.9V4.8C17.5 4.8 17.9 2 12 2ZM9.6 3.7C10.1 3.7 10.5 4.1 10.5 4.6C10.5 5.1 10.1 5.5 9.6 5.5C9.1 5.5 8.7 5.1 8.7 4.6C8.7 4.1 9.1 3.7 9.6 3.7Z" fill="#3776AB"/><path d="M12 22C16.5 22 16.2 20 16.2 20V17.9H11.9V17.3H17.9C17.9 17.3 21 17.7 21 12.8C21 7.9 18.3 8.1 18.3 8.1H16.5V10.4C16.5 10.4 16.6 13.4 13.6 13.4H9.3C9.3 13.4 6.5 13.4 6.5 16.1V19.2C6.5 19.2 6.1 22 12 22ZM14.4 20.3C13.9 20.3 13.5 19.9 13.5 19.4C13.5 18.9 13.9 18.5 14.4 18.5C14.9 18.5 15.3 18.9 15.3 19.4C15.3 19.9 14.9 20.3 14.4 20.3Z" fill="#FFD43B"/></svg>`,
+  web: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="#38bdf8" stroke-width="2"/><path d="M9 10L7 12L9 14M15 10L17 12L15 14" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>`,
+  java: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8.5 16.5C8.5 16.5 7.2 17.3 9.4 17.6C12 17.9 13.3 17.8 16.1 17.3C16.1 17.3 16.8 17.7 17.8 18.1C14.2 19.6 9.6 18.9 8.5 16.5Z" fill="#E76F00"/><path d="M15.2 13.2C16.8 14.1 17.6 15.2 16.1 16.3C16.1 16.3 18.4 15.8 17.6 14.2C17.1 13.2 15.2 13.2 15.2 13.2Z" fill="#5382A1"/><path d="M12.3 3C12.3 3 14.6 5.3 12.5 8C10.8 10.1 11.7 11.3 12.5 12.4C10.4 10.5 8.9 9.1 10.4 6.7C11.5 5 12.3 3 12.3 3Z" fill="#E76F00"/></svg>`,
+  cpp: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00599C"/><text x="12" y="15.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">C++</text></svg>`
+};
+
+const UI = {
+  ar: { dir:'rtl', langAttr:'ar', account:'الحساب', language:'اللغة', newProject:'+ مشروع جديد', pinnedProjects:'المشاريع المثبتة', recentProjects:'المشاريع الأخيرة', noPinned:'لا توجد مشاريع مثبتة.', noRecent:'لا توجد مشاريع بعد.', defaultProjectPrefix:'مشروع', ready:'جاهز', savedAuto:'محفوظ', pin:'تثبيت', unpin:'إلغاء التثبيت', rename:'إعادة التسمية', delete:'حذف', renamePrompt:'أدخل الاسم الجديد للمشروع:', confirmDelete:'حذف هذا المشروع نهائياً؟', authTitle:'سجّل الدخول أو أنشئ حساباً', authSubtitle:'سجّل الدخول للمتابعة إلى DarKo Studio.', googleBtn:'المتابعة باستخدام حساب Google', appleBtn:'المتابعة باستخدام حساب Apple', phoneBtn:'المتابعة باستخدام رقم الهاتف', orEmail:'أو باستخدام البريد الإلكتروني', emailPlaceholder:'عنوان البريد الإلكتروني', passwordPlaceholder:'كلمة المرور', continueBtn:'متابعة', optNewProject:'+ مشروع جديد', optCopyCode:'نسخ كل الكود', optDownloadCode:'تنزيل الكود كملف', optClearCode:'تفريغ المحرر', optOpenProjects:'المشاريع الأخيرة', outputTitle:'المخرجات', linesSuffix:'سطر', nameLabel:'الاسم', namePlaceholder:'اكتب اسمك...', usernameLabel:'اسم المستخدم', usernamePlaceholder:'@username', changePasswordLabel:'تغيير كلمة المرور', changePasswordPlaceholder:'كلمة المرور الجديدة', addAvatarLabel:'إضافة صورة بروفايل', changeAvatarLabel:'تغيير صورة البروفايل', saveProfileBtn:'حفظ البيانات', logoutBtn:'تسجيل الخروج', passwordAddedMsg:'تمت إضافة/تحديث كلمة المرور', profileSavedMsg:'تم حفظ بيانات الحساب' },
+  en: { dir:'ltr', langAttr:'en', account:'Account', language:'Language', newProject:'+ New Project', pinnedProjects:'Pinned Projects', recentProjects:'Recent Projects', noPinned:'No pinned projects.', noRecent:'No recent projects yet.', defaultProjectPrefix:'Project', ready:'Ready', savedAuto:'Saved', pin:'Pin', unpin:'Unpin', rename:'Rename', delete:'Delete', renamePrompt:'Enter new project name:', confirmDelete:'Delete this project permanently?', authTitle:'Sign in or create an account', authSubtitle:'Sign in to continue to DarKo Studio.', googleBtn:'Continue with Google', appleBtn:'Continue with Apple', phoneBtn:'Continue with Phone Number', orEmail:'Or continue with Email', emailPlaceholder:'Email address', passwordPlaceholder:'Password', continueBtn:'Continue', optNewProject:'+ New Project', optCopyCode:'Copy All Code', optDownloadCode:'Download Code File', optClearCode:'Clear Editor', optOpenProjects:'Recent Projects', outputTitle:'Output', linesSuffix:'lines', nameLabel:'Name', namePlaceholder:'Enter your name...', usernameLabel:'Username', usernamePlaceholder:'@username', changePasswordLabel:'Change Password', changePasswordPlaceholder:'New password', addAvatarLabel:'Add profile photo', changeAvatarLabel:'Change profile photo', saveProfileBtn:'Save Profile', logoutBtn:'Log Out', passwordAddedMsg:'Password added/updated', profileSavedMsg:'Profile saved' },
+  es: { dir:'ltr', langAttr:'es', account:'Cuenta', language:'Idioma', newProject:'+ Nuevo proyecto', pinnedProjects:'Proyectos fijados', recentProjects:'Proyectos recientes', noPinned:'No hay proyectos fijados.', noRecent:'Aún no hay proyectos recientes.', defaultProjectPrefix:'Proyecto', ready:'Listo', savedAuto:'Guardado', pin:'Fijar', unpin:'Desfijar', rename:'Renombrar', delete:'Eliminar', renamePrompt:'Introduce el nuevo nombre del proyecto:', confirmDelete:'¿Eliminar este proyecto definitivamente?', authTitle:'Inicia sesión o crea una cuenta', authSubtitle:'Inicia sesión para continuar en DarKo Studio.', googleBtn:'Continuar con Google', appleBtn:'Continuar con Apple', phoneBtn:'Continuar con número de teléfono', orEmail:'O continuar con correo electrónico', emailPlaceholder:'Correo electrónico', passwordPlaceholder:'Contraseña', continueBtn:'Continuar', optNewProject:'+ Nuevo proyecto', optCopyCode:'Copiar todo el código', optDownloadCode:'Descargar archivo de código', optClearCode:'Limpiar editor', optOpenProjects:'Proyectos recientes', outputTitle:'Salida', linesSuffix:'líneas', nameLabel:'Nombre', namePlaceholder:'Escribe tu nombre...', usernameLabel:'Nombre de usuario', usernamePlaceholder:'@username', changePasswordLabel:'Cambiar contraseña', changePasswordPlaceholder:'Nueva contraseña', addAvatarLabel:'Añadir foto de perfil', changeAvatarLabel:'Cambiar foto de perfil', saveProfileBtn:'Guardar datos', logoutBtn:'Cerrar sesión', passwordAddedMsg:'Contraseña añadida/actualizada', profileSavedMsg:'Perfil guardado' },
+  ja: { dir:'ltr', langAttr:'ja', account:'アカウント', language:'言語', newProject:'+ 新規プロジェクト', pinnedProjects:'ピン留めされたプロジェクト', recentProjects:'最近のプロジェクト', noPinned:'ピン留めされたプロジェクトはありません。', noRecent:'最近のプロジェクトはまだありません。', defaultProjectPrefix:'プロジェクト', ready:'準備完了', savedAuto:'保存済み', pin:'ピン留め', unpin:'ピン留め解除', rename:'名前を変更', delete:'削除', renamePrompt:'新しいプロジェクト名を入力してください:', confirmDelete:'このプロジェクトを完全に削除しますか？', authTitle:'ログインまたはアカウント作成', authSubtitle:'DarKo Studio に進むにはログインしてください。', googleBtn:'Googleアカウントで続行', appleBtn:'Appleで続行', phoneBtn:'電話番号で続行', orEmail:'またはメールアドレスで続行', emailPlaceholder:'メールアドレス', passwordPlaceholder:'パスワード', continueBtn:'続行', optNewProject:'+ 新規プロジェクト', optCopyCode:'すべてのコードをコピー', optDownloadCode:'コードファイルをダウンロード', optClearCode:'エディタをクリア', optOpenProjects:'最近のプロジェクト', outputTitle:'出力', linesSuffix:'行', nameLabel:'名前', namePlaceholder:'名前を入力...', usernameLabel:'ユーザー名', usernamePlaceholder:'@username', changePasswordLabel:'パスワードを変更', changePasswordPlaceholder:'新しいパスワード', addAvatarLabel:'プロフィール写真を追加', changeAvatarLabel:'プロフィール写真を変更', saveProfileBtn:'保存する', logoutBtn:'ログアウト', passwordAddedMsg:'パスワードを設定しました', profileSavedMsg:'保存しました' }
+};
+
+const KEYWORDS = {
+  python: new Set(['False','None','True','and','as','assert','async','await','break','class','continue','def','del','elif','else','except','finally','for','from','global','if','import','in','is','lambda','nonlocal','not','or','pass','raise','return','try','while','with','yield']),
+  web: new Set(['const','let','var','function','return','if','else','for','while','switch','case','break','continue','class','extends','import','export','default','async','await','new','try','catch','throw']),
+  java: new Set(['abstract','assert','boolean','break','byte','case','catch','char','class','const','continue','default','do','double','else','enum','extends','final','finally','float','for','goto','if','implements','import','instanceof','int','interface','long','native','new','package','private','protected','public','return','short','static','strictfp','super','switch','synchronized','this','throw','throws','transient','try','void','volatile','while','true','false','null']),
+  cpp: new Set(['auto','bool','break','case','catch','char','class','const','continue','default','delete','do','double','else','enum','explicit','export','extern','false','float','for','friend','goto','if','inline','int','long','mutable','namespace','new','nullptr','operator','private','protected','public','return','short','signed','sizeof','static','struct','switch','template','this','throw','true','typedef','typename','union','unsigned','using','virtual','void','volatile','while'])
+};
+const BUILTINS = {
+  python: new Set(['print','input','len','range','int','str','float','list','dict','set','tuple','sum','min','max','abs','open','enumerate','zip','map','filter','sorted','type','super','self']),
+  web: new Set(['document','window','console','requestAnimationFrame','Math','Array']),
+  java: new Set(['System','String','Integer','Boolean','Double','Float','Math','Object','Scanner']),
+  cpp: new Set(['cout','cin','cerr','endl','string','vector','std'])
+};
+const SUGGEST_POOL = [...KEYWORDS.python, ...BUILTINS.python, 'round', 'bool', 'isinstance', 'reversed'];
+
+/* ---------- الحالة ---------- */
+let activeUiLang = localStorage.getItem('darko_studio_ui_lang_v1') || 'ar';
+let activeLang = 'python';
+let user = null;
+let authReady = false;
+let profileData = { name: '', username: '', photo: '' };
+let draftPhotoData = '';
+let projects = [];
+let activeProjectId = null;
+let lastValue = '';
+let typedSinceLoad = false;
+let accountPanelOpen = false;
+let expandedProjectMenuId = null;
+let err = null;
+let runId = 0;
+let syncTimer = null;
+
+const ed = $('codeEditor');
+const t = (k) => (UI[activeUiLang] && UI[activeUiLang][k] !== undefined ? UI[activeUiLang][k] : UI.ar[k]);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const isAuthenticated = () => Boolean(user);
+const K = (n) => 'darko_studio_' + (user ? user.uid : 'anon') + '_' + n;
+const lsGet = (n, d) => { try { return JSON.parse(localStorage.getItem(K(n)) || 'null') ?? d; } catch (_) { return d; } };
+const lsSet = (n, v) => { try { localStorage.setItem(K(n), typeof v === 'string' ? v : JSON.stringify(v)); } catch (_) {} };
+
+/* حذف بيانات الدخول القديمة الوهمية وكلمات المرور المخزنة */
+['darko_studio_auth_session_v1', 'darko_studio_registered_accounts_v1', 'darko_studio_google_accounts_v1', 'darko_studio_pass_token_v1'].forEach((k) => localStorage.removeItem(k));
+
+/* ---------- القفل والحساب ---------- */
+function syncLockState() {
+  const loggedIn = isAuthenticated();
+  $('appShell').classList.toggle('locked', !loggedIn);
+  $('authModal').classList.toggle('open', authReady && !loggedIn);
+  if (!loggedIn) {
+    $('projectsSidebar').classList.remove('open');
+    $('sidebarBackdrop').classList.remove('open');
+    accountPanelOpen = false;
+    $('accountSettingsPanel').classList.remove('open');
+  }
+}
+function contactLabel() {
+  if (!user) return '';
+  return user.email || user.phoneNumber || ((user.providerData[0] || {}).providerId || '').toUpperCase();
+}
+function displayName() {
+  if (profileData.name && profileData.name.trim()) return profileData.name.trim();
+  if (profileData.username && profileData.username.trim()) return profileData.username.trim();
+  if (user && user.displayName) return user.displayName;
+  const c = contactLabel();
+  return c.includes('@') ? c.split('@')[0] : 'DarKo';
+}
+function safePhoto(src) {
+  return typeof src === 'string' && /^(data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+|https:\/\/[^\s"'<>]+)$/.test(src) ? src : '';
+}
+function renderAccountUI() {
+  $('userDisplayLabel').textContent = displayName();
+  $('userContactLabel').textContent = contactLabel();
+  const photo = safePhoto(draftPhotoData || profileData.photo || '');
+  const avatar = $('accountAvatarCircle');
+  avatar.textContent = '';
+  if (photo) {
+    const img = document.createElement('img');
+    img.src = photo; img.alt = 'Avatar';
+    avatar.appendChild(img);
+    $('avatarActionText').textContent = t('changeAvatarLabel');
+  } else {
+    avatar.textContent = ((contactLabel() || displayName()).trim()[0] || 'D').toUpperCase();
+    $('avatarActionText').textContent = t('addAvatarLabel');
+  }
+  if (document.activeElement !== $('profileNameInput')) $('profileNameInput').value = profileData.name || '';
+  if (document.activeElement !== $('profileUsernameInput')) $('profileUsernameInput').value = profileData.username || '';
+}
+function setAccountPanelOpen(open) {
+  if (!isAuthenticated()) return;
+  accountPanelOpen = Boolean(open);
+  $('accountSettingsPanel').classList.toggle('open', accountPanelOpen);
+  $('accountCardToggle').setAttribute('aria-expanded', String(accountPanelOpen));
+  $('accountCardArrow').textContent = accountPanelOpen ? '▴' : '▾';
+  if (accountPanelOpen) { draftPhotoData = profileData.photo || ''; $('accountFeedbackMsg').textContent = ''; renderAccountUI(); }
+}
+function setSidebarOpen(open) {
+  if (open && !isAuthenticated()) { syncLockState(); return; }
+  if (open) ed.blur(); else expandedProjectMenuId = null;
+  $('projectsSidebar').classList.toggle('open', open);
+  $('sidebarBackdrop').classList.toggle('open', open);
+  renderProjectsSidebar();
+  renderAccountUI();
+}
+
+/* ---------- الحفظ المحلي والسحابي ---------- */
+function saveProjectsLocal() {
+  lsSet('projects', projects);
+  if (activeProjectId) lsSet('active', activeProjectId);
+}
+async function syncProject(p) {
+  if (!user || !p) return;
+  try {
+    await setDoc(doc(db, 'users', user.uid, 'projects', p.id), { title: p.title, lang: p.lang, code: p.code, pinned: Boolean(p.pinned), updatedAt: serverTimestamp() });
+  } catch (_) {}
+}
+function scheduleSync() {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => { const p = projects.find((x) => x.id === activeProjectId); if (p) syncProject(p); }, 1500);
+}
+async function deleteCloudProject(id) {
+  if (!user) return;
+  try { await deleteDoc(doc(db, 'users', user.uid, 'projects', id)); } catch (_) {}
+}
+
+function applyProjectToEditor(p) {
+  if (!p) return;
+  setLanguage(p.lang || 'python');
+  $('currentProjectTitle').value = p.title;
+  ed.value = p.code || '';
+  lastValue = ed.value;
+  err = null;
+  renderHighlight();
+}
+function loadUserData() {
+  profileData = lsGet('profile', { name: '', username: '', photo: '' });
+  draftPhotoData = profileData.photo || '';
+  projects = (lsGet('projects', []) || []).map((p) => ({ ...p, pinned: Boolean(p.pinned) }));
+  activeProjectId = lsGet('active', null);
+  /* استيراد مشاريع النسخة القديمة مرة واحدة */
+  const legacy = localStorage.getItem('darko_studio_projects_v1');
+  if (legacy && !projects.length) {
+    try { projects = JSON.parse(legacy).map((p) => ({ ...p, pinned: Boolean(p.pinned) })); saveProjectsLocal(); } catch (_) {}
+  }
+  localStorage.removeItem('darko_studio_projects_v1');
+  localStorage.removeItem('darko_studio_active_id_v1');
+  localStorage.removeItem('darko_studio_profile_v1');
+  const cur = projects.find((p) => p.id === activeProjectId);
+  if (cur) applyProjectToEditor(cur);
+  else { activeProjectId = null; ed.value = ''; lastValue = ''; $('currentProjectTitle').value = t('defaultProjectPrefix') + ' 1'; renderHighlight(); }
+  typedSinceLoad = false;
+  renderProjectsSidebar();
+  renderAccountUI();
+}
+async function loadCloud(u) {
+  try {
+    const snap = await getDocs(collection(db, 'users', u.uid, 'projects'));
+    if (!user || user.uid !== u.uid) return;
+    const cloudIds = new Set();
+    let changed = false;
+    snap.forEach((d) => {
+      cloudIds.add(d.id);
+      const c = d.data();
+      const item = { id: d.id, title: c.title || t('defaultProjectPrefix'), lang: c.lang || 'python', code: c.code || '', pinned: Boolean(c.pinned) };
+      const i = projects.findIndex((p) => p.id === d.id);
+      if (i === -1) { projects.push(item); changed = true; }
+      else if (!(d.id === activeProjectId && typedSinceLoad) && (projects[i].code !== item.code || projects[i].title !== item.title || projects[i].pinned !== item.pinned)) { projects[i] = item; changed = true; }
+    });
+    projects.forEach((p) => { if (!cloudIds.has(p.id)) syncProject(p); });
+    const prof = await getDoc(doc(db, 'users', u.uid));
+    if (prof.exists() && !profileData.name && !profileData.username) {
+      const pd = prof.data();
+      profileData = { name: pd.displayName || '', username: pd.username || '', photo: safePhoto(pd.photoURL) };
+      draftPhotoData = profileData.photo;
+      lsSet('profile', profileData);
+    }
+    if (changed) {
+      saveProjectsLocal();
+      const cur = projects.find((p) => p.id === activeProjectId);
+      if (cur && !typedSinceLoad) applyProjectToEditor(cur);
+    }
+    renderProjectsSidebar();
+    renderAccountUI();
+  } catch (_) {}
+}
+
+/* ---------- المحرر ---------- */
+function updateLineCountBadge() { $('lineCountBadge').textContent = ed.value.split('\n').length + ' ' + t('linesSuffix'); }
+function highlightLine(line) {
+  if (line.length > 2000) return esc(line);
+  let out = '', i = 0;
+  const kw = KEYWORDS[activeLang] || KEYWORDS.python, bi = BUILTINS[activeLang] || new Set();
+  while (i < line.length) {
+    const rest = line.slice(i);
+    let m;
+    if (activeLang === 'python' && rest.startsWith('#')) { out += '<span class="comment">' + esc(rest) + '</span>'; break; }
+    if (activeLang !== 'python' && (rest.startsWith('//') || rest.startsWith('/*'))) { out += '<span class="comment">' + esc(rest) + '</span>'; break; }
+    if ((m = rest.match(/^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)/))) { out += '<span class="str">' + esc(m[0]) + '</span>'; i += m[0].length; continue; }
+    if ((m = rest.match(/^(?:0[xX][\da-fA-F]+|\d+(?:\.\d+)?)/))) { out += '<span class="num">' + m[0] + '</span>'; i += m[0].length; continue; }
+    if ((m = rest.match(/^[A-Za-z_$][\w$]*/))) {
+      const w = m[0];
+      out += kw.has(w) ? '<span class="kw">' + esc(w) + '</span>' : bi.has(w) ? '<span class="builtin">' + esc(w) + '</span>' : esc(w);
+      i += w.length; continue;
+    }
+    if ((m = rest.match(/^(?:===|!==|==|!=|<=|>=|=>|->|\+\+|--|&&|\|\||\+=|-=|\*=|\/=|[+\-*\/%=<>!&|^~:.,;()[\]{}?#])/))) { out += '<span class="op">' + esc(m[0]) + '</span>'; i += m[0].length; continue; }
+    out += esc(line[i]); i += 1;
+  }
+  return out || ' ';
+}
+function syncEditorScroll() {
+  $('codeHighlight').scrollTop = ed.scrollTop;
+  $('codeHighlight').scrollLeft = ed.scrollLeft;
+  $('lineNumbers').scrollTop = ed.scrollTop;
+}
+function decorateError() {
+  if (!err || !err.line) return;
+  const g = $('lineNumbers').children[err.line - 1];
+  const l = $('codeHighlight').children[err.line - 1];
+  if (g) g.classList.add('err-ln');
+  if (!l) return;
+  l.classList.add('err-line');
+  if (!err.word) return;
+  const re = new RegExp('\\b' + err.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b');
+  const walker = document.createTreeWalker(l, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const mm = re.exec(n.textContent);
+    if (mm) {
+      const r = document.createRange();
+      r.setStart(n, mm.index); r.setEnd(n, mm.index + err.word.length);
+      const sp = document.createElement('span'); sp.className = 'err-word';
+      r.surroundContents(sp);
+      break;
+    }
+  }
+}
+function renderHighlight() {
+  updateLineCountBadge();
+  const lines = ed.value.split('\n');
+  let g = '';
+  for (let n = 1; n <= lines.length; n++) g += '<span class="gutter-line">' + n + '</span>';
+  $('lineNumbers').innerHTML = g;
+  $('codeHighlight').innerHTML = lines.map((l) => '<span class="line" dir="ltr">' + highlightLine(l) + '</span>').join('\n');
+  decorateError();
+  syncEditorScroll();
+}
+function ensureProjectOnFirstType() {
+  if (!isAuthenticated()) return;
+  const text = ed.value;
+  if (!text.trim() && !activeProjectId) return;
+  if (!activeProjectId) {
+    const id = 'proj_' + Date.now();
+    const title = $('currentProjectTitle').value.trim() || (t('defaultProjectPrefix') + ' 1');
+    projects.unshift({ id, title, lang: activeLang, code: text, pinned: false });
+    activeProjectId = id;
+    $('currentProjectTitle').value = title;
+  } else {
+    const p = projects.find((x) => x.id === activeProjectId);
+    if (p) { p.code = text; p.lang = activeLang; p.title = $('currentProjectTitle').value.trim() || p.title; }
+  }
+  saveProjectsLocal();
+  $('saveStateText').textContent = t('savedAuto');
+  scheduleSync();
+}
+
+/* الأقواس التلقائية والمسافات */
+const PAIRS = { '(': ')', '[': ']', '{': '}', "'": "'", '"': '"' };
+const CLOSERS = new Set([')', ']', '}', "'", '"']);
+const CLOSE_OF = { '{': '}', '(': ')', '[': ']' };
+function afterEdit() {
+  lastValue = ed.value; typedSinceLoad = true; err = null;
+  renderHighlight(); ensureProjectOnFirstType();
+}
+function smartInput(e) {
+  const pos = ed.selectionStart, v = ed.value;
+  if (e.inputType === 'insertText' && e.data && e.data.length === 1) {
+    const c = e.data, prev = v[pos - 2] || '', next = v[pos] || '';
+    if (CLOSERS.has(c) && next === c) { ed.setRangeText('', pos - 1, pos, 'start'); ed.setSelectionRange(pos, pos); return; }
+    if (PAIRS[c]) {
+      if (c === PAIRS[c] && (/\w/.test(prev) || /\w/.test(next))) return;
+      if (c !== PAIRS[c] && /\w/.test(next)) return;
+      ed.setRangeText(PAIRS[c], pos, pos, 'preserve');
+      ed.setSelectionRange(pos, pos);
+    }
+  }
+  if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph') {
+    const ls = v.lastIndexOf('\n', pos - 2) + 1;
+    const prevLine = v.slice(ls, pos - 1);
+    const indent = prevLine.match(/^[ \t]*/)[0];
+    const last = prevLine.replace(/\s+$/, '').slice(-1);
+    const extra = (last === ':' ? activeLang === 'python' : (last === '{' || last === '(' || last === '[')) ? '    ' : '';
+    if (extra && CLOSE_OF[last] === (v[pos] || '')) {
+      ed.setRangeText(indent + extra + '\n' + indent, pos, pos, 'preserve');
+      const p = pos + indent.length + extra.length;
+      ed.setSelectionRange(p, p);
+    } else if (indent || extra) {
+      ed.setRangeText(indent + extra, pos, pos, 'end');
+    }
+  }
+}
+function insertSymbol(sym) {
+  const s = ed.selectionStart || 0, en = ed.selectionEnd || 0;
+  if (sym === 'TAB') { ed.setRangeText('    ', s, en, 'end'); }
+  else if (CLOSERS.has(sym) && s === en && ed.value[s] === sym && sym !== '(') { ed.setSelectionRange(s + 1, s + 1); return; }
+  else if (PAIRS[sym]) { ed.setRangeText(sym + PAIRS[sym], s, en, 'end'); ed.setSelectionRange(s + 1, s + 1); }
+  else { ed.setRangeText(sym, s, en, 'end'); }
+  afterEdit();
+}
+
+/* ---------- المشاريع ---------- */
+function createNewProject() {
+  if (!isAuthenticated()) return;
+  const id = 'proj_' + Date.now();
+  const title = t('defaultProjectPrefix') + ' ' + (projects.length + 1);
+  projects.unshift({ id, title, lang: activeLang, code: '', pinned: false });
+  activeProjectId = id; expandedProjectMenuId = null; err = null;
+  $('currentProjectTitle').value = title;
+  ed.value = ''; lastValue = '';
+  renderHighlight(); saveProjectsLocal(); renderProjectsSidebar();
+  $('saveStateText').textContent = title + ' — ' + t('ready');
+}
+function openProjectById(id) {
+  if (!isAuthenticated()) return;
+  const found = projects.find((p) => p.id === id);
+  if (!found) return;
+  activeProjectId = found.id; expandedProjectMenuId = null;
+  applyProjectToEditor(found);
+  saveProjectsLocal(); renderProjectsSidebar(); setSidebarOpen(false);
+}
+function deleteProjectById(id) {
+  if (!isAuthenticated() || !window.confirm(t('confirmDelete'))) return;
+  projects = projects.filter((p) => p.id !== id);
+  if (expandedProjectMenuId === id) expandedProjectMenuId = null;
+  if (activeProjectId === id) {
+    activeProjectId = projects[0] ? projects[0].id : null;
+    if (activeProjectId) openProjectById(activeProjectId);
+    else { $('currentProjectTitle').value = t('defaultProjectPrefix') + ' 1'; ed.value = ''; lastValue = ''; renderHighlight(); lsSet('active', ''); }
+  }
+  saveProjectsLocal(); renderProjectsSidebar(); deleteCloudProject(id);
+}
+function buildProjectItem(p) {
+  const wrapper = document.createElement('div');
+  wrapper.style.display = 'flex'; wrapper.style.flexDirection = 'column';
+  const row = document.createElement('div');
+  row.className = 'project-card' + (p.id === activeProjectId ? ' active' : '');
+  const nameEl = document.createElement('div');
+  nameEl.className = 'project-card-name'; nameEl.textContent = p.title;
+  nameEl.onclick = () => openProjectById(p.id);
+  const dots = document.createElement('button');
+  dots.type = 'button'; dots.className = 'project-dots-btn'; dots.textContent = '⋮';
+  dots.onclick = (e) => { e.stopPropagation(); expandedProjectMenuId = expandedProjectMenuId === p.id ? null : p.id; renderProjectsSidebar(); };
+  row.append(nameEl, dots);
+  wrapper.appendChild(row);
+  if (expandedProjectMenuId === p.id) {
+    const menu = document.createElement('div');
+    menu.className = 'project-inline-menu';
+    const mk = (cls, text, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'project-action-item' + cls; b.textContent = text; b.onclick = (e) => { e.stopPropagation(); fn(); }; return b; };
+    menu.append(
+      mk('', p.pinned ? t('unpin') : t('pin'), () => { p.pinned = !p.pinned; expandedProjectMenuId = null; saveProjectsLocal(); renderProjectsSidebar(); syncProject(p); }),
+      mk('', t('rename'), () => {
+        const nn = window.prompt(t('renamePrompt'), p.title);
+        if (nn && nn.trim()) { p.title = nn.trim().slice(0, 80); if (activeProjectId === p.id) $('currentProjectTitle').value = p.title; expandedProjectMenuId = null; saveProjectsLocal(); renderProjectsSidebar(); syncProject(p); }
+      }),
+      mk(' danger', t('delete'), () => deleteProjectById(p.id))
+    );
+    wrapper.appendChild(menu);
+  }
+  return wrapper;
+}
+function renderProjectsSidebar() {
+  const pinned = projects.filter((p) => p.pinned), recent = projects.filter((p) => !p.pinned);
+  const pb = $('pinnedProjectsList'), rb = $('recentProjectsList');
+  pb.textContent = ''; rb.textContent = '';
+  const note = (box, key) => { const d = document.createElement('div'); d.className = 'muted-note'; d.textContent = t(key); box.appendChild(d); };
+  if (pinned.length) pinned.forEach((p) => pb.appendChild(buildProjectItem(p))); else note(pb, 'noPinned');
+  if (recent.length) recent.forEach((p) => rb.appendChild(buildProjectItem(p))); else note(rb, 'noRecent');
+}
+function setLanguage(lang) {
+  activeLang = LANG_ICONS[lang] ? lang : 'python';
+  $('activeLangIconBtn').innerHTML = LANG_ICONS[activeLang];
+  document.querySelectorAll('.lang-option').forEach((b) => b.classList.toggle('active', b.dataset.lang === activeLang));
+  renderHighlight();
+  const cur = projects.find((p) => p.id === activeProjectId);
+  if (cur) { cur.lang = activeLang; saveProjectsLocal(); }
+}
+function applyUiLanguage(code) {
+  activeUiLang = UI[code] ? code : 'ar';
+  localStorage.setItem('darko_studio_ui_lang_v1', activeUiLang);
+  const p = UI[activeUiLang];
+  document.documentElement.lang = p.langAttr; document.documentElement.dir = p.dir;
+  const set = (id, k) => { $(id).textContent = p[k]; };
+  set('accountSectionLabel', 'account'); set('sidebarLangLabel', 'language'); set('sidebarNewProjectBtn', 'newProject');
+  set('pinnedSectionLabel', 'pinnedProjects'); set('recentSectionLabel', 'recentProjects'); set('saveStateText', 'ready'); set('outputSheetTitle', 'outputTitle');
+  document.querySelector('label[for="profileNameInput"]').textContent = p.nameLabel;
+  document.querySelector('label[for="profileUsernameInput"]').textContent = p.usernameLabel;
+  document.querySelector('label[for="changePasswordInput"]').textContent = p.changePasswordLabel;
+  $('profileNameInput').placeholder = p.namePlaceholder; $('profileUsernameInput').placeholder = p.usernamePlaceholder; $('changePasswordInput').placeholder = p.changePasswordPlaceholder;
+  set('saveProfileBtn', 'saveProfileBtn'); set('logoutAccountBtn', 'logoutBtn');
+  set('authTitle', 'authTitle'); set('authSubtitle', 'authSubtitle'); set('googleAuthBtn', 'googleBtn'); set('appleAuthBtn', 'appleBtn'); set('phoneAuthBtn', 'phoneBtn'); set('authDividerText', 'orEmail'); set('emailContinueBtn', 'continueBtn');
+  $('emailInput').placeholder = p.emailPlaceholder; $('passwordInput').placeholder = p.passwordPlaceholder;
+  set('optNewProject', 'optNewProject'); set('optCopyCode', 'optCopyCode'); set('optDownloadCode', 'optDownloadCode'); set('optClearCode', 'optClearCode'); set('optOpenProjects', 'optOpenProjects');
+  document.querySelectorAll('.sidebar-lang-row').forEach((row) => {
+    const sel = row.dataset.uiLang === activeUiLang;
+    row.classList.toggle('active', sel);
+    const mark = row.querySelector('span:last-child'); if (mark) mark.textContent = sel ? '✓' : '';
+  });
+  renderAccountUI(); updateLineCountBadge(); renderProjectsSidebar();
+}
+async function copyEntireCode() {
+  if (!isAuthenticated()) return;
+  try { await navigator.clipboard.writeText(ed.value); }
+  catch (_) { const ta = document.createElement('textarea'); ta.value = ed.value; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+  $('saveStateText').textContent = '✓';
+  setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1500);
+}
+function downloadCodeAsFile() {
+  if (!isAuthenticated()) return;
+  const raw = ($('currentProjectTitle').value || 'project').trim();
+  const base = raw.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_') || 'darko_project';
+  const ext = { python: 'py', web: 'html', java: 'java', cpp: 'cpp' }[activeLang] || 'txt';
+  const name = base.endsWith('.' + ext) ? base : base + '.' + ext;
+  const url = URL.createObjectURL(new Blob([ed.value || ''], { type: 'text/plain;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('saveStateText').textContent = '↓ ' + name;
+  setTimeout(() => { $('saveStateText').textContent = t('ready'); }, 1800);
+}
+
+/* ---------- التشغيل والأخطاء ---------- */
+function lev(a, b) {
+  const d = [];
+  for (let i = 0; i <= a.length; i++) d[i] = [i];
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function suggestFor(word) {
+  const pool = (ed.value.match(/[A-Za-z_]\w*/g) || []).concat(SUGGEST_POOL);
+  let best = null, bd = 99;
+  pool.forEach((w) => { if (w === word) return; const d = lev(word.toLowerCase(), w.toLowerCase()); if (d < bd) { bd = d; best = w; } });
+  return best && bd <= Math.max(1, Math.floor(word.length / 3)) ? best : null;
+}
+function reportError(outBox, e) {
+  const s = String(e);
+  let line = e && e.traceback && e.traceback[0] ? e.traceback[0].lineno : null;
+  const m = s.match(/on line (\d+)/); if (m) line = parseInt(m[1], 10);
+  const w = s.match(/name '([^']+)'/);
+  outBox.appendChild(document.createTextNode('\nError: ' + s));
+  if (line) {
+    err = { line, word: w ? w[1] : null };
+    const sug = err.word ? suggestFor(err.word) : null;
+    const h = document.createElement('div');
+    h.className = 'err-hint';
+    h.textContent = '⚠ السطر ' + line + (err.word ? ' — الكلمة: ' + err.word : '') + (sug ? '\nهل تقصد: ' + sug + ' ؟' : '');
+    outBox.appendChild(h);
+    renderHighlight();
+  }
+  outBox.scrollTop = outBox.scrollHeight;
+}
+function runProgram() {
+  if (!isAuthenticated()) return;
+  const code = ed.value, outBox = $('consoleOutput'), frame = $('webSandboxFrame'), sheet = $('outputSheet');
+  sheet.classList.remove('full');
+  sheet.classList.add('visible');
+  const myRun = ++runId;
+  err = null; renderHighlight();
+  if (activeLang === 'web') { outBox.style.display = 'none'; frame.classList.add('active'); frame.srcdoc = code; return; }
+  frame.classList.remove('active'); frame.srcdoc = '';
+  outBox.style.display = 'block'; outBox.textContent = '';
+  if (activeLang !== 'python') { outBox.textContent = activeLang.toUpperCase() + ' mode active.'; return; }
+  if (typeof window.Sk === 'undefined') { outBox.textContent = 'Skulpt runtime not loaded yet.'; return; }
+  let total = 0;
+  Sk.configure({
+    output: (txt) => {
+      if (myRun !== runId) return;
+      total += txt.length;
+      if (total > 200000) throw new Error('تجاوز حد المخرجات');
+      outBox.appendChild(document.createTextNode(txt));
+      outBox.scrollTop = outBox.scrollHeight;
+    },
+    read: (x) => {
+      if (!Sk.builtinFiles || !Sk.builtinFiles['files'][x]) throw new Error("File not found: '" + x + "'");
+      return Sk.builtinFiles['files'][x];
+    },
+    execLimit: 30000,
+    yieldLimit: 100
+  });
+  Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, code, true))
+    .catch((e) => { if (myRun === runId) reportError(outBox, e); });
+}
+
+/* ---------- نافذة المخرجات ---------- */
+const sheet = $('outputSheet'), zone = sheet.querySelector('.drag-handle-zone');
+$('sheetExpandBtn').addEventListener('click', (e) => { e.stopPropagation(); sheet.classList.toggle('full'); });
+$('sheetCloseBtn').addEventListener('click', () => {
+  if (sheet.classList.contains('full')) { sheet.classList.remove('full'); return; }
+  sheet.classList.remove('visible'); $('webSandboxFrame').srcdoc = ''; runId++;
+});
+let dragging = false, startY = 0, startH = 0;
+zone.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button') || sheet.classList.contains('full')) return;
+  dragging = true; startY = e.clientY; startH = sheet.getBoundingClientRect().height;
+  zone.setPointerCapture(e.pointerId);
+});
+zone.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  sheet.style.setProperty('--sheet-h', Math.max(70, Math.min(window.innerHeight * 0.95, startH + (startY - e.clientY))) + 'px');
+});
+['pointerup', 'pointercancel'].forEach((ev) => zone.addEventListener(ev, () => { dragging = false; }));
+
+/* ---------- أحداث الواجهة ---------- */
+$('optIconPython').innerHTML = LANG_ICONS.python; $('optIconWeb').innerHTML = LANG_ICONS.web;
+$('optIconJava').innerHTML = LANG_ICONS.java; $('optIconCpp').innerHTML = LANG_ICONS.cpp;
+$('sidebarToggleBtn').addEventListener('click', (e) => { e.stopPropagation(); setSidebarOpen(!$('projectsSidebar').classList.contains('open')); });
+$('closeSidebarBtn').addEventListener('click', (e) => { e.stopPropagation(); setSidebarOpen(false); });
+$('sidebarBackdrop').addEventListener('click', (e) => { e.stopPropagation(); setSidebarOpen(false); });
+$('projectsSidebar').addEventListener('click', (e) => e.stopPropagation());
+$('accountCardToggle').addEventListener('click', (e) => { e.stopPropagation(); setAccountPanelOpen(!accountPanelOpen); });
+$('accountAvatarCircle').addEventListener('click', (e) => { e.stopPropagation(); if (!accountPanelOpen) setAccountPanelOpen(true); $('profilePhotoInput').click(); });
+$('avatarActionBtn').addEventListener('click', (e) => { e.stopPropagation(); $('profilePhotoInput').click(); });
+
+$('profilePhotoInput').addEventListener('change', (e) => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  if (!/^image\/(png|jpe?g|webp|gif)$/.test(f.type)) { $('accountFeedbackMsg').textContent = 'نوع الصورة غير مدعوم'; return; }
+  createImageBitmap(f).then((bmp) => {
+    const sz = 256, c = document.createElement('canvas');
+    c.width = c.height = sz;
+    const r = Math.max(sz / bmp.width, sz / bmp.height);
+    c.getContext('2d').drawImage(bmp, (sz - bmp.width * r) / 2, (sz - bmp.height * r) / 2, bmp.width * r, bmp.height * r);
+    draftPhotoData = c.toDataURL('image/jpeg', 0.85);
+    profileData.photo = draftPhotoData;
+    lsSet('profile', profileData);
+    renderAccountUI();
+  }).catch(() => { $('accountFeedbackMsg').textContent = 'تعذر قراءة الصورة'; });
+});
+
+$('logoutAccountBtn').addEventListener('click', async (e) => { e.stopPropagation(); try { await signOut(auth); } catch (_) {} });
+
+$('saveProfileBtn').addEventListener('click', async (e) => {
+  e.stopPropagation();
+  const newPass = ($('changePasswordInput').value || '').trim();
+  profileData = { name: ($('profileNameInput').value || '').trim().slice(0, 60), username: ($('profileUsernameInput').value || '').trim().slice(0, 40), photo: draftPhotoData || '' };
+  lsSet('profile', profileData);
+  $('changePasswordInput').value = '';
+  const fb = $('accountFeedbackMsg');
+  fb.textContent = t('profileSavedMsg');
+  renderAccountUI();
+  if (!user) return;
+  try {
+    if (profileData.name) await updateProfile(user, { displayName: profileData.name });
+    await setDoc(doc(db, 'users', user.uid), { displayName: profileData.name, username: profileData.username, photoURL: profileData.photo && profileData.photo.length < 350000 ? profileData.photo : '', updatedAt: serverTimestamp() }, { merge: true });
+  } catch (_) { fb.textContent = 'تعذر الحفظ في السحابة'; }
+  if (newPass) {
+    try { await updatePassword(user, newPass); fb.textContent = t('passwordAddedMsg') + ' • ' + t('profileSavedMsg'); }
+    catch (er) { fb.textContent = er.code === 'auth/requires-recent-login' ? 'سجّل الخروج وادخل من جديد ثم غيّر كلمة المرور' : er.code === 'auth/weak-password' ? 'كلمة المرور ضعيفة (6 أحرف على الأقل)' : 'تعذر تغيير كلمة المرور'; }
+  }
+});
+
+$('sidebarLangToggleBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = !$('sidebarLangTable').classList.contains('open');
+  $('sidebarLangTable').classList.toggle('open', open);
+  $('sidebarLangArrow').textContent = open ? '▴' : '▾';
+});
+document.querySelectorAll('.sidebar-lang-row').forEach((row) => row.addEventListener('click', (e) => { e.stopPropagation(); applyUiLanguage(row.dataset.uiLang); }));
+$('langArrowBtn').addEventListener('click', (e) => { e.stopPropagation(); $('langDropdown').classList.toggle('open'); });
+document.querySelectorAll('.lang-option').forEach((o) => o.addEventListener('click', (e) => { e.stopPropagation(); setLanguage(o.dataset.lang); $('langDropdown').classList.remove('open'); }));
+$('quickMenuBtn').addEventListener('click', (e) => { e.stopPropagation(); $('quickOptionsMenu').classList.toggle('open'); });
+document.addEventListener('click', () => {
+  $('langDropdown').classList.remove('open'); $('quickOptionsMenu').classList.remove('open');
+  if (expandedProjectMenuId !== null) { expandedProjectMenuId = null; renderProjectsSidebar(); }
+});
+$('optNewProject').addEventListener('click', createNewProject);
+$('sidebarNewProjectBtn').addEventListener('click', createNewProject);
+$('optCopyCode').addEventListener('click', copyEntireCode);
+$('copyAllBtn').addEventListener('click', copyEntireCode);
+$('downloadFileBtn').addEventListener('click', downloadCodeAsFile);
+$('optDownloadCode').addEventListener('click', downloadCodeAsFile);
+$('optClearCode').addEventListener('click', () => { if (!isAuthenticated()) return; ed.value = ''; afterEdit(); });
+$('optOpenProjects').addEventListener('click', (e) => { e.stopPropagation(); $('quickOptionsMenu').classList.remove('open'); setSidebarOpen(true); });
+
+$('symbolBar').addEventListener('pointerdown', (e) => {
+  if (!isAuthenticated()) return;
+  const btn = e.target.closest('.sym-btn');
+  if (!btn) return;
+  e.preventDefault();
+  ed.focus();
+  insertSymbol(btn.dataset.sym);
+});
+
+ed.addEventListener('beforeinput', (e) => {
+  if (e.inputType !== 'deleteContentBackward') return;
+  const s = ed.selectionStart, v = ed.value;
+  if (s === ed.selectionEnd && s > 0 && PAIRS[v[s - 1]] && PAIRS[v[s - 1]] === v[s]) {
+    e.preventDefault();
+    ed.setRangeText('', s - 1, s + 1, 'end');
+    afterEdit();
+  }
+});
+ed.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab' && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); insertSymbol('TAB'); }
+});
+ed.addEventListener('input', (e) => {
+  if (!isAuthenticated()) { ed.value = lastValue; syncLockState(); return; }
+  if (e.inputType) smartInput(e);
+  afterEdit();
+});
+ed.addEventListener('scroll', syncEditorScroll);
+$('currentProjectTitle').addEventListener('input', () => {
+  if (!isAuthenticated() || !activeProjectId) return;
+  const cur = projects.find((p) => p.id === activeProjectId);
+  if (cur) { cur.title = $('currentProjectTitle').value.trim() || cur.title; saveProjectsLocal(); renderProjectsSidebar(); scheduleSync(); }
+});
+$('runBtn').addEventListener('click', runProgram);
+
+/* ---------- الدخول عبر Firebase ---------- */
+const AUTH_MSG = {
+  'auth/wrong-password': 'كلمة المرور غير صحيحة',
+  'auth/email-already-in-use': 'كلمة المرور غير صحيحة لهذا البريد',
+  'auth/weak-password': 'كلمة المرور ضعيفة (6 أحرف على الأقل)',
+  'auth/invalid-email': 'البريد الإلكتروني غير صحيح',
+  'auth/too-many-requests': 'محاولات كثيرة، حاول لاحقاً',
+  'auth/invalid-phone-number': 'اكتب الرقم بصيغة دولية مثل +249912345678',
+  'auth/invalid-verification-code': 'رمز التحقق خاطئ',
+  'auth/popup-closed-by-user': 'تم إغلاق نافذة الدخول',
+  'auth/unauthorized-domain': 'أضف نطاق الموقع في Firebase ← Authorized domains',
+  'auth/operation-not-allowed': 'طريقة الدخول هذه غير مفعّلة في Firebase',
+  'auth/network-request-failed': 'مشكلة في الاتصال بالإنترنت'
+};
+const say = (e) => { $('authStatusMsg').textContent = typeof e === 'string' ? e : (AUTH_MSG[e.code] || ('خطأ: ' + (e.code || e.message))); };
+async function viaProvider(p) {
+  try { await signInWithPopup(auth, p); }
+  catch (e) {
+    if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
+      try { await signInWithRedirect(auth, p); } catch (e2) { say(e2); }
+    } else say(e);
+  }
+}
+$('googleAuthBtn').addEventListener('click', () => { $('authStatusMsg').textContent = ''; viaProvider(new GoogleAuthProvider()); });
+$('appleAuthBtn').addEventListener('click', () => { $('authStatusMsg').textContent = ''; viaProvider(new OAuthProvider('apple.com')); });
+let rv = null;
+$('phoneAuthBtn').addEventListener('click', async () => {
+  $('authStatusMsg').textContent = '';
+  const num = (window.prompt('أدخل رقم الهاتف بصيغة دولية، مثال: +249912345678') || '').trim();
+  if (!num) return;
+  try {
+    if (rv) { try { rv.clear(); } catch (_) {} }
+    $('darko-recaptcha').innerHTML = '';
+    rv = new RecaptchaVerifier(auth, $('darko-recaptcha'), { size: 'invisible' });
+    const conf = await signInWithPhoneNumber(auth, num, rv);
+    const code = (window.prompt('أدخل رمز التحقق المرسل إلى هاتفك') || '').trim();
+    if (!code) return;
+    await conf.confirm(code);
+  } catch (e) { say(e); try { rv && rv.clear(); } catch (_) {} }
+});
+$('emailContinueBtn').addEventListener('click', async () => {
+  const email = ($('emailInput').value || '').trim(), pass = $('passwordInput').value || '';
+  if (!email || !pass) { say('أدخل البريد الإلكتروني وكلمة المرور.'); return; }
+  $('authStatusMsg').textContent = '';
+  try { await signInWithEmailAndPassword(auth, email, pass); }
+  catch (e) {
+    if (['auth/user-not-found', 'auth/invalid-credential', 'auth/invalid-login-credentials'].includes(e.code)) {
+      if (!window.confirm('لا يوجد حساب بهذا البريد أو كلمة المرور خاطئة. هل تريد إنشاء حساب جديد؟')) return;
+      try { await createUserWithEmailAndPassword(auth, email, pass); } catch (e2) { say(e2); }
+    } else say(e);
+  }
+});
+
+onAuthStateChanged(auth, (u) => {
+  authReady = true;
+  user = u || null;
+  if (user) {
+    $('emailInput').value = ''; $('passwordInput').value = ''; $('authStatusMsg').textContent = '';
+    loadUserData();
+    loadCloud(user);
+  } else {
+    profileData = { name: '', username: '', photo: '' }; draftPhotoData = ''; projects = []; activeProjectId = null;
+    ed.value = ''; lastValue = ''; err = null;
+    $('emailInput').value = ''; $('passwordInput').value = '';
+    renderHighlight(); renderProjectsSidebar(); renderAccountUI();
+  }
+  syncLockState();
+});
+
+setLanguage('python');
+applyUiLanguage(activeUiLang);
+syncLockState();
+renderHighlight();
+</script>
 </body>
 </html>
